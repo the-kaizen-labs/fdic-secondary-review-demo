@@ -38,10 +38,15 @@ export const ROLES = [
 const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
+/** Models sometimes wrap the key in brackets or copy the header label; keep only the key. */
+export function docKey(v: unknown): string {
+  const raw = str(v).trim();
+  return raw.match(/^\[([^\]]+)\]/)?.[1] ?? raw.replace(/^\[|\]$/g, "");
+}
+
 /** A quote must be an exact substring (at least 6 characters) of the cited 1-based line. */
 export function spanError(c: Cite, docs: DocLines): string | null {
-  const rawDoc = str(c.doc).trim();
-  const doc = rawDoc.match(/^\[([^\]]+)\]/)?.[1] ?? rawDoc.replace(/^\[|\]$/g, "");
+  const doc = docKey(c.doc);
   if (!docs[doc]) return `unknown document "${doc}"`;
   if (typeof c.line !== "number" || !Number.isInteger(c.line)) return "line is not an integer";
   const text = docs[doc]!.lines[c.line - 1];
@@ -84,7 +89,7 @@ export function validateExtractor(raw: unknown, docs: DocLines): Validated<Extra
     else if (!err && !str(f.quote).toLowerCase().includes(party.split(/\s+/).at(-1)!.toLowerCase()))
       reasons.push("party not named in the quoted span");
     if (reasons.length) dropped.push({ item, reasons });
-    else kept.push({ doc: str(f.doc), line: f.line as number, quote: str(f.quote).trim(), role: str(f.role), party });
+    else kept.push({ doc: docKey(f.doc), line: f.line as number, quote: str(f.quote).trim(), role: str(f.role), party });
   }
   return finish(kept, dropped);
 }
@@ -138,7 +143,7 @@ export function validateCategorizer(
       claims_category: str(p.claims_category),
       abstain,
       rationale: str(p.rationale),
-      citations: citations.map((c) => ({ doc: str(c.doc), line: c.line as number, quote: str(c.quote).trim() })),
+      citations: citations.map((c) => ({ doc: docKey(c.doc), line: c.line as number, quote: str(c.quote).trim() })),
     };
     if (abstain) abstentions.push(account);
     else if (expected[account] && !expected[account]!.includes(proposal.part330_category)) disagreements.push(account);
@@ -254,7 +259,12 @@ export function validateReviewer(
     ...badCites,
     ...(explanation.length < 40 ? ["explanation too short"] : []),
   ];
-  const item = { explanation, agreement: str(r.agreement), rule_section: str(r.rule_section), citations };
+  const item = {
+    explanation,
+    agreement: str(r.agreement),
+    rule_section: str(r.rule_section),
+    citations: citations.map((c) => ({ ...c, doc: docKey(c.doc) })),
+  };
   const result = reasons.length ? finish([], [{ item, reasons }]) : finish([item], []);
   result.checks.push({
     name: "Numbers unchanged",

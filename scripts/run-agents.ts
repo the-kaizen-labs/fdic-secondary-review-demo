@@ -48,7 +48,7 @@ async function call(system: string, user: string): Promise<Omit<AgentRun, "agent
           { role: "user", content: user },
         ],
       }),
-      signal: AbortSignal.timeout(300_000),
+      signal: AbortSignal.timeout(Number(process.env.CALL_TIMEOUT_MS ?? 120_000)),
     });
     const body = await res.json();
     if (!res.ok) throw new Error(body?.error?.message ?? `HTTP ${res.status}`);

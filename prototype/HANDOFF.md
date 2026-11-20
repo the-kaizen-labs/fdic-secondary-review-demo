@@ -66,7 +66,17 @@ Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|audi
 | Packet export | **Real JSON.** It includes worksheet, records, runs, validators and history. There's no PDF | Taproot `/reports` for PDF |
 
 ## Measured agent results
-See `prototype/AGENT_SCORES.md`, which `pnpm score` generates. Treat these numbers as engineering signals only. The answer key is synthetic and needs a claims specialist's adjudication before anyone quotes a score.
+All five agents ran live on **gpt-oss-20b via Ollama (16k context) on an Apple M5 laptop with 24 GB**, over 36 evidence-bearing cases (8 golden, 28 corpus). The full table is in `prototype/AGENT_SCORES.md`, which `pnpm score` generates.
+
+- **Depositor matcher:** 4 of 4 correct. SR-301 and EX-025 came back as the same person; SR-501 and EX-026 as different people.
+- **Relationship extractor:** 87% precision and 48% recall against the corpus answer key, on (role, party) pairs. By case kind:
+  - trust: 95% precision, 52% recall
+  - POD: 73% precision, 73% recall
+  - pass-through: 92% precision, 21% recall
+- **Validators:** 159 findings kept and 75 dropped (inexact quotes, unknown roles, wrong lines). 406 of 465 checks passed overall. Every drop routes the case to a person.
+- **Pending cases:** 9 of 9 went to a person, and none was allocated.
+- **Model cost:** 149 seconds of model time and about 12,200 tokens per case on average. Long trust agreements are the slow ones, up to about 5 minutes. Three calls timed out after a runaway generation; they're persisted as failures and routed to a person.
+- **Recall is the weak point.** The model finds about half the stated relationships in long instruments. The validators keep what it does report honest, but a pilot should try a larger model or document chunking. Treat these numbers as engineering signals only. The answer key is synthetic and needs a claims specialist's adjudication before anyone quotes a score.
 
 ## Assumptions to confirm with FDIC
 - **Handoff format:** the shape of the primary pass's handoff (a proposal per owner group with basis text). This is the single most important thing to confirm.

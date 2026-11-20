@@ -2,7 +2,7 @@
  "model": "gpt-oss:20b",
  "endpoint": "",
  "hardware": "Apple M5, 24 GB unified memory (Metal), Ollama 0.40.16, 16k context",
- "generatedAt": "2026-11-20T17:01:31.641Z",
+ "generatedAt": "2026-11-20T18:00:41.080Z",
  "cases": [
   {
    "caseId": "SR-101",
@@ -586,6 +586,1320 @@
      "promptTokens": 296,
      "completionTokens": 94,
      "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to a Specialist because the agent output failed a validator, the Appendix G owner or beneficiary row is missing, and the group balance exceeds $250,000. These triggers collectively meet the elevated tier criteria for specialist review.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-004",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "4ef1361457eac1215a649c4d028979ba45a5f0d640d65f9217e6018fd8802699",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:01:31.676Z",
+     "latencyMs": 19809,
+     "promptTokens": 8095,
+     "completionTokens": 221,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1285-5732\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is titled “Osric R. Kittering, Trustee of the Kittering Family Living Trust” and the trust is a revocable living trust per the agreement.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"Osric R. Kittering, Trustee of the Kittering Family Living Trust | Trust savings | DP_Ownership_Ind REV\"},{\"doc\":\"revocable_trust_agreement_012_trust-kittering\",\"line\":12,\"quote\":\"## REVOCABLE LIVING TRUST AGREEMENT\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "4ef1361457eac1215a649c4d028979ba45a5f0d640d65f9217e6018fd8802699",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:01:51.486Z",
+     "latencyMs": 42101,
+     "promptTokens": 8065,
+     "completionTokens": 894,
+     "raw": "{\"pairs\":[{\"a\":\"C01-004\",\"b\":\"C02-004\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"The synthetic identity tokens differ (T39167 vs T59848) and no birth year or address data links the two records.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"C01-004 | Osric R. Kittering | synthetic identity token T39167 | birth year 1950\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"C02-004 | Fiora R. Kittering | synthetic identity token T59848 | birth year unavailable\"}]},{\"a\":\"C01-004\",\"b\":\"C04-004\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"Different synthetic identity tokens (T39167 vs T30582) with no shared birth year or address evidence.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"C01-004 | Osric R. Kittering | synthetic identity token T39167 | birth year 1950\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":4,\"quote\":\"C04-004 | Kasimir A. Kittering | synthetic identity token T30582 | birth year unavailable\"}]},{\"a\":\"C01-004\",\"b\":\"C06-004\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"Synthetic identity tokens differ (T39167 vs T65004) and no other linking data.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"C01-004 | Osric R. Kittering | synthetic identity token T39167 | birth year 1950\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":6,\"quote\":\"C06-004 | Petra R. Kittering | synthetic identity token T65004 | birth year unavailable\"}]},{\"a\":\"C02-004\",\"b\":\"C04-004\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"Different synthetic identity tokens (T59848 vs T30582) with no shared birth year or address evidence.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"C02-004 | Fiora R. Kittering | synthetic identity token T59848 | birth year unavailable\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":4,\"quote\":\"C04-004 | Kasimir A. Kittering | synthetic identity token T30582 | birth year unavailable\"}]},{\"a\":\"C02-004\",\"b\":\"C06-004\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"Synthetic identity tokens differ (T59848 vs T65004) and no other linking data.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"C02-004 | Fiora R. Kittering | synthetic identity token T59848 | birth year unavailable\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":6,\"quote\":\"C06-004 | Petra R. Kittering | synthetic identity token T65004 | birth year unavailable\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "4ef1361457eac1215a649c4d028979ba45a5f0d640d65f9217e6018fd8802699",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:02:33.590Z",
+     "latencyMs": 57127,
+     "promptTokens": 7924,
+     "completionTokens": 1088,
+     "raw": "{\"findings\":[{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":14,\"quote\":\"This Trust Agreement is made on November 22, 2019 by Osric R. Kittering, of 160 Millrace Way, Wexcombe, MD, as settlor, and Osric R. Kittering, Magnus L. Ellery, as co-trustees.\",\"role\":\"grantor\",\"party\":\"Osric R. Kittering\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":14,\"quote\":\"This Trust Agreement is made on November 22, 2019 by Osric R. Kittering, of 160 Millrace Way, Wexcombe, MD, as settlor, and Osric R. Kittering, Magnus L. Ellery, as co-trustees.\",\"role\":\"trustee\",\"party\":\"Osric R. Kittering\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":14,\"quote\":\"This Trust Agreement is made on November 22, 2019 by Osric R. Kittering, of 160 Millrace Way, Wexcombe, MD, as settlor, and Osric R. Kittering, Magnus L. Ellery, as co-trustees.\",\"role\":\"trustee\",\"party\":\"Magnus L. Ellery\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":33,\"quote\":\"On the death of the settlor, after payment of expenses, debts and taxes, the trustee shall distribute the remaining trust estate, outright and free of trust, in equal shares to the following primary beneficiaries:\",\"role\":\"beneficiary\",\"party\":\"Fiora R. Kittering\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":34,\"quote\":\"5.1 Fiora R. Kittering, grandchild.\",\"role\":\"beneficiary\",\"party\":\"Fiora R. Kittering\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":35,\"quote\":\"5.2 Xanthe M. Brackett.\",\"role\":\"beneficiary\",\"party\":\"Xanthe M. Brackett\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":36,\"quote\":\"5.3 Kasimir A. Kittering, grandchild.\",\"role\":\"beneficiary\",\"party\":\"Kasimir A. Kittering\"},{\"doc\":\"[revocable_trust_agreement_012_trust-kittering]\",\"line\":37,\"quote\":\"5.4 Orrin A. Quarrie, nephew.\",\"role\":\"beneficiary\",\"party\":\"Orrin A. Quarrie\"},{\"doc\":\"[trust_amendment_013_amend-kittering]\",\"line\":18,\"quote\":\"On the death of the settlor, the trustee shall distribute the remaining trust estate in equal shares to the following primary beneficiaries:\",\"role\":\"beneficiary\",\"party\":\"Xanthe M. Brackett\"},{\"doc\":\"[trust_amendment_013_amend-kittering]\",\"line\":20,\"quote\":\"- Kasimir A. Kittering, grandchild\",\"role\":\"beneficiary\",\"party\":\"Kasimir A. Kittering\"},{\"doc\":\"[trust_amendment_013_amend-kittering]\",\"line\":21,\"quote\":\"- Orrin A. Quarrie, nephew\",\"role\":\"beneficiary\",\"party\":\"Orrin A. Quarrie\"},{\"doc\":\"[trust_amendment_013_amend-kittering]\",\"line\":22,\"quote\":\"- Petra R. Kittering, grandchild\",\"role\":\"beneficiary\",\"party\":\"Petra R. Kittering\"},{\"doc\":\"[fdic_trust_account_declaration_014_trust-decl-kittering]\",\"line\":46,\"quote\":\"Xanthe M. Brackett | 5482 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Xanthe M. Brackett\"},{\"doc\":\"[fdic_trust_account_declaration_014_trust-decl-kittering]\",\"line\":47,\"quote\":\"Kasimir A. Kittering | 7182 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Kasimir A. Kittering\"},{\"doc\":\"[fdic_trust_account_declaration_014_trust-decl-kittering]\",\"line\":48,\"quote\":\"Orrin A. Quarrie | 3439 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Orrin A. Quarrie\"},{\"doc\":\"[fdic_trust_account_declaration_014_trust-decl-kittering]\",\"line\":49,\"quote\":\"Petra R. Kittering | 5399 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Petra R. Kittering\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "4ef1361457eac1215a649c4d028979ba45a5f0d640d65f9217e6018fd8802699",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:03:30.766Z",
+     "latencyMs": 23362,
+     "promptTokens": 8211,
+     "completionTokens": 214,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine recomputation confirms that the primary proposal of $319,000.00 insured matches the secondary calculation. The engine notes that the amendment replacing Fiora with Petra is reflected in the primary beneficiary list, and the total insured amount remains unchanged. Therefore the primary proposal is confirmed as stated in the worksheet.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":6,\"quote\":\"agreement: confirmed\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":4,\"quote\":\"Primary proposal: Revocable trust category; unique beneficiaries taken from joins and declarations; primary insured $319,000.00\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":9,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $319,000.00 insured\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "4ef1361457eac1215a649c4d028979ba45a5f0d640d65f9217e6018fd8802699",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:03:54.137Z",
+     "latencyMs": 3982,
+     "promptTokens": 296,
+     "completionTokens": 93,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case was routed to a Specialist because the agent output failed a validator, the Appendix G owner or beneficiary row was missing, and the group balance exceeded $250,000. These triggers collectively meet the policy criteria for Specialist handling.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-005",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "94e80dab2fe828a90dd7f836a12774c9b344610f31ee67b8ef34c6fdaef1bb6a",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:03:58.125Z",
+     "latencyMs": 20169,
+     "promptTokens": 7642,
+     "completionTokens": 283,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1322-3357\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is titled “Ysolde L. Esterhay, Trustee of the Esterhay Family Living Trust” and the trust agreement identifies it as a revocable living trust, matching the revocable trust ownership category.\",\"citations\":[{\"doc\":\"[APPENDIX_C] Deposit file (Appendix C)\",\"line\":1,\"quote\":\"HV-1322-3357 | Ysolde L. Esterhay, Trustee of the Esterhay Family Living Trust | Trust savings | DP_Ownership_Ind REV | DP_Cur_Bal $405,000.00 | DP_Acc_Int $0.00\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay] Revocable trust agreement\",\"line\":12,\"quote\":\"## REVOCABLE LIVING TRUST AGREEMENT\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "94e80dab2fe828a90dd7f836a12774c9b344610f31ee67b8ef34c6fdaef1bb6a",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:04:18.296Z",
+     "latencyMs": 26207,
+     "promptTokens": 7540,
+     "completionTokens": 409,
+     "raw": "{\"pairs\":[{\"a\":\"C01-005\",\"b\":\"C04-005\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"mismatch\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"The two records list different first names and distinct synthetic identity tokens, and the trust agreement identifies Nerys A. Esterhay as a separate beneficiary, indicating they are not the same person.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"1: C01-005 | Ysolde L. Esterhay | synthetic identity token T64943 | birth year 1961\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":4,\"quote\":\"4: C04-005 | Nerys A. Esterhay | synthetic identity token T28063 | birth year unavailable\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay] Revocable trust agreement\",\"line\":35,\"quote\":\"35: 5.3 Nerys A. Esterhay, son.\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "94e80dab2fe828a90dd7f836a12774c9b344610f31ee67b8ef34c6fdaef1bb6a",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:04:44.503Z",
+     "latencyMs": 54588,
+     "promptTokens": 7471,
+     "completionTokens": 893,
+     "raw": "{\"findings\":[{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay]\",\"line\":14,\"quote\":\"This Trust Agreement is made on January 15, 2022 by Ysolde L. Esterhay, of 397 Osprey Drive, Elmstead Crossing, MD, as settlor, and Ysolde L. Esterhay, as trustee.\",\"role\":\"grantor\",\"party\":\"Ysolde L. Esterhay\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay]\",\"line\":14,\"quote\":\"This Trust Agreement is made on January 15, 2022 by Ysolde L. Esterhay, of 397 Osprey Drive, Elmstead Crossing, MD, as settlor, and Ysolde L. Esterhay, as trustee.\",\"role\":\"trustee\",\"party\":\"Ysolde L. Esterhay\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay]\",\"line\":33,\"quote\":\"On the death of the settlor, after payment of expenses, debts and taxes, the trustee shall distribute the remaining trust estate, outright and free of trust, in equal shares to the following primary beneficiaries:\",\"role\":\"beneficiary\",\"party\":\"Emeric L. Quarrie\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay]\",\"line\":34,\"quote\":\"5.1 Emeric L. Quarrie, friend.\",\"role\":\"beneficiary\",\"party\":\"Emeric L. Quarrie\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay]\",\"line\":35,\"quote\":\"5.2 Linnea L. Kittering, nephew.\",\"role\":\"beneficiary\",\"party\":\"Linnea L. Kittering\"},{\"doc\":\"[revocable_trust_agreement_015_trust-esterhay]\",\"line\":36,\"quote\":\"5.3 Nerys A. Esterhay, son.\",\"role\":\"beneficiary\",\"party\":\"Nerys A. Esterhay\"},{\"doc\":\"[trust_amendment_016_amend-late-esterhay]\",\"line\":18,\"quote\":\"On the death of the settlor, the trustee shall distribute the remaining trust estate in equal shares to the following primary beneficiaries:\",\"role\":\"beneficiary\",\"party\":\"Gideon Ingleby\"},{\"doc\":\"[trust_amendment_016_amend-late-esterhay]\",\"line\":19,\"quote\":\"- Gideon Ingleby, daughter\",\"role\":\"beneficiary\",\"party\":\"Gideon Ingleby\"},{\"doc\":\"[trust_amendment_016_amend-late-esterhay]\",\"line\":22,\"quote\":\"- Hesper Esterhay, nephew\",\"role\":\"beneficiary\",\"party\":\"Hesper Esterhay\"},{\"doc\":\"[fdic_trust_account_declaration_017_trust-decl-esterhay]\",\"line\":35,\"quote\":\"The grantor(s)/settlor(s) of the Trust are:\",\"role\":\"grantor\",\"party\":\"Ysolde L. Esterhay\"},{\"doc\":\"[fdic_trust_account_declaration_017_trust-decl-esterhay]\",\"line\":45,\"quote\":\"Emeric L. Quarrie | 4205 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Emeric L. Quarrie\"},{\"doc\":\"[fdic_trust_account_declaration_017_trust-decl-esterhay]\",\"line\":46,\"quote\":\"Linnea L. Kittering | 5159 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Linnea L. Kittering\"},{\"doc\":\"[fdic_trust_account_declaration_017_trust-decl-esterhay]\",\"line\":47,\"quote\":\"Nerys A. Esterhay | 6393 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Nerys A. Esterhay\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "94e80dab2fe828a90dd7f836a12774c9b344610f31ee67b8ef34c6fdaef1bb6a",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:05:39.095Z",
+     "latencyMs": 44715,
+     "promptTokens": 7745,
+     "completionTokens": 231,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine confirms that the primary proposal of $405,000.00 insured is correct. The worksheet shows the owner bucket with 3 eligible beneficiaries and a closing balance of $405,000.00, matching the primary insured amount. The engine check notes that the amendment adding two beneficiaries occurs after the closing date and does not affect coverage. Thus the primary proposal is confirmed.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":6,\"quote\":\"agreement: confirmed\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":8,\"quote\":\"Engine check: 12 CFR 330.10: 3 unique eligible primary beneficiaries across the owner's trust accounts at this institution.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":9,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $405,000.00 insured.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "94e80dab2fe828a90dd7f836a12774c9b344610f31ee67b8ef34c6fdaef1bb6a",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:06:23.813Z",
+     "latencyMs": 7767,
+     "promptTokens": 285,
+     "completionTokens": 94,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to Specialist because the agent output failed a validator and the group balance exceeds $250,000. These triggers meet the policy criteria for elevated tier handling.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-006",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "a69baf5dc7fe1efa03ecfa94cb6ef5995884744ba169269fbf4b6e7e8932e6f0",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:07:20.874Z",
+     "latencyMs": 48872,
+     "promptTokens": 6106,
+     "completionTokens": 367,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1359-4400\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is titled “Noelle A. Jessop, Trustee of the Jessop Family Living Trust” and the trust agreement identifies it as a revocable living trust, matching the DP_Ownership_Ind REV and qualifying for a living trust claim category.\",\"citations\":[{\"doc\":\"[APPENDIX_C]\",\"line\":1,\"quote\":\"HV-1359-4400 | Noelle A. Jessop, Trustee of the Jessop Family Living Trust | Trust savings | DP_Ownership_Ind REV | DP_Cur_Bal $685,000.00 | DP_Acc_Int $0.00\"},{\"doc\":\"[revocable_trust_agreement_018_trust-jessop]\",\"line\":12,\"quote\":\"## REVOCABLE LIVING TRUST AGREEMENT\"},{\"doc\":\"[revocable_trust_agreement_018_trust-jessop]\",\"line\":17,\"quote\":\"The settlor transfers to the trustee the property described in Schedule A, together with any later additions, to be held under the terms of this agreement. The trust shall be known as the Jessop Family Living Trust. Deposit accounts may be titled \\\"Noelle A. Jessop, Trustee of the Jessop Family Living Trust\\\" or in any form that discloses the trust relationship.\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "a69baf5dc7fe1efa03ecfa94cb6ef5995884744ba169269fbf4b6e7e8932e6f0",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:08:09.940Z",
+     "latencyMs": 63478,
+     "promptTokens": 6040,
+     "completionTokens": 278,
+     "raw": "{\"pairs\":[{\"a\":\"C02-006\",\"b\":\"C03-006\",\"decision\":\"undetermined\",\"components\":{\"identifier\":\"missing\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"No matching identifiers, birth years, addresses, or institutional records link these customers.\",\"citations\":[]},{\"a\":\"C02-006\",\"b\":\"C06-006\",\"decision\":\"undetermined\",\"components\":{\"identifier\":\"missing\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"No matching identifiers, birth years, addresses, or institutional records link these customers.\",\"citations\":[]},{\"a\":\"C03-006\",\"b\":\"C06-006\",\"decision\":\"undetermined\",\"components\":{\"identifier\":\"missing\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"No matching identifiers, birth years, addresses, or institutional records link these customers.\",\"citations:[]}]}   }   \":[{}]   }   ]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "a69baf5dc7fe1efa03ecfa94cb6ef5995884744ba169269fbf4b6e7e8932e6f0",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:09:13.441Z",
+     "latencyMs": 120056,
+     "promptTokens": 0,
+     "completionTokens": 0,
+     "raw": "",
+     "error": "The operation was aborted due to timeout"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "a69baf5dc7fe1efa03ecfa94cb6ef5995884744ba169269fbf4b6e7e8932e6f0",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:11:13.517Z",
+     "latencyMs": 41987,
+     "promptTokens": 6210,
+     "completionTokens": 216,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine confirms that the primary proposal of $685,000.00 insured matches the secondary recomputation. The engine notes four unique eligible primary beneficiaries and that only living primary beneficiaries are counted, resulting in no difference between secondary and primary amounts. Thus the primary proposal is confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: confirmed\"},{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Revocable trust category; unique beneficiaries taken from joins and declarations; primary insured $685,000.00\"},{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Difference (secondary minus primary): $0.00\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $685,000.00 insured\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "a69baf5dc7fe1efa03ecfa94cb6ef5995884744ba169269fbf4b6e7e8932e6f0",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:11:55.510Z",
+     "latencyMs": 8832,
+     "promptTokens": 296,
+     "completionTokens": 93,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case was routed to a Specialist because the agent output failed a validator, the Appendix G owner or beneficiary row was missing, and the group balance exceeded $250,000. These triggers collectively meet the policy criteria for Specialist review.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-007",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "5aad04b1188bb6c371d54ff8a81f2a39bba254b58dcd8a723aaa3a1549d60fdb",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:12:04.347Z",
+     "latencyMs": 51013,
+     "promptTokens": 8627,
+     "completionTokens": 266,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1396-4262\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is titled “Adela Ashgrove, Trustee of the Ashgrove Family Living Trust” and the trust agreement identifies it as a revocable living trust.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"HV-1396-4262 | Adela Ashgrove, Trustee of the Ashgrove Family Living Trust | Trust savings | DP_Ownership_Ind REV | DP_Cur_Bal $1,573,000.00 | DP_Acc_Int $0.00\"},{\"doc\":\"revocable_trust_agreement_020_trust-ashgrove\",\"line\":12,\"quote\":\"## REVOCABLE LIVING TRUST AGREEMENT\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "5aad04b1188bb6c371d54ff8a81f2a39bba254b58dcd8a723aaa3a1549d60fdb",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:12:55.366Z",
+     "latencyMs": 92535,
+     "promptTokens": 8579,
+     "completionTokens": 437,
+     "raw": "{\"pairs\":[{\"a\":\"C01-007\",\"b\":\"C06-007\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"mismatch\"},\"rationale\":\"The trust agreement lists C01 as the settlor and C06 as a separate primary beneficiary, indicating they are distinct individuals.\",\"citations\":[{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":32,\"quote\":\"5.5 Ewan Ashgrove, nephew.\"},{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":38,\"quote\":\"5.6 Fenna J. Ashgrove, niece.\"},{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":34,\"quote\":\"5.1 Rosalind J. Blackwood, daughter.\"},{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":35,\"quote\":\"5.2 Tamsin A. Thistlewood, daughter.\"},{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":36,\"quote\":\"5.3 Brielle R. Ashgrove, nephew.\"},{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":37,\"quote\":\"5.4 Orrin M. Ashgrove, nephew.\"}]},\"{\"\n\n]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "5aad04b1188bb6c371d54ff8a81f2a39bba254b58dcd8a723aaa3a1549d60fdb",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:14:27.914Z",
+     "latencyMs": 117784,
+     "promptTokens": 8456,
+     "completionTokens": 836,
+     "raw": "{\"findings\":[{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":14,\"quote\":\"This Trust Agreement is made on March 5, 2017 by Adela Ashgrove, of 457 Kingfisher Close, North Fallow, MD, as settlor, and Adela Ashgrove, as trustee.\",\"role\":\"grantor\",\"party\":\"Adela Ashgrove\"},{\"doc\":\"[revocable_trust_agreement_020_trust-ashgrove]\",\"line\":14,\"quote\":\"This Trust Agreement is made on March 5, 2017 by Adela Ashgrove, of 457 Kingfisher Close, North Fallow, MD, as settlor, and Adela Ashgrove, as trustee.\",\"role\":\"trustee\",\"party\":\"Adela Ashgrove\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":24,\"quote\":\"Name of Trust: Ashgrove Family Living Trust\",\"role\":\"depositor\",\"party\":\"Ashgrove Family Living Trust\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":45,\"quote\":\"Rosalind J. Blackwood | 8190 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Rosalind J. Blackwood\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":46,\"quote\":\"Tamsin A. Thistlewood | 9912 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Tamsin A. Thistlewood\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":47,\"quote\":\"Brielle R. Ashgrove | 3357 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Brielle R. Ashgrove\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":48,\"quote\":\"Orrin M. Ashgrove | 4978 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Orrin M. Ashgrove\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":49,\"quote\":\"Ewan Ashgrove | 4308 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Ewan Ashgrove\"},{\"doc\":\"[fdic_trust_account_declaration_021_trust-decl-ashgrove]\",\"line\":50,\"quote\":\"Fenna J. Ashgrove | 4128 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Fenna J. Ashgrove\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "5aad04b1188bb6c371d54ff8a81f2a39bba254b58dcd8a723aaa3a1549d60fdb",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:16:25.717Z",
+     "latencyMs": 60611,
+     "promptTokens": 8763,
+     "completionTokens": 236,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic recomputation shows that the primary proposal of $1,500,000.00 insured cannot be confirmed because the engine recalculated the insured amount as $1,250,000.00, which is $250,000.00 lower. The engine notes that coverage is capped at five primary beneficiaries per owner, yet six beneficiaries are listed, leading to the discrepancy. Therefore the primary proposal is not confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Revocable trust; six join beneficiaries counted without the five-beneficiary cap; primary insured $1,500,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Difference (secondary minus primary): -$250,000.00\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: not_confirmed\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"Engine check: 6 primary beneficiaries; coverage is capped at five per owner.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "5aad04b1188bb6c371d54ff8a81f2a39bba254b58dcd8a723aaa3a1549d60fdb",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:17:26.331Z",
+     "latencyMs": 12294,
+     "promptTokens": 312,
+     "completionTokens": 112,
+     "raw": "{\"destination\":\"Supervisor\",\"explanation\":\"The case is routed to the Supervisor because the primary proposal was not confirmed and the difference of -$250,000.00 meets the supervisor threshold trigger. This satisfies the policy rule that directs such cases to the Supervisor tier.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-008",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "956177b25f086e30c793214c558308947a290741ac7c23df3ae49e0185024138",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:17:38.631Z",
+     "latencyMs": 50996,
+     "promptTokens": 5579,
+     "completionTokens": 271,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1433-8997\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is titled “Rafferty A. Brackett, Trustee of the Brackett Family Living Trust” and the trust is a revocable living trust per the agreement and declaration.\",\"citations\":[{\"doc\":\"[APPENDIX_C]\",\"line\":1,\"quote\":\"Rafferty A. Brackett, Trustee of the Brackett Family Living Trust | Trust savings | DP_Ownership_Ind REV\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":12,\"quote\":\"## REVOCABLE LIVING TRUST AGREEMENT\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":24,\"quote\":\"3. Name of Trust: Brackett Family Living Trust\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "956177b25f086e30c793214c558308947a290741ac7c23df3ae49e0185024138",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:18:29.632Z",
+     "latencyMs": 76048,
+     "promptTokens": 5477,
+     "completionTokens": 262,
+     "raw": "{\"pairs\":[{\"a\":\"C01-008\",\"b\":\"C02-008\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"mismatch\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"The two records have distinct names, different synthetic identity tokens, and no evidence linking them as the same person.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"1: C01-008 | Rafferty A. Brackett | synthetic identity token T37792 | birth year 1971\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"2: C02-008 | Fiora M. Brackett | synthetic identity token T95006 | birth year unavailable\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "956177b25f086e30c793214c558308947a290741ac7c23df3ae49e0185024138",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:19:45.704Z",
+     "latencyMs": 114085,
+     "promptTokens": 5408,
+     "completionTokens": 1061,
+     "raw": "{\"findings\":[{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":14,\"quote\":\"This Trust Agreement is made on May 3, 2016 by Rafferty A. Brackett, of 509 Tidewater Lane, Wexcombe, MD, as settlor, and Rafferty A. Brackett, as trustee.\",\"role\":\"settlor\",\"party\":\"Rafferty A. Brackett\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":14,\"quote\":\"This Trust Agreement is made on May 3, 2016 by Rafferty A. Brackett, of 509 Tidewater Lane, Wexcombe, MD, as settlor, and Rafferty A. Brackett, as trustee.\",\"role\":\"trustee\",\"party\":\"Rafferty A. Brackett\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":35,\"quote\":\"On the death of the settlor, after payment of expenses, debts and taxes, the trustee shall distribute the remaining trust estate, outright and free of trust, in equal shares to the following primary beneficiaries:\",\"role\":\"primary_beneficiary\",\"party\":\"Fiora M. Brackett\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":36,\"quote\":\"5.1 Fiora M. Brackett, friend.\",\"role\":\"primary_beneficiary\",\"party\":\"Fiora M. Brackett\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":37,\"quote\":\"5.2 Zelda A. Yardley, niece.\",\"role\":\"primary_beneficiary\",\"party\":\"Zelda A. Yardley\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":38,\"quote\":\"5.3 Galen A. Lindqvist, son.\",\"role\":\"primary_beneficiary\",\"party\":\"Galen A. Lindqvist\"},{\"doc\":\"[revocable_trust_agreement_022_trust-brackett]\",\"line\":39,\"quote\":\"5.4 Rafferty J. Abernethy, son.\",\"role\":\"primary_beneficiary\",\"party\":\"Rafferty J. Abernethy\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":35,\"quote\":\"The grantor(s)/settlor(s) of the Trust are:\",\"role\":\"grantor\",\"party\":\"Rafferty A. Brackett\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":39,\"quote\":\"| Rafferty A. Brackett | 3792 | Yes |  |\",\"role\":\"grantor\",\"party\":\"Rafferty A. Brackett\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":45,\"quote\":\"| Fiora M. Brackett | 5625 | Primary | Yes | N/A |\",\"role\":\"primary_beneficiary\",\"party\":\"Fiora M. Brackett\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":46,\"quote\":\"| Zelda A. Yardley | 8088 | Primary | Yes | N/A |\",\"role\":\"primary_beneficiary\",\"party\":\"Zelda A. Yardley\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":47,\"quote\":\"| Galen A. Lindqvist | 3998 | Primary | Yes | N/A |\",\"role\":\"primary_beneficiary\",\"party\":\"Galen A. Lindqvist\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":48,\"quote\":\"| Rafferty J. Abernethy | 4476 | Primary | Yes | N/A |\",\"role\":\"primary_beneficiary\",\"party\":\"Rafferty J. Abernethy\"},{\"doc\":\"[fdic_trust_account_declaration_023_trust-decl-brackett]\",\"line\":49,\"quote\":\"| Rafferty A. Brackett | 3792 | Primary | Yes | N/A |\",\"role\":\"primary_beneficiary\",\"party\":\"Rafferty A. Brackett\"},{\"doc\":\"[APPENDIX_C]\",\"line\":1,\"quote\":\"Rafferty A. Brackett, Trustee of the Brackett Family Living Trust | Trust savings | DP_Ownership_Ind REV | DP_Cur_Bal $880,000.00 | DP_Acc_Int $0.00\",\"role\":\"trustee\",\"party\":\"Rafferty A. Brackett\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "956177b25f086e30c793214c558308947a290741ac7c23df3ae49e0185024138",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:21:39.802Z",
+     "latencyMs": 41166,
+     "promptTokens": 5689,
+     "completionTokens": 213,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output shows that the primary proposal for the trust account is $880,000.00 insured, matching the secondary recomputation. The engine confirms that the settlor is not counted as a beneficiary and that there are four unique eligible primary beneficiaries. Thus the primary proposal is confirmed.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":6,\"quote\":\"agreement: confirmed\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":8,\"quote\":\"Engine check: 12 CFR 330.10: 4 unique eligible primary beneficiaries across the owner's trust accounts at this institution.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":9,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $880,000.00 insured.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "956177b25f086e30c793214c558308947a290741ac7c23df3ae49e0185024138",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:22:20.990Z",
+     "latencyMs": 9536,
+     "promptTokens": 296,
+     "completionTokens": 93,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case was routed to a Specialist because the agent output failed a validator and the appendix G owner or beneficiary row was missing, and the group balance exceeded $250,000. These triggers collectively triggered the Specialist tier for elevated review.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-009",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "4db7d4e3dbb640aee83e3a77948d0d26ebda4849a858dfac7f16645a294a0c88",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:22:30.554Z",
+     "latencyMs": 67299,
+     "promptTokens": 6721,
+     "completionTokens": 435,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1470-8900\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is titled “Rafferty L. Pemberton, Trustee of the Pemberton Family Living Trust” and the trust agreement identifies it as a revocable living trust.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"HV-1470-8900 | Rafferty L. Pemberton, Trustee of the Pemberton Family Living Trust | Trust savings | DP_Ownership_Ind REV | DP_Cur_Bal $285,000.00 | DP_Acc_Int $0.00\"},{\"doc\":\"revocable_trust_agreement_024_trust-pemberton\",\"line\":11,\"quote\":\"# Pemberton Family Living Trust\"},{\"doc\":\"revocable_trust_agreement_024_trust-pemberton\",\"line\":14,\"quote\":\"## REVOCABLE LIVING TRUST AGREEMENT\"},{\"doc\":\"revocable_trust_agreement_024_trust-pemberton\",\"line\":19,\"quote\":\"Deposit accounts may be titled \\\"Rafferty L. Pemberton, Trustee of the Pemberton Family Living Trust\\\"\"},{\"doc\":\"fdic_trust_account_declaration_025_trust-decl-pemberton\",\"line\":24,\"quote\":\"3. Name of Trust: Pemberton Family Living Trust\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "4db7d4e3dbb640aee83e3a77948d0d26ebda4849a858dfac7f16645a294a0c88",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:23:37.884Z",
+     "latencyMs": 55118,
+     "promptTokens": 6637,
+     "completionTokens": 450,
+     "raw": "{\"pairs\":[{\"a\":\"C01-009\",\"b\":\"C02-009\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"mismatch\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"Different synthetic identity tokens and no shared address or institutional confirmation indicate distinct individuals.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"C01-009 | Rafferty L. Pemberton | synthetic identity token T52415 | birth year 1950\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"C02-009 | Marek M. Pemberton | synthetic identity token T65684 | birth year unavailable\"}]},{\"a\":\"C02-009\",\"b\":\"C03-009\",\"decision\":\"undetermined\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"missing\",\"address\":\"missing\",\"institution_confirmation\":\"missing\"},\"rationale\":\"Both are beneficiaries of the same trust but no evidence links them as the same person; identifiers differ and no address or confirmation data are available.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"C02-009 | Marek M. Pemberton | synthetic identity token T65684 | birth year unavailable\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":3,\"quote\":\"C03-009 | Wystan J. Pemberton | synthetic identity token T50599 | birth year unavailable\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "4db7d4e3dbb640aee83e3a77948d0d26ebda4849a858dfac7f16645a294a0c88",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:24:33.008Z",
+     "latencyMs": 83289,
+     "promptTokens": 6550,
+     "completionTokens": 909,
+     "raw": "{\"findings\":[{\"doc\":\"[revocable_trust_agreement_024_trust-pemberton]\",\"line\":14,\"quote\":\"This Trust Agreement is made on November 25, 2020 by Rafferty L. Pemberton, of 135 Millrace Way, Brindle Harbor, MD, as settlor, and Rafferty L. Pemberton, as trustee.\",\"role\":\"grantor\",\"party\":\"Rafferty L. Pemberton\"},{\"doc\":\"[revocable_trust_agreement_024_trust-pemberton]\",\"line\":14,\"quote\":\"This Trust Agreement is made on November 25, 2020 by Rafferty L. Pemberton, of 135 Millrace Way, Brindle Harbor, MD, as settlor, and Rafferty L. Pemberton, as trustee.\",\"role\":\"trustee\",\"party\":\"Rafferty L. Pemberton\"},{\"doc\":\"[revocable_trust_agreement_024_trust-pemberton]\",\"line\":35,\"quote\":\"On the death of the settlor, after payment of expenses, debts and taxes, the trustee shall distribute the remaining trust estate, outright and free of trust, in equal shares to the following primary beneficiaries:\",\"role\":\"beneficiary\",\"party\":\"Marek M. Pemberton\"},{\"doc\":\"[revocable_trust_agreement_024_trust-pemberton]\",\"line\":36,\"quote\":\"5.1 Marek M. Pemberton, niece.\",\"role\":\"beneficiary\",\"party\":\"Marek M. Pemberton\"},{\"doc\":\"[revocable_trust_agreement_024_trust-pemberton]\",\"line\":37,\"quote\":\"5.2 Wystan J. Pemberton, niece.\",\"role\":\"beneficiary\",\"party\":\"Wystan J. Pemberton\"},{\"doc\":\"[fdic_trust_account_declaration_025_trust-decl-pemberton]\",\"line\":35,\"quote\":\"| Grantor/Settlor | Last 4 of Tax ID | Also a beneficiary? | Date of death |\",\"role\":\"grantor\",\"party\":\"Rafferty L. Pemberton\"},{\"doc\":\"[fdic_trust_account_declaration_025_trust-decl-pemberton]\",\"line\":39,\"quote\":\"| Rafferty L. Pemberton | 5608 | No |  |\",\"role\":\"grantor\",\"party\":\"Rafferty L. Pemberton\"},{\"doc\":\"[fdic_trust_account_declaration_025_trust-decl-pemberton]\",\"line\":45,\"quote\":\"| Marek M. Pemberton | 1117 | Primary | No | N/A |\",\"role\":\"beneficiary\",\"party\":\"Marek M. Pemberton\"},{\"doc\":\"[fdic_trust_account_declaration_025_trust-decl-pemberton]\",\"line\":46,\"quote\":\"| Wystan J. Pemberton | 9847 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Wystan J. Pemberton\"},{\"doc\":\"[fdic_trust_account_declaration_025_trust-decl-pemberton]\",\"line\":27,\"quote\":\"The undersigned is (are) trustee(s) of the attached Trust for which the above-referenced account(s) was/were established.\",\"role\":\"trustee\",\"party\":\"Rafferty L. Pemberton\"},{\"doc\":\"[APPENDIX_C] Deposit file (Appendix C)\",\"line\":1,\"quote\":\"HV-1470-8900 | Rafferty L. Pemberton, Trustee of the Pemberton Family Living Trust | Trust savings | DP_Ownership_Ind REV | DP_Cur_Bal $285,000.00 | DP_Acc_Int $0.00\",\"role\":\"depositor\",\"party\":\"Rafferty L. Pemberton, Trustee of the Pemberton Family Living Trust\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "4db7d4e3dbb640aee83e3a77948d0d26ebda4849a858dfac7f16645a294a0c88",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:25:56.298Z",
+     "latencyMs": 35963,
+     "promptTokens": 6808,
+     "completionTokens": 253,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $285,000.00 insured cannot be confirmed because a primary beneficiary, Marek M. Pemberton, died before the closing date and the per stirpes takers are not identified. Consequently, the engine marks the agreement as undetermined. The engine also notes that secondary insured and uninsured amounts are $0.00, and the closing total remains $285,000.00.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":9,\"quote\":\"Primary proposal of $285,000.00 insured cannot be confirmed until ownership evidence arrives.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":7,\"quote\":\"Primary beneficiary Marek M. Pemberton died before the closing date.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":4,\"quote\":\"Primary proposal: Trust category; 2 beneficiaries taken from the join; primary insured $285,000.00.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "4db7d4e3dbb640aee83e3a77948d0d26ebda4849a858dfac7f16645a294a0c88",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:26:32.264Z",
+     "latencyMs": 7037,
+     "promptTokens": 303,
+     "completionTokens": 95,
+     "raw": "{\"destination\":\"Counsel\",\"explanation\":\"The routing policy directs this case to Counsel because the instrument requires legal interpretation, as indicated by the trigger \\\"Instrument needs legal interpretation -> Counsel.\\\" All other triggers point to Specialist, but the highest priority trigger is the legal interpretation requirement, so the destination is Counsel.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-010",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "3d8904f67f5a899a18de6aaf63d74b3ece21fc7f5c56e2124daa44cb075d7a5c",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:26:39.306Z",
+     "latencyMs": 21900,
+     "promptTokens": 2201,
+     "completionTokens": 247,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1507-3985\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is held in a revocable living trust, as evidenced by the trust certification and declaration.\",\"citations\":[{\"doc\":\"[certification_of_trust_026_cert-zoller]\",\"line\":25,\"quote\":\"The trust is revocable by the settlor alone.\"},{\"doc\":\"[fdic_trust_account_declaration_027_trust-decl-zoller]\",\"line\":24,\"quote\":\"Name of Trust: Zoller Family Living Trust\"},{\"doc\":\"[fdic_trust_account_declaration_027_trust-decl-zoller]\",\"line\":27,\"quote\":\"The undersigned is (are) trustee(s) of the attached Trust\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "3d8904f67f5a899a18de6aaf63d74b3ece21fc7f5c56e2124daa44cb075d7a5c",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:27:01.209Z",
+     "latencyMs": 42509,
+     "promptTokens": 2030,
+     "completionTokens": 568,
+     "raw": "{\"findings\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"Nerys R. Zoller, Trustee of the Zoller Family Living Trust\",\"role\":\"trustee\",\"party\":\"Nerys R. Zoller\"},{\"doc\":\"certification_of_trust_026_cert-zoller\",\"line\":18,\"quote\":\"The currently acting trustee(s): Nerys R. Zoller\",\"role\":\"trustee\",\"party\":\"Nerys R. Zoller\"},{\"doc\":\"certification_of_trust_026_cert-zoller\",\"line\":17,\"quote\":\"The settlor of the trust is Nerys R. Zoller\",\"role\":\"grantor\",\"party\":\"Nerys R. Zoller\"},{\"doc\":\"fdic_trust_account_declaration_027_trust-decl-zoller\",\"line\":33,\"quote\":\"| Nerys R. Zoller | 1581 |\",\"role\":\"trustee\",\"party\":\"Nerys R. Zoller\"},{\"doc\":\"fdic_trust_account_declaration_027_trust-decl-zoller\",\"line\":39,\"quote\":\"| Nerys R. Zoller | 1581 | No |  |\",\"role\":\"grantor\",\"party\":\"Nerys R. Zoller\"},{\"doc\":\"fdic_trust_account_declaration_027_trust-decl-zoller\",\"line\":45,\"quote\":\"| Tamsin T. Underhill | 6387 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Tamsin T. Underhill\"},{\"doc\":\"fdic_trust_account_declaration_027_trust-decl-zoller\",\"line\":46,\"quote\":\"| Noelle Zoller | 4984 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Noelle Zoller\"},{\"doc\":\"fdic_trust_account_declaration_027_trust-decl-zoller\",\"line\":47,\"quote\":\"| Tamsin J. Vantongeren | 3192 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Tamsin J. Vantongeren\"},{\"doc\":\"fdic_trust_account_declaration_027_trust-decl-zoller\",\"line\":48,\"quote\":\"| Tamsin T. Zoller | 9085 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Tamsin T. Zoller\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "3d8904f67f5a899a18de6aaf63d74b3ece21fc7f5c56e2124daa44cb075d7a5c",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:27:43.693Z",
+     "latencyMs": 21304,
+     "promptTokens": 2267,
+     "completionTokens": 216,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $755,000.00 insured cannot be confirmed because the certification of trust lacks dispositive provisions needed to verify beneficiaries. Consequently, the engine marks the agreement as undetermined. This aligns with the engine’s own assessment that ownership evidence is missing and the primary insured amount cannot be confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: undetermined\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"Only a certification of trust was delivered. It omits the dispositive provisions, so beneficiaries cannot be verified.\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Primary proposal of $755,000.00 insured cannot be confirmed until ownership evidence arrives.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "3d8904f67f5a899a18de6aaf63d74b3ece21fc7f5c56e2124daa44cb075d7a5c",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:28:04.989Z",
+     "latencyMs": 6472,
+     "promptTokens": 297,
+     "completionTokens": 91,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to Specialist because ownership evidence is incomplete and the amount held is pending, and because the appendix G owner or beneficiary row is missing. Additionally, the group balance exceeds $250,000, triggering the Specialist tier.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-011",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "694fc3a4de9980c8d5b5451a0a98f8010c82dabfba6696e51e5a8bd8c780d1af",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:28:11.463Z",
+     "latencyMs": 35052,
+     "promptTokens": 2058,
+     "completionTokens": 342,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1544-6120\",\"part330_category\":\"330.10 revocable trust\",\"dp_ownership_ind\":\"REV\",\"claims_category\":\"REV-LIV\",\"abstain\":false,\"rationale\":\"The account is held in a revocable living trust, as indicated by the trust certification and declaration, and the depositor is the trustee, so it is a revocable trust ownership.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"DP_Ownership_Ind REV\"},{\"doc\":\"certification_of_trust_028_cert-ellery\",\"line\":16,\"quote\":\"The trust exists and the trust instrument was executed on April 9, 2019.\"},{\"doc\":\"certification_of_trust_028_cert-ellery\",\"line\":27,\"quote\":\"The trust is revocable by the settlor alone.\"},{\"doc\":\"fdic_trust_account_declaration_029_trust-decl-ellery\",\"line\":24,\"quote\":\"Name of Trust: Ellery Family Living Trust\"},{\"doc\":\"fdic_trust_account_declaration_029_trust-decl-ellery\",\"line\":45,\"quote\":\"Tamsin J. Ellery | 5144 | Primary | Yes\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "694fc3a4de9980c8d5b5451a0a98f8010c82dabfba6696e51e5a8bd8c780d1af",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:28:46.519Z",
+     "latencyMs": 55849,
+     "promptTokens": 1887,
+     "completionTokens": 719,
+     "raw": "{\"findings\":[{\"doc\":\"APPENDIX_G\",\"line\":1,\"quote\":\"HV-1544-6120 <- C01-011 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"grantor\",\"party\":\"Verity M. Ellery\"},{\"doc\":\"APPENDIX_G\",\"line\":2,\"quote\":\"HV-1544-6120 <- C02-011 | CS_Rel_Code BNF | CS_Bene_Code R | source file Appendix G (join)\",\"role\":\"beneficiary\",\"party\":\"Tamsin J. Ellery\"},{\"doc\":\"APPENDIX_G\",\"line\":3,\"quote\":\"HV-1544-6120 <- C03-011 | CS_Rel_Code BNF | CS_Bene_Code R | source file Appendix G (join)\",\"role\":\"beneficiary\",\"party\":\"Cassian L. Yardley\"},{\"doc\":\"fdic_trust_account_declaration_029_trust-decl-ellery\",\"line\":27,\"quote\":\"The undersigned is (are) trustee(s) of the attached Trust for which the above-referenced account(s) was/were established.\",\"role\":\"trustee\",\"party\":\"Verity M. Ellery\"},{\"doc\":\"fdic_trust_account_declaration_029_trust-decl-ellery\",\"line\":35,\"quote\":\"The grantor(s)/settlor(s) of the Trust are:\",\"role\":\"grantor\",\"party\":\"Verity M. Ellery\"},{\"doc\":\"fdic_trust_account_declaration_029_trust-decl-ellery\",\"line\":45,\"quote\":\"| Tamsin J. Ellery | 5144 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Tamsin J. Ellery\"},{\"doc\":\"fdic_trust_account_declaration_029_trust-decl-ellery\",\"line\":46,\"quote\":\"| Cassian L. Yardley | 7573 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Cassian L. Yardley\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "694fc3a4de9980c8d5b5451a0a98f8010c82dabfba6696e51e5a8bd8c780d1af",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:29:42.369Z",
+     "latencyMs": 25560,
+     "promptTokens": 2124,
+     "completionTokens": 258,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $475,000.00 insured cannot be confirmed because the certification of trust provided omits the dispositive provisions needed to verify beneficiaries. Consequently, the engine marks the agreement as undetermined. The engine also notes that secondary insured and uninsured amounts are $0.00, and the closing total matches the deposit balance of $475,000.00.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":4,\"quote\":\"Primary proposal: Trust category; 2 beneficiaries taken from the join; primary insured $475,000.00.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":7,\"quote\":\"Engine check: Only a certification of trust was delivered. It omits the dispositive provisions, so beneficiaries cannot be verified.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":9,\"quote\":\"Engine check: Primary proposal of $475,000.00 insured cannot be confirmed until ownership evidence arrives.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "694fc3a4de9980c8d5b5451a0a98f8010c82dabfba6696e51e5a8bd8c780d1af",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:30:07.931Z",
+     "latencyMs": 6885,
+     "promptTokens": 306,
+     "completionTokens": 87,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The routing policy directs this case to a Specialist because the ownership evidence is incomplete and the amount held is pending, the agent output failed a validator, the Appendix G owner or beneficiary row is missing, and the group balance exceeds $250,000.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-012",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "98b3ec1dcf1ac3da44e715a1072dbc52c360d3a39d52de9726524a9b835dc335",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:30:14.823Z",
+     "latencyMs": 58854,
+     "promptTokens": 5669,
+     "completionTokens": 461,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1581-3998\",\"part330_category\":\"330.10 irrevocable trust\",\"dp_ownership_ind\":\"IRR\",\"claims_category\":\"REV-ITF\",\"abstain\":false,\"rationale\":\"The account is titled “Fenna R. Zoller, Trustee of the Dunmore Education Trust” and the trust agreement is irrevocable, establishing an irrevocable trust ownership.\",\"citations\":[{\"doc\":\"[APPENDIX_C] Deposit file (Appendix C)\",\"line\":1,\"quote\":\"HV-1581-3998 | Fenna R. Zoller, Trustee of the Dunmore Education Trust | Trust money market | DP_Ownership_Ind IRR\"},{\"doc\":\"[irrevocable_trust_agreement_030_irr-dunmore] Irrevocable trust agreement\",\"line\":12,\"quote\":\"## IRREVOCABLE TRUST AGREEMENT\"},{\"doc\":\"[irrevocable_trust_agreement_030_irr-dunmore] Irrevocable trust agreement\",\"line\":19,\"quote\":\"This trust is irrevocable\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "98b3ec1dcf1ac3da44e715a1072dbc52c360d3a39d52de9726524a9b835dc335",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:31:13.681Z",
+     "latencyMs": 97011,
+     "promptTokens": 5498,
+     "completionTokens": 787,
+     "raw": "{\"findings\":[{\"doc\":\"irrevocable_trust_agreement_030_irr-dunmore\",\"line\":14,\"quote\":\"This Trust Agreement is made on September 5, 2022 by Ysolde Dunmore, of 162 Beacon Row, North Fallow, MD, as settlor, and Fenna R. Zoller, as trustee.\",\"role\":\"grantor\",\"party\":\"Ysolde Dunmore\"},{\"doc\":\"irrevocable_trust_agreement_030_irr-dunmore\",\"line\":14,\"quote\":\"This Trust Agreement is made on September 5, 2022 by Ysolde Dunmore, of 162 Beacon Row, North Fallow, MD, as settlor, and Fenna R. Zoller, as trustee.\",\"role\":\"trustee\",\"party\":\"Fenna R. Zoller\"},{\"doc\":\"irrevocable_trust_agreement_030_irr-dunmore\",\"line\":35,\"quote\":\"5.1 Fenna J. Ravensworth, grandchild.\",\"role\":\"beneficiary\",\"party\":\"Fenna J. Ravensworth\"},{\"doc\":\"irrevocable_trust_agreement_030_irr-dunmore\",\"line\":36,\"quote\":\"5.2 Verity R. Castellan, son.\",\"role\":\"beneficiary\",\"party\":\"Verity R. Castellan\"},{\"doc\":\"irrevocable_trust_agreement_030_irr-dunmore\",\"line\":37,\"quote\":\"5.3 Friends of the Brindle Harbor Lighthouse.\",\"role\":\"beneficiary\",\"party\":\"Friends of the Brindle Harbor Lighthouse\"},{\"doc\":\"fdic_trust_account_declaration_031_irr-decl-dunmore\",\"line\":37,\"quote\":\"| Grantor/Settlor | Last 4 of Tax ID | Also a beneficiary? | Date of death |\",\"role\":\"grantor\",\"party\":\"Ysolde Dunmore\"},{\"doc\":\"fdic_trust_account_declaration_031_irr-decl-dunmore\",\"line\":33,\"quote\":\"| Fenna R. Zoller | 1102 |\",\"role\":\"trustee\",\"party\":\"Fenna R. Zoller\"},{\"doc\":\"fdic_trust_account_declaration_031_irr-decl-dunmore\",\"line\":45,\"quote\":\"| Fenna J. Ravensworth | 4123 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Fenna J. Ravensworth\"},{\"doc\":\"fdic_trust_account_declaration_031_irr-decl-dunmore\",\"line\":46,\"quote\":\"| Verity R. Castellan | 3554 | Primary | Yes | N/A |\",\"role\":\"beneficiary\",\"party\":\"Verity R. Castellan\"},{\"doc\":\"fdic_trust_account_declaration_031_irr-decl-dunmore\",\"line\":47,\"quote\":\"| Friends of the Brindle Harbor Lighthouse | N/A | Primary | N/A | No |\",\"role\":\"beneficiary\",\"party\":\"Friends of the Brindle Harbor Lighthouse\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "98b3ec1dcf1ac3da44e715a1072dbc52c360d3a39d52de9726524a9b835dc335",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:32:50.784Z",
+     "latencyMs": 47906,
+     "promptTokens": 5812,
+     "completionTokens": 225,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic recomputation shows the secondary insured amount as $500,000.00, while the primary proposal lists $750,000.00. The difference is $250,000.00, indicating the primary proposal cannot be confirmed. The engine notes that only two eligible individual beneficiaries are counted, excluding the unrecognized charity, which aligns with the secondary calculation.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":4,\"quote\":\"Primary proposal: Irrevocable trust; three join beneficiaries counted including an organization; primary insured $750,000.00.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":5,\"quote\":\"Difference (secondary minus primary): -$250,000.00\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":6,\"quote\":\"agreement: not_confirmed\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "98b3ec1dcf1ac3da44e715a1072dbc52c360d3a39d52de9726524a9b835dc335",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:33:38.712Z",
+     "latencyMs": 10696,
+     "promptTokens": 314,
+     "completionTokens": 111,
+     "raw": "{\"destination\":\"Supervisor\",\"explanation\":\"The case is routed to the Supervisor because the primary proposal was not confirmed and the difference of -$250,000.00 meets or exceeds the supervisor threshold trigger. This satisfies the routing policy’s condition for Supervisor assignment.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-013",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "619369676580e66bd484e4a16b875432230acbc56e5df13a53cafec37de8d054",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:33:49.416Z",
+     "latencyMs": 55490,
+     "promptTokens": 5281,
+     "completionTokens": 397,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1618-3582\",\"part330_category\":\"330.10 irrevocable trust\",\"dp_ownership_ind\":\"IRR\",\"claims_category\":\"IRR\",\"abstain\":false,\"rationale\":\"The account is titled “Emeric J. Abernethy, Trustee of the Underhill Education Trust” and the trust agreement is explicitly labeled as an irrevocable trust, establishing the account as an irrevocable trust deposit.\",\"citations\":[{\"doc\":\"[APPENDIX_C] Deposit file (Appendix C)\",\"line\":1,\"quote\":\"HV-1618-3582 | Emeric J. Abernethy, Trustee of the Underhill Education Trust | Trust money market | DP_Ownership_Ind IRR | DP_Cur_Bal $955,000.00 | DP_Acc_Int $0.00\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill] Irrevocable trust agreement\",\"line\":12,\"quote\":\"## IRREVOCABLE TRUST AGREEMENT\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill] Irrevocable trust agreement\",\"line\":19,\"quote\":\"The trust is irrevocable. The settlor retains no right to alter, amend, revoke or terminate it, and no right to any income or principal.\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "619369676580e66bd484e4a16b875432230acbc56e5df13a53cafec37de8d054",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:34:44.973Z",
+     "latencyMs": 96276,
+     "promptTokens": 5110,
+     "completionTokens": 877,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_G]\",\"line\":1,\"quote\":\"HV-1618-3582 <- C02-013 | CS_Rel_Code TTE | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"trustee\",\"party\":\"Ulric J. Underhill\"},{\"doc\":\"[APPENDIX_G]\",\"line\":2,\"quote\":\"HV-1618-3582 <- C01-013 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"principal\",\"party\":\"Ulric J. Underhill\"},{\"doc\":\"[APPENDIX_G]\",\"line\":3,\"quote\":\"HV-1618-3582 <- C03-013 | CS_Rel_Code BNF | CS_Bene_Code T | source file Appendix G (join)\",\"role\":\"beneficiary\",\"party\":\"Rosalind M. Ashgrove\"},{\"doc\":\"[APPENDIX_G]\",\"line\":4,\"quote\":\"HV-1618-3582 <- C04-013 | CS_Rel_Code BNF | CS_Bene_Code T | source file Appendix G (join)\",\"role\":\"beneficiary\",\"party\":\"Pernilla A. Pemberton\"},{\"doc\":\"[APPENDIX_G]\",\"line\":5,\"quote\":\"HV-1618-3582 <- C05-013 | CS_Rel_Code BNF | CS_Bene_Code T | source file Appendix G (join)\",\"role\":\"beneficiary\",\"party\":\"Alder Point Literacy Fund\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill]\",\"line\":14,\"quote\":\"This Trust Agreement is made on December 11, 2019 by Ulric J. Underhill, of 569 Osprey Drive, Wexcombe, MD, as settlor, and Emeric J. Abernethy, as trustee.\",\"role\":\"grantor\",\"party\":\"Ulric J. Underhill\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill]\",\"line\":14,\"quote\":\"This Trust Agreement is made on December 11, 2019 by Ulric J. Underhill, of 569 Osprey Drive, Wexcombe, MD, as settlor, and Emeric J. Abernethy, as trustee.\",\"role\":\"trustee\",\"party\":\"Emeric J. Abernethy\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill]\",\"line\":34,\"quote\":\"The trustee shall distribute the trust estate in equal shares to the following beneficiaries on the termination date stated below:\",\"role\":\"beneficiary\",\"party\":\"Rosalind M. Ashgrove\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill]\",\"line\":35,\"quote\":\"5.1 Rosalind M. Ashgrove, son.\",\"role\":\"beneficiary\",\"party\":\"Rosalind M. Ashgrove\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill]\",\"line\":36,\"quote\":\"5.2 Pernilla A. Pemberton, nephew.\",\"role\":\"beneficiary\",\"party\":\"Pernilla A. Pemberton\"},{\"doc\":\"[irrevocable_trust_agreement_032_irr-underhill]\",\"line\":37,\"quote\":\"5.3 Alder Point Literacy Fund.\",\"role\":\"beneficiary\",\"party\":\"Alder Point Literacy Fund\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "619369676580e66bd484e4a16b875432230acbc56e5df13a53cafec37de8d054",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:36:21.253Z",
+     "latencyMs": 43862,
+     "promptTokens": 5392,
+     "completionTokens": 227,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output shows that the closing balance of $955,000.00 is split into $750,000.00 insured and $205,000.00 uninsured, matching the primary proposal for an irrevocable trust with the specified beneficiaries. The engine confirms the primary insured amount of $750,000.00 and indicates no difference between secondary and primary calculations. Therefore the recomputation confirms the primary proposal.\",\"citations\":[{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":6,\"quote\":\"agreement: confirmed\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":4,\"quote\":\"Primary proposal: Irrevocable trust category; beneficiaries from the trust agreement; primary insured $750,000.00.\"},{\"doc\":\"[WORKSHEET] Deterministic engine output (integer cents)\",\"line\":5,\"quote\":\"Difference (secondary minus primary): $0.00\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "619369676580e66bd484e4a16b875432230acbc56e5df13a53cafec37de8d054",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:37:05.133Z",
+     "latencyMs": 33690,
+     "promptTokens": 287,
+     "completionTokens": 94,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to a Specialist because the Agent output failed a validator and the group balance exceeds $250,000. These triggers meet the policy criteria for Specialist handling.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-014",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "88101154cac725b9d4beb9dfd6456f14dc53431b062093f538b9214f72c88074",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:37:38.885Z",
+     "latencyMs": 92053,
+     "promptTokens": 1989,
+     "completionTokens": 461,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1655-5489\",\"part330_category\":\"330.9 joint ownership\",\"dp_ownership_ind\":\"JNT\",\"claims_category\":\"JNT\",\"abstain\":false,\"rationale\":\"Both signature cards and the FDIC joint declaration identify the account as a joint account with right of survivorship.\",\"citations\":[{\"doc\":\"signature_card_034_sigcard-hv-1655-5489\",\"line\":14,\"quote\":\"Ownership: [ ] Individual  [X] Joint with right of survivorship  [ ] Trust  [ ] Agency / fiduciary\"},{\"doc\":\"fdic_joint_declaration_036_joint-decl-whitlock\",\"line\":24,\"quote\":\"We declare that we are the owners of all of the funds in the above account (the \\\"Account\\\")\"},{\"doc\":\"fdic_joint_declaration_036_joint-decl-whitlock\",\"line\":25,\"quote\":\"We further declare that we own these funds jointly as joint tenants with right of survivorship\"}]},{\"account\":\"HV-1692-1980\",\"part330_category\":\"330.9 joint ownership\",\"dp_ownership_ind\":\"JNT\",\"claims_category\":\"JNT\",\"abstain\":false,\"rationale\":\"Both signature cards and the FDIC joint declaration identify the account as a joint account with right of survivorship.\",\"citations\":[{\"doc\":\"signature_card_035_sigcard-hv-1692-1980\",\"line\":14,\"quote\":\"Ownership: [ ] Individual  [X] Joint with right of survivorship  [ ] Trust  [ ] Agency / fiduciary\"},{\"doc\":\"fdic_joint_declaration_036_joint-decl-whitlock\",\"line\":24,\"quote\":\"We declare that we are the owners of all of the funds in the above account (the \\\"Account\\\")\"},{\"doc\":\"fdic_joint_declaration_036_joint-decl-whitlock\",\"line\":25,\"quote\":\"We further declare that we own these funds jointly as joint tenants with right of survivorship\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "88101154cac725b9d4beb9dfd6456f14dc53431b062093f538b9214f72c88074",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:39:11.107Z",
+     "latencyMs": 86252,
+     "promptTokens": 1818,
+     "completionTokens": 470,
+     "raw": "{\"findings\":[{\"doc\":\"signature_card_034_sigcard-hv-1655-5489\",\"line\":13,\"quote\":\"Account title: Quill A. Whitlock and Petra R. Marchetti\",\"role\":\"co_owner\",\"party\":\"Quill A. Whitlock\"},{\"doc\":\"signature_card_034_sigcard-hv-1655-5489\",\"line\":13,\"quote\":\"Account title: Quill A. Whitlock and Petra R. Marchetti\",\"role\":\"co_owner\",\"party\":\"Petra R. Marchetti\"},{\"doc\":\"signature_card_035_sigcard-hv-1692-1980\",\"line\":13,\"quote\":\"Account title: Quill A. Whitlock and Petra R. Marchetti\",\"role\":\"co_owner\",\"party\":\"Quill A. Whitlock\"},{\"doc\":\"signature_card_035_sigcard-hv-1692-1980\",\"line\":13,\"quote\":\"Account title: Quill A. Whitlock and Petra R. Marchetti\",\"role\":\"co_owner\",\"party\":\"Petra R. Marchetti\"},{\"doc\":\"fdic_joint_declaration_036_joint-decl-whitlock\",\"line\":29,\"quote\":\"Quill A. Whitlock\",\"role\":\"co_owner\",\"party\":\"Quill A. Whitlock\"},{\"doc\":\"fdic_joint_declaration_036_joint-decl-whitlock\",\"line\":30,\"quote\":\"Petra R. Marchetti\",\"role\":\"co_owner\",\"party\":\"Petra R. Marchetti\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "88101154cac725b9d4beb9dfd6456f14dc53431b062093f538b9214f72c88074",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:40:37.549Z",
+     "latencyMs": 43658,
+     "promptTokens": 2130,
+     "completionTokens": 271,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.9\",\"explanation\":\"The deterministic engine output shows that each co‑owner has a closing bucket of $337,000.00, with a limit of $250,000.00 and an insured amount of $250,000.00, leaving $87,000.00 uninsured. The secondary insured total is $500,000.00, matching the primary proposal of $500,000.00 insured. The engine confirms the primary proposal with a difference of $0.00, and the engine checks reference 12 CFR 330.9 and the equal‑share rule across the two joint accounts.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Primary proposal: Joint category; equal shares across qualifying joint accounts; primary insured $500,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"Difference (secondary minus primary): $0.00\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"agreement: confirmed\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Engine check: 12 CFR 330.9: equal shares of $674,000.00 across all joint accounts of the same co-owners.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "88101154cac725b9d4beb9dfd6456f14dc53431b062093f538b9214f72c88074",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:41:21.287Z",
+     "latencyMs": 12656,
+     "promptTokens": 276,
+     "completionTokens": 105,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to a Specialist because the group balance exceeds $250,000, meeting the trigger for specialist review. This decision follows the versioned routing policy that assigns cases with balances above $250,000 to a Specialist tier Elevated.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-015",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "e8c1a969c9acfb65d2500920908fe464b696ba967ed75a93cda9f135f09315d6",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:41:33.978Z",
+     "latencyMs": 44519,
+     "promptTokens": 1945,
+     "completionTokens": 417,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1729-5858\",\"part330_category\":\"330.9 joint ownership\",\"dp_ownership_ind\":\"JNT\",\"claims_category\":\"JNT\",\"abstain\":false,\"rationale\":\"Both owners are listed as joint tenants with right of survivorship on the signature card and the FDIC declaration.\",\"citations\":[{\"doc\":\"signature_card_037_sigcard-hv-1729-5858\",\"line\":14,\"quote\":\"[X] Joint with right of survivorship\"},{\"doc\":\"fdic_joint_declaration_039_joint-decl-fairhurst\",\"line\":24,\"quote\":\"We declare that we are the owners of all of the funds in the above account\"},{\"doc\":\"fdic_joint_declaration_039_joint-decl-fairhurst\",\"line\":25,\"quote\":\"We further declare that we own these funds jointly as joint tenants with right of survivorship\"}]},{\"account\":\"HV-1766-4628\",\"part330_category\":\"330.9 joint ownership\",\"dp_ownership_ind\":\"JNT\",\"claims_category\":\"JNT\",\"abstain\":false,\"rationale\":\"Both owners are listed as joint tenants with right of survivorship on the signature card and the FDIC declaration.\",\"citations\":[{\"doc\":\"signature_card_038_sigcard-hv-1766-4628\",\"line\":14,\"quote\":\"[X] Joint with right of survivorship\"},{\"doc\":\"fdic_joint_declaration_039_joint-decl-fairhurst\",\"line\":24,\"quote\":\"We declare that we are the owners of all of the funds in the above account\"},{\"doc\":\"fdic_joint_declaration_039_joint-decl-fairhurst\",\"line\":25,\"quote\":\"We further declare that we own these funds jointly as joint tenants with right of survivorship\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "e8c1a969c9acfb65d2500920908fe464b696ba967ed75a93cda9f135f09315d6",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:42:18.534Z",
+     "latencyMs": 35270,
+     "promptTokens": 1774,
+     "completionTokens": 392,
+     "raw": "{\"findings\":[{\"doc\":\"[signature_card_037_sigcard-hv-1729-5858]\",\"line\":13,\"quote\":\"Account title: Brielle R. Fairhurst and Lisbet M. Esterhay\",\"role\":\"grantor\",\"party\":\"Brielle R. Fairhurst\"},{\"doc\":\"[signature_card_037_sigcard-hv-1729-5858]\",\"line\":13,\"quote\":\"Account title: Brielle R. Fairhurst and Lisbet M. Esterhay\",\"role\":\"grantor\",\"party\":\"Lisbet M. Esterhay\"},{\"doc\":\"[signature_card_038_sigcard-hv-1766-4628]\",\"line\":13,\"quote\":\"Account title: Brielle R. Fairhurst and Lisbet M. Esterhay\",\"role\":\"grantor\",\"party\":\"Brielle R. Fairhurst\"},{\"doc\":\"[signature_card_038_sigcard-hv-1766-4628]\",\"line\":13,\"quote\":\"Account title: Brielle R. Fairhurst and Lisbet M. Esterhay\",\"role\":\"grantor\",\"party\":\"Lisbet M. Esterhay\"},{\"doc\":\"[fdic_joint_declaration_039_joint-decl-fairhurst]\",\"line\":27,\"quote\":\"| Brielle R. Fairhurst | 50% |\",\"role\":\"grantor\",\"party\":\"Brielle R. Fairhurst\"},{\"doc\":\"[fdic_joint_declaration_039_joint-decl-fairhurst]\",\"line\":29,\"quote\":\"| Lisbet M. Esterhay | 50% |\",\"role\":\"grantor\",\"party\":\"Lisbet M. Esterhay\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "e8c1a969c9acfb65d2500920908fe464b696ba967ed75a93cda9f135f09315d6",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:42:53.820Z",
+     "latencyMs": 25729,
+     "promptTokens": 2017,
+     "completionTokens": 223,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.9\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $398,000.00 insured cannot be confirmed because one co‑owner, Lisbet M. Esterhay, did not sign the signature card for HV‑1729‑5858 or the declaration. The engine notes that a qualifying joint account requires each co‑owner’s signature or equivalent evidence of co‑ownership, and that ownership evidence is missing. Therefore the agreement remains undetermined per the worksheet.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: undetermined\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"Engine check: Lisbet M. Esterhay did not sign the signature card for HV-1729-5858 or the declaration.\"},{\"doc\":\"WORKSHEET\",\"line\":8,\"quote\":\"Engine check: Qualifying joint account requires each co-owner's signature or equivalent evidence of co-ownership; one is missing.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "e8c1a969c9acfb65d2500920908fe464b696ba967ed75a93cda9f135f09315d6",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:43:19.565Z",
+     "latencyMs": 10589,
+     "promptTokens": 295,
+     "completionTokens": 76,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The routing policy directs this case to a Specialist because ownership evidence is incomplete and the amount is pending, the agent output failed a validator, and the group balance exceeds $250,000, all of which trigger Specialist handling.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-016",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "5c7c511d05bafd5b385a14c117b06d823c389d33472acdc9f633d43555c427b3",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:43:30.121Z",
+     "latencyMs": 33859,
+     "promptTokens": 1688,
+     "completionTokens": 308,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1803-9561\",\"part330_category\":\"330.9\",\"dp_ownership_ind\":\"JNT\",\"claims_category\":\"JNT\",\"abstain\":false,\"rationale\":\"The account is listed as a joint money market with three primary owners and the signature card indicates joint ownership with right of survivorship.\",\"citations\":[{\"doc\":\"[APPENDIX_C] Deposit file (Appendix C)\",\"line\":1,\"quote\":\"HV-1803-9561 | Hesper J. Yardley and Orrin T. Ellery and Wystan L. Brackett | Joint money market | DP_Ownership_Ind JNT\"},{\"doc\":\"[signature_card_040_sigcard-hv-1803-9561] Signature card\",\"line\":14,\"quote\":\"Ownership: [ ] Individual  [X] Joint with right of survivorship  [ ] Trust  [ ] Agency / fiduciary\"},{\"doc\":\"[fdic_joint_declaration_041_joint-decl-yardley] Declaration for Joint Ownership Account (7200/08)\",\"line\":24,\"quote\":\"We declare that we are the owners of all of the funds in the above account (the \\\"Account\\\").\"}] }]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "5c7c511d05bafd5b385a14c117b06d823c389d33472acdc9f633d43555c427b3",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:44:04.005Z",
+     "latencyMs": 44877,
+     "promptTokens": 1517,
+     "completionTokens": 583,
+     "raw": "{\"findings\":[{\"doc\":\"[signature_card_040_sigcard-hv-1803-9561]\",\"line\":13,\"quote\":\"Account title: Hesper J. Yardley and Orrin T. Ellery and Wystan L. Brackett\",\"role\":\"co_owner\",\"party\":\"Hesper J. Yardley\"},{\"doc\":\"[signature_card_040_sigcard-hv-1803-9561]\",\"line\":13,\"quote\":\"Account title: Hesper J. Yardley and Orrin T. Ellery and Wystan L. Brackett\",\"role\":\"co_owner\",\"party\":\"Orrin T. Ellery\"},{\"doc\":\"[signature_card_040_sigcard-hv-1803-9561]\",\"line\":13,\"quote\":\"Account title: Hesper J. Yardley and Orrin T. Ellery and Wystan L. Brackett\",\"role\":\"co_owner\",\"party\":\"Wystan L. Brackett\"},{\"doc\":\"[fdic_joint_declaration_041_joint-decl-yardley]\",\"line\":29,\"quote\":\"| Hesper J. Yardley | 33% |\",\"role\":\"co_owner\",\"party\":\"Hesper J. Yardley\"},{\"doc\":\"[fdic_joint_declaration_041_joint-decl-yardley]\",\"line\":30,\"quote\":\"| Orrin T. Ellery | 33% |\",\"role\":\"co_owner\",\"party\":\"Orrin T. Ellery\"},{\"doc\":\"[fdic_joint_declaration_041_joint-decl-yardley]\",\"line\":31,\"quote\":\"| Wystan L. Brackett | 33% |\",\"role\":\"co_owner\",\"party\":\"Wystan L. Brackett\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "5c7c511d05bafd5b385a14c117b06d823c389d33472acdc9f633d43555c427b3",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:44:48.889Z",
+     "latencyMs": 17260,
+     "promptTokens": 1863,
+     "completionTokens": 238,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.9\",\"explanation\":\"The deterministic engine output confirms that each of the three natural‑person co‑owners has an equal share of $133,000.00, totaling $399,000.00, which matches the primary proposal of $399,000.00 insured. The engine notes that the primary insured amount equals the secondary insured amount and that the difference is $0.00, indicating agreement. The engine also verifies that the account meets the 12 CFR 330.9 requirement for equal shares across qualifying joint accounts.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":2,\"quote\":\"Owner bucket Hesper J. Yardley: closing $133,000.00, limit $250,000.00, insured $133,000.00, uninsured $0.00\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"Primary proposal: Joint category; equal shares across qualifying joint accounts; primary insured $399,000.00\"},{\"doc\":\"WORKSHEET\",\"line\":8,\"quote\":\"agreement: confirmed\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "5c7c511d05bafd5b385a14c117b06d823c389d33472acdc9f633d43555c427b3",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:45:06.156Z",
+     "latencyMs": 5464,
+     "promptTokens": 285,
+     "completionTokens": 81,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to a Specialist because the agent output failed a validator and the group balance exceeds $250,000. These triggers meet the policy criteria for Specialist handling.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-017",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "683bc94bfb865ce300f3877a2d3c6e24d9527b8009de3aef70faa83d9deb028f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:45:11.631Z",
+     "latencyMs": 43575,
+     "promptTokens": 3323,
+     "completionTokens": 619,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1840-8937\",\"part330_category\":\"330.11 business\",\"dp_ownership_ind\":\"BUS\",\"claims_category\":\"BUS-ESC\",\"abstain\":false,\"rationale\":\"Escrow account held by Saltmarsh Settlement Services Inc. as agent for individual clients, qualifying as a business escrow/agency pass‑through.\",\"citations\":[{\"doc\":\"escrow_agreement_042_escrow-agmt-hv-1840-8937\",\"line\":15,\"quote\":\"The Bank shall maintain demand deposit account HV-1840-8937 titled \\\"Saltmarsh Settlement Services Inc. Escrow Trust Account FBO Clients\\\".\"},{\"doc\":\"escrow_agreement_042_escrow-agmt-hv-1840-8937\",\"line\":18,\"quote\":\"All funds deposited are held solely as agent for the Escrow Agent’s closing clients, who are the owners of the funds in their individual capacities.\"},{\"doc\":\"fdic_agency_declaration_044_agency-decl-hv-1840-8937\",\"line\":41,\"quote\":\"Jory L. Underhill, 478 Beacon Row, North Fallow, MD | 7142 | $186,000.00\"}]},{\"account\":\"HV-1877-9373\",\"part330_category\":\"330.6 single ownership\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Individual savings account owned by Jory L. Underhill, single ownership.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":2,\"quote\":\"HV-1877-9373 | Jory L. Underhill | Individual savings | DP_Ownership_Ind SGL | DP_Cur_Bal $129,000.00 | DP_Acc_Int $0.00\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "683bc94bfb865ce300f3877a2d3c6e24d9527b8009de3aef70faa83d9deb028f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:45:55.211Z",
+     "latencyMs": 61625,
+     "promptTokens": 3152,
+     "completionTokens": 909,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":1,\"quote\":\"HV-1840-8937 <- C01-017 | CS_Rel_Code AGT | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"agent\",\"party\":\"Saltmarsh Settlement Services Inc.\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":2,\"quote\":\"HV-1877-9373 <- C02-017 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"principal\",\"party\":\"Jory L. Underhill\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":3,\"quote\":\"HV-1840-8937 <- C02-017 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Jory L. Underhill\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":4,\"quote\":\"HV-1840-8937 <- C03-017 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Hesper R. Abernethy\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":5,\"quote\":\"HV-1840-8937 <- C04-017 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Rosalind L. Yardley\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":6,\"quote\":\"HV-1840-8937 <- C05-017 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Ines J. Vantongeren\"},{\"doc\":\"[fdic_agency_declaration_044_agency-decl-hv-1840-8937] Declaration of Agency Account (7200/22) with Exhibit A\",\"line\":41,\"quote\":\"HV-1840-8937 | Jory L. Underhill, 478 Beacon Row, North Fallow, MD | 7142 | $186,000.00\",\"role\":\"principal\",\"party\":\"Jory L. Underhill\"},{\"doc\":\"[fdic_agency_declaration_044_agency-decl-hv-1840-8937] Declaration of Agency Account (7200/22) with Exhibit A\",\"line\":42,\"quote\":\"HV-1840-8937 | Hesper R. Abernethy, 125 Kingfisher Close, Elmstead Crossing, MD | 7319 | $261,000.00\",\"role\":\"principal\",\"party\":\"Hesper R. Abernethy\"},{\"doc\":\"[fdic_agency_declaration_044_agency-decl-hv-1840-8937] Declaration of Agency Account (7200/22) with Exhibit A\",\"line\":43,\"quote\":\"HV-1840-8937 | Rosalind L. Yardley, 20 Kingfisher Close, Elmstead Crossing, MD | 1667 | $222,000.00\",\"role\":\"principal\",\"party\":\"Rosalind L. Yardley\"},{\"doc\":\"[fdic_agency_declaration_044_agency-decl-hv-1840-8937] Declaration of Agency Account (7200/22) with Exhibit A\",\"line\":44,\"quote\":\"HV-1840-8937 | Ines J. Vantongeren, 197 Granary Street, Brindle Harbor, MD | 1644 | $161,000.00\",\"role\":\"principal\",\"party\":\"Ines J. Vantongeren\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "683bc94bfb865ce300f3877a2d3c6e24d9527b8009de3aef70faa83d9deb028f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:46:56.839Z",
+     "latencyMs": 19721,
+     "promptTokens": 3598,
+     "completionTokens": 211,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.5 / 330.7\",\"explanation\":\"The deterministic recomputation shows a secondary insured amount of $883,000.00 versus a primary proposal of $948,000.00, a difference of –$65,000.00. The engine notes that the primary proposal could not be confirmed because the recomputed insured amount is lower. Therefore the agreement is not confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"agreement: not_confirmed\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"Primary proposal: Pass-through allocated per Exhibit A; principal's direct savings rated separately; primary insured $948,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":12,\"quote\":\"Engine check: Primary proposal of $948,000.00 insured could not be confirmed. The recomputed insured amount is $65,000.00 lower.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "683bc94bfb865ce300f3877a2d3c6e24d9527b8009de3aef70faa83d9deb028f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:47:16.561Z",
+     "latencyMs": 10599,
+     "promptTokens": 310,
+     "completionTokens": 200,
+     "raw": "{\"destination\":\"Supervisor\",\"explanation\":\"The case was routed to Supervisor because the primary proposal was not confirmed and the difference of -$65,000.00 meets the supervisor threshold trigger {CASE EX-017, 4, \\\"Primary confirmation: Not confirmed (difference -$65,000.00)\\\"}. This satisfies the routing rule that sends cases with an unconfirmed primary proposal and a difference at or above the supervisor threshold to the Supervisor tier.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-018",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "9dd2bf1e059bf4f44df7f42be14e374d9ed0e7bfb50e03ae964f69fb5ebe9999",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:47:27.168Z",
+     "latencyMs": 44431,
+     "promptTokens": 3492,
+     "completionTokens": 395,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1914-7810\",\"part330_category\":\"330.7 agency or nominee (pass-through)\",\"dp_ownership_ind\":\"BUS\",\"claims_category\":\"BUS-ESC\",\"abstain\":false,\"rationale\":\"The account is an escrow trust held by Northcote Closing Agents LLC as agent for individual clients, qualifying as an agency or nominee account and an escrow/agency pass‑through for FDIC purposes.\",\"citations\":[{\"doc\":\"[APPENDIX_C] Deposit file (Appendix C)\",\"line\":1,\"quote\":\"DP_Ownership_Ind BUS\"},{\"doc\":\"[escrow_agreement_045_escrow-agmt-hv-1914-7810] Escrow agreement\",\"line\":16,\"quote\":\"The Bank shall maintain demand deposit account HV-1914-7810 titled \\\"Northcote Closing Agents LLC Escrow Trust Account FBO Clients\\\"\"},{\"doc\":\"[escrow_agreement_045_escrow-agmt-hv-1914-7810] Escrow agreement\",\"line\":19,\"quote\":\"All funds deposited are held solely as agent for the Escrow Agent’s closing clients, who are the owners of the funds in their individual capacities\"},{\"doc\":\"[fdic_agency_declaration_047_agency-decl-hv-1914-7810] Declaration of Agency Account\",\"line\":26,\"quote\":\"the organization identified above held the above account(s) at Harbor Vale Bank, Alder Point, Maryland, as Agent for the persons identified on the attached Exhibit A\"}] }]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "9dd2bf1e059bf4f44df7f42be14e374d9ed0e7bfb50e03ae964f69fb5ebe9999",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:48:11.622Z",
+     "latencyMs": 43954,
+     "promptTokens": 3321,
+     "completionTokens": 578,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":1,\"quote\":\"HV-1914-7810 <- C01-018 | CS_Rel_Code AGT | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"agent\",\"party\":\"Northcote Closing Agents LLC\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":2,\"quote\":\"HV-1914-7810 <- C02-018 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Sabine M. Lindqvist\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":3,\"quote\":\"HV-1914-7810 <- C03-018 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Fenna J. Quarrie\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":4,\"quote\":\"HV-1914-7810 <- C04-018 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Petra J. Sallow\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":5,\"quote\":\"HV-1914-7810 <- C05-018 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Ysolde Yardley\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":6,\"quote\":\"HV-1914-7810 <- C06-018 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Wren A. Ashgrove\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":7,\"quote\":\"HV-1914-7810 <- C07-018 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Rosalind T. Kittering\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "9dd2bf1e059bf4f44df7f42be14e374d9ed0e7bfb50e03ae964f69fb5ebe9999",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:48:55.582Z",
+     "latencyMs": 29062,
+     "promptTokens": 3822,
+     "completionTokens": 231,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.5 / 330.7\",\"explanation\":\"The deterministic engine confirms that the primary proposal of $1,063,000.00 insured is correct. It shows that all principal amounts from Exhibit A are within the $250,000.00 limit except for Petra Sallow, whose $9,000.00 excess is uninsured, leaving a secondary uninsured balance of $9,000.00. The engine’s reconciliation of Exhibit A to the bank balance and the application of 12 CFR 330.5/330.7 rules confirm the primary allocation.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Primary proposal: Pass-through allocated per Exhibit A; primary insured $1,063,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":11,\"quote\":\"agreement: confirmed\"},{\"doc\":\"WORKSHEET\",\"line\":14,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $1,063,000.00 insured.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "9dd2bf1e059bf4f44df7f42be14e374d9ed0e7bfb50e03ae964f69fb5ebe9999",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:49:24.661Z",
+     "latencyMs": 16005,
+     "promptTokens": 287,
+     "completionTokens": 276,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case was routed to a Specialist because the Agent output failed a validator trigger {user, 4, \\\"- Agent output failed a validator -> Specialist\\\"} and the Group balance exceeded $250,000 trigger {user, 5, \\\"- Group balance above $250,000 -> Specialist\\\"}. These triggers satisfied the routing policy for Specialist assignment.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-019",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "42ee057087d46c84c3ced9d809c307ee2c4dbb9310778be82696456808d1f5c5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:49:40.681Z",
+     "latencyMs": 26553,
+     "promptTokens": 3477,
+     "completionTokens": 336,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1951-2384\",\"part330_category\":\"330.7\",\"dp_ownership_ind\":\"BUS\",\"claims_category\":\"BUS-ESC\",\"abstain\":false,\"rationale\":\"The account is an escrow trust held by Ferrule Escrow Partners as agent for individual clients, qualifying as an agency/nominee relationship.\",\"citations\":[{\"doc\":\"[escrow_agreement_048_escrow-agmt-hv-1951-2384]\",\"line\":16,\"quote\":\"The Bank shall maintain demand deposit account HV-1951-2384 titled \\\"Ferrule Escrow Partners Escrow Trust Account FBO Clients\\\"\"},{\"doc\":\"[escrow_agreement_048_escrow-agmt-hv-1951-2384]\",\"line\":18,\"quote\":\"All funds deposited are held solely as agent for the Escrow Agent’s closing clients, who are the owners of the funds in their individual capacities\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":26,\"quote\":\"On November 13, 2026, the organization identified above held the above account(s) at Harbor Vale Bank, Alder Point, Maryland, as Agent for the persons identified on the attached Exhibit A\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "42ee057087d46c84c3ced9d809c307ee2c4dbb9310778be82696456808d1f5c5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:50:07.241Z",
+     "latencyMs": 26256,
+     "promptTokens": 3306,
+     "completionTokens": 683,
+     "raw": "{\"findings\":[{\"doc\":\"[escrow_agreement_048_escrow-agmt-hv-1951-2384]\",\"line\":16,\"quote\":\"The Bank shall maintain demand deposit account HV-1951-2384 titled \\\"Ferrule Escrow Partners Escrow Trust Account FBO Clients\\\"\",\"role\":\"trustee\",\"party\":\"Ferrule Escrow Partners\"},{\"doc\":\"[escrow_agreement_048_escrow-agmt-hv-1951-2384]\",\"line\":18,\"quote\":\"All funds deposited are held solely as agent for the Escrow Agent’s closing clients, who are the owners of the funds in their individual capacities.\",\"role\":\"agent\",\"party\":\"Ferrule Escrow Partners\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":26,\"quote\":\"On November 13, 2026, the organization identified above held the above account(s) at Harbor Vale Bank, Alder Point, Maryland, as Agent for the persons identified on the attached Exhibit A.\",\"role\":\"agent\",\"party\":\"Ferrule Escrow Partners\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":41,\"quote\":\"Wren R. Vantongeren, 631 Granary Street, North Fallow, MD\",\"role\":\"principal\",\"party\":\"Wren R. Vantongeren\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":42,\"quote\":\"Dorit Zoller, 267 Granary Street, North Fallow, MD\",\"role\":\"principal\",\"party\":\"Dorit Zoller\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":43,\"quote\":\"Anselm J. Lindqvist, 356 Saltmarsh Road, Brindle Harbor, MD\",\"role\":\"principal\",\"party\":\"Anselm J. Lindqvist\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":44,\"quote\":\"Ursa J. Castellan, 172 Granary Street, Brindle Harbor, MD\",\"role\":\"principal\",\"party\":\"Ursa J. Castellan\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":45,\"quote\":\"Galen Zoller, 99 Granary Street, North Fallow, MD\",\"role\":\"principal\",\"party\":\"Galen Zoller\"},{\"doc\":\"[fdic_agency_declaration_050_agency-decl-hv-1951-2384]\",\"line\":46,\"quote\":\"Rosalind M. Greaves, 176 Saltmarsh Road, Wexcombe, MD\",\"role\":\"principal\",\"party\":\"Rosalind M. Greaves\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "42ee057087d46c84c3ced9d809c307ee2c4dbb9310778be82696456808d1f5c5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:50:33.497Z",
+     "latencyMs": 11159,
+     "promptTokens": 3554,
+     "completionTokens": 213,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.5 / 330.7\",\"explanation\":\"The deterministic engine indicates that the primary proposal of $250,000.00 insured cannot be confirmed until ownership evidence arrives, and the engine notes that the Exhibit A principals sum to less than the bank balance, leaving unallocated funds. Because the engine cannot reconcile the primary insured amount with the available evidence, the agreement remains undetermined. This aligns with the engine’s own statement that the agreement is undetermined.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: undetermined\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Primary proposal of $250,000.00 insured cannot be confirmed until ownership evidence arrives\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"Engine check: Exhibit A principals sum to less than the bank balance; unallocated funds remain\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "42ee057087d46c84c3ced9d809c307ee2c4dbb9310778be82696456808d1f5c5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:50:44.657Z",
+     "latencyMs": 5626,
+     "promptTokens": 297,
+     "completionTokens": 161,
+     "raw": "{\"destination\":\"Supervisor\",\"explanation\":\"The case was routed to Supervisor because the ownership evidence is incomplete and the amount held is pending, which are the triggers that direct the case to this level. The other triggers—agent output failing a validator and group balance above $250,000—would have routed it to Specialist, but they did not apply in this instance.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-020",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "f753be2746c5134514633c5dd434a7f39f689a4eb01768b9fce1ce0161a5cd5f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:50:50.285Z",
+     "latencyMs": 19191,
+     "promptTokens": 3203,
+     "completionTokens": 463,
+     "raw": "{\"accounts\":[{\"account\":\"HV-1988-2449\",\"part330_category\":\"330.7\",\"dp_ownership_ind\":\"BUS\",\"claims_category\":\"BUS-ESC\",\"abstain\":false,\"rationale\":\"The account is an escrow trust held by the Escrow Agent for individual clients, qualifying as an agency/nominee (pass‑through) ownership.\",\"citations\":[{\"doc\":\"[escrow_agreement_051_escrow-agmt-hv-1988-2449]\",\"line\":16,\"quote\":\"The Bank shall maintain demand deposit account HV-1988-2449 titled \\\"Tidewater Custody Group LLC Escrow Trust Account FBO Clients\\\"\"},{\"doc\":\"[escrow_agreement_051_escrow-agmt-hv-1988-2449]\",\"line\":18,\"quote\":\"All funds deposited are held solely as agent for the Escrow Agent’s closing clients, who are the owners of the funds in their individual capacities\"},{\"doc\":\"[fdic_agency_declaration_053_agency-decl-hv-1988-2449]\",\"line\":26,\"quote\":\"On November 13, 2026, the organization identified above held the above account(s) at Harbor Vale Bank, Alder Point, Maryland, as Agent for the persons identified on the attached Exhibit A\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "f753be2746c5134514633c5dd434a7f39f689a4eb01768b9fce1ce0161a5cd5f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:51:09.478Z",
+     "latencyMs": 26178,
+     "promptTokens": 3032,
+     "completionTokens": 589,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_G]\",\"line\":1,\"quote\":\"HV-1988-2449 <- C01-020 | CS_Rel_Code AGT | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"agent\",\"party\":\"Tidewater Custody Group LLC\"},{\"doc\":\"[APPENDIX_G]\",\"line\":2,\"quote\":\"HV-1988-2449 <- C02-020 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Cassian A. Northcote\"},{\"doc\":\"[APPENDIX_G]\",\"line\":3,\"quote\":\"HV-1988-2449 <- C03-020 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Dorit R. Pemberton\"},{\"doc\":\"[APPENDIX_G]\",\"line\":4,\"quote\":\"HV-1988-2449 <- C04-020 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Zander M. Calloway\"},{\"doc\":\"[APPENDIX_G]\",\"line\":5,\"quote\":\"HV-1988-2449 <- C05-020 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix I (pass-through)\",\"role\":\"principal\",\"party\":\"Adela A. Ellery\"},{\"doc\":\"[escrow_agreement_051_escrow-agmt-hv-1988-2449]\",\"line\":16,\"quote\":\"The Bank shall maintain demand deposit account HV-1988-2449 titled \\\"Tidewater Custody Group LLC Escrow Trust Account FBO Clients\\\". The title discloses that the Escrow Agent holds the funds as agent and not for its own account.\",\"role\":\"agent\",\"party\":\"Tidewater Custody Group LLC\"},{\"doc\":\"[escrow_agreement_051_escrow-agmt-hv-1988-2449]\",\"line\":19,\"quote\":\"All funds deposited are held solely as agent for the Escrow Agent’s closing clients, who are the owners of the funds in their individual capacities. The Escrow Agent has no beneficial interest in the funds.\",\"role\":\"agent\",\"party\":\"Tidewater Custody Group LLC\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "f753be2746c5134514633c5dd434a7f39f689a4eb01768b9fce1ce0161a5cd5f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:51:35.658Z",
+     "latencyMs": 11049,
+     "promptTokens": 3274,
+     "completionTokens": 179,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.5 / 330.7\",\"explanation\":\"The deterministic engine indicates that the primary proposal of $250,000.00 insured cannot be confirmed until ownership evidence arrives, and the engine notes that the escrow trial balance and reconciled bank balance disagree, making client allocations unreliable. Therefore the agreement remains undetermined.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: undetermined\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Primary proposal of $250,000.00 insured cannot be confirmed until ownership evidence arrives\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"Engine check: Escrow trial balance and reconciled bank balance disagree\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "f753be2746c5134514633c5dd434a7f39f689a4eb01768b9fce1ce0161a5cd5f",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:51:46.708Z",
+     "latencyMs": 3582,
+     "promptTokens": 295,
+     "completionTokens": 93,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to Specialist because ownership evidence is incomplete and the amount is pending, the agent output failed a validator, and the group balance exceeds $250,000. These triggers collectively meet the policy criteria for a High tier Specialist review.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-021",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "2b0626334888766feb7e84e02a5b1cda5bc2c42bbcfb044f20021ce6ac1601a5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:51:50.292Z",
+     "latencyMs": 8232,
+     "promptTokens": 1268,
+     "completionTokens": 196,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2025-8660\",\"part330_category\":\"330.6\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Custodian declaration identifies Soren A. Whitlock as custodian for Gideon L. Castellan, with the principal owning the funds, indicating single ownership.\",\"citations\":[{\"doc\":\"fdic_custodian_declaration_054_custodian-decl-hv-2025-8660\",\"line\":24,\"quote\":\"The undersigned is acting as custodian for Gideon L. Castellan (the \\\"Principal\\\"), who is my grandchild. The Principal is the owner of all the funds in the above-referenced account.\"}]},\"{\"\n\n   ]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "2b0626334888766feb7e84e02a5b1cda5bc2c42bbcfb044f20021ce6ac1601a5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:51:58.526Z",
+     "latencyMs": 20689,
+     "promptTokens": 1097,
+     "completionTokens": 602,
+     "raw": "{\"findings\":[{\"doc\":\"[fdic_custodian_declaration_054_custodian-decl-hv-2025-8660] Custodian declaration (7200/13)\",\"line\":24,\"quote\":\"The undersigned is acting as custodian for Gideon L. Castellan (the \\\"Principal\\\")\",\"role\":\"custodian\",\"party\":\"Soren A. Whitlock\"},{\"doc\":\"[fdic_custodian_declaration_054_custodian-decl-hv-2025-8660] Custodian declaration (7200/13)\",\"line\":24,\"quote\":\"The Principal is the owner of all the funds in the above-referenced account\",\"role\":\"principal\",\"party\":\"Gideon L. Castellan\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "2b0626334888766feb7e84e02a5b1cda5bc2c42bbcfb044f20021ce6ac1601a5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:52:19.215Z",
+     "latencyMs": 11170,
+     "promptTokens": 1399,
+     "completionTokens": 294,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.6\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $300,000.00 insured could not be confirmed because the recomputed insured amount is $50,000.00 lower. The engine notes that custodial funds are aggregated with the principal’s other single-ownership accounts per 12 CFR 330.7, leading to a secondary insured amount of $250,000.00. Therefore, the primary proposal is not confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Custodial account rated separately from the minor's own savings; primary insured $300,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Primary proposal of $300,000.00 insured could not be confirmed. The recomputed insured amount is $50,000.00 lower.\"},{\"doc\":\"WORKSHEET\",\"line\":8,\"quote\":\"Engine check: 12 CFR 330.7: custodial funds are insured as the principal's single-ownership deposits and aggregated with the principal's other single accounts.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "2b0626334888766feb7e84e02a5b1cda5bc2c42bbcfb044f20021ce6ac1601a5",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:52:30.386Z",
+     "latencyMs": 3515,
+     "promptTokens": 312,
+     "completionTokens": 98,
+     "raw": "{\"destination\":\"Supervisor\",\"explanation\":\"The case was routed to Supervisor because the primary proposal was not confirmed and the difference of -$50,000.00 meets the supervisor threshold trigger. Additionally, the group balance of $300,000.00 exceeds $250,000, but the primary confirmation trigger takes precedence, confirming the Supervisor destination.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-022",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "bf2e29492b102cf4bd36d977bc1d23c0cfe7e83872326a0c662664bf32062ea1",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:52:33.902Z",
+     "latencyMs": 9435,
+     "promptTokens": 1271,
+     "completionTokens": 227,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2099-1676\",\"part330_category\":\"330.6\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Custodian declaration identifies the principal as sole owner of the custodial account.\",\"citations\":[{\"doc\":\"fdic_custodian_declaration_055_custodian-decl-hv-2099-1676\",\"line\":24,\"quote\":\"The undersigned is acting as custodian for Anselm T. Fairhurst (the \\\"Principal\\\"), who is my son. The Principal is the owner of all the funds in the above-referenced account.\"}]},\"{\"\n\n   ]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "bf2e29492b102cf4bd36d977bc1d23c0cfe7e83872326a0c662664bf32062ea1",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:52:43.338Z",
+     "latencyMs": 20635,
+     "promptTokens": 1100,
+     "completionTokens": 569,
+     "raw": "{\"findings\":[{\"doc\":\"[fdic_custodian_declaration_055_custodian-decl-hv-2099-1676] Custodian declaration (7200/13)\",\"line\":24,\"quote\":\"The undersigned is acting as custodian for Anselm T. Fairhurst (the \\\"Principal\\\"), who is my son.\",\"role\":\"custodian\",\"party\":\"Tobiah L. Lindqvist\"},{\"doc\":\"[fdic_custodian_declaration_055_custodian-decl-hv-2099-1676] Custodian declaration (7200/13)\",\"line\":24,\"quote\":\"The undersigned is acting as custodian for Anselm T. Fairhurst (the \\\"Principal\\\"), who is my son.\",\"role\":\"principal\",\"party\":\"Anselm T. Fairhurst\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":1,\"quote\":\"HV-2099-1676 <- C01-022 | CS_Rel_Code CUS | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"custodian\",\"party\":\"Tobiah L. Lindqvist\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":2,\"quote\":\"HV-2099-1676 <- C02-022 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"principal\",\"party\":\"Anselm T. Fairhurst\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "bf2e29492b102cf4bd36d977bc1d23c0cfe7e83872326a0c662664bf32062ea1",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:53:03.974Z",
+     "latencyMs": 11000,
+     "promptTokens": 1403,
+     "completionTokens": 268,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.6\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $285,000.00 insured cannot be confirmed because the recomputed insured amount is $35,000.00 lower. The engine notes that custodial funds are aggregated with the principal’s own savings account, consistent with 12 CFR 330.7, but the resulting insured amount falls short of the primary proposal. Therefore, the agreement is not confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Custodial account rated separately from the minor's own savings; primary insured $285,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Difference (secondary minus primary): -$35,000.00\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Primary proposal of $285,000.00 insured could not be confirmed. The recomputed insured amount is $35,000.00 lower.\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "bf2e29492b102cf4bd36d977bc1d23c0cfe7e83872326a0c662664bf32062ea1",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:53:14.974Z",
+     "latencyMs": 4313,
+     "promptTokens": 305,
+     "completionTokens": 117,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to Specialist because the primary proposal was not confirmed and the group balance exceeds $250,000, both of which trigger Specialist routing. Additionally, the agent output failed a validator, reinforcing the decision to send it to Specialist.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-023",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "b5f4476336ce3b8a6df8455a00133e0e6e3e639b167be08e4486350900dc3aae",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:53:19.293Z",
+     "latencyMs": 12311,
+     "promptTokens": 2425,
+     "completionTokens": 236,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2173-6232\",\"part330_category\":\"330.6\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"The account is held by a single owner, Soren A. Lindqvist, with a POD designation that does not alter ownership.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"HV-2173-6232 | Soren A. Lindqvist POD | POD certificate | DP_Ownership_Ind REV | DP_Cur_Bal $578,000.00 | DP_Acc_Int $0.00\"}] }]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "b5f4476336ce3b8a6df8455a00133e0e6e3e639b167be08e4486350900dc3aae",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:53:31.606Z",
+     "latencyMs": 28450,
+     "promptTokens": 2254,
+     "completionTokens": 778,
+     "raw": "{\"findings\":[{\"doc\":\"pod_beneficiary_designation_056_pod-old-hv-2173-6232\",\"line\":14,\"quote\":\"Account holder: Soren A. Lindqvist\",\"role\":\"grantor\",\"party\":\"Soren A. Lindqvist\"},{\"doc\":\"pod_beneficiary_designation_056_pod-old-hv-2173-6232\",\"line\":20,\"quote\":\"Beneficiary 1: Cassian Okonkwo-Hale\",\"role\":\"beneficiary\",\"party\":\"Cassian Okonkwo-Hale\"},{\"doc\":\"pod_beneficiary_designation_056_pod-old-hv-2173-6232\",\"line\":22,\"quote\":\"Beneficiary 2: Magnus J. Calloway\",\"role\":\"beneficiary\",\"party\":\"Magnus J. Calloway\"},{\"doc\":\"pod_beneficiary_designation_057_pod-new-hv-2173-6232\",\"line\":20,\"quote\":\"Beneficiary 1: Ysolde J. Fairhurst\",\"role\":\"beneficiary\",\"party\":\"Ysolde J. Fairhurst\"},{\"doc\":\"pod_beneficiary_designation_057_pod-new-hv-2173-6232\",\"line\":22,\"quote\":\"Beneficiary 2: Soren T. Blackwood\",\"role\":\"beneficiary\",\"party\":\"Soren T. Blackwood\"},{\"doc\":\"pod_beneficiary_designation_057_pod-new-hv-2173-6232\",\"line\":24,\"quote\":\"Beneficiary 3: Zelda Esterhay\",\"role\":\"beneficiary\",\"party\":\"Zelda Esterhay\"},{\"doc\":\"fdic_testamentary_declaration_058_pod-decl-hv-2173-6232\",\"line\":26,\"quote\":\"Grantor | Percentage of funds |\",\"role\":\"grantor\",\"party\":\"Soren A. Lindqvist\"},{\"doc\":\"fdic_testamentary_declaration_058_pod-decl-hv-2173-6232\",\"line\":36,\"quote\":\"Ysolde J. Fairhurst | 3663 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Ysolde J. Fairhurst\"},{\"doc\":\"fdic_testamentary_declaration_058_pod-decl-hv-2173-6232\",\"line\":37,\"quote\":\"Soren T. Blackwood | 3177 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Soren T. Blackwood\"},{\"doc\":\"fdic_testamentary_declaration_058_pod-decl-hv-2173-6232\",\"line\":38,\"quote\":\"Zelda Esterhay | 7812 | Primary | Yes | N/A\",\"role\":\"beneficiary\",\"party\":\"Zelda Esterhay\"},{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"HV-2173-6232 | Soren A. Lindqvist POD | POD certificate | DP_Ownership_Ind REV | DP_Cur_Bal $578,000.00 | DP_Acc_Int $0.00\",\"role\":\"depositor\",\"party\":\"Soren A. Lindqvist\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "b5f4476336ce3b8a6df8455a00133e0e6e3e639b167be08e4486350900dc3aae",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:00.057Z",
+     "latencyMs": 9088,
+     "promptTokens": 2525,
+     "completionTokens": 178,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $578,000.00 insured is confirmed. The engine notes that the latest POD designation revokes the earlier one and names three living beneficiaries, matching the primary proposal. The secondary insured amount equals the primary insured amount, confirming the agreement.\",\"citations\":[{\"doc\":\"[WORKSHEET]\",\"line\":6,\"quote\":\"agreement: confirmed\"},{\"doc\":\"[WORKSHEET]\",\"line\":8,\"quote\":\"Engine check: 12 CFR 330.10: the latest designation names 3 living beneficiaries\"},{\"doc\":\"[WORKSHEET]\",\"line\":9,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $578,000.00 insured\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "b5f4476336ce3b8a6df8455a00133e0e6e3e639b167be08e4486350900dc3aae",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:09.149Z",
+     "latencyMs": 3754,
+     "promptTokens": 296,
+     "completionTokens": 94,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to Specialist because the Agent output failed a validator and the Appendix G owner or beneficiary row is missing, triggering the Specialist rule. Additionally, the group balance exceeds $250,000, which also mandates routing to Specialist.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-024",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "8c4528e18cd62c77ec57557d1af0c4a45ae1f4ef94a6b5712f77be07a0aff856",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:12.907Z",
+     "latencyMs": 11449,
+     "promptTokens": 1144,
+     "completionTokens": 309,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2210-9365\",\"part330_category\":\"330.6 single ownership\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"The account is held solely by Wystan A. Lindqvist with no joint or trust ownership indicated.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"HV-2210-9365 | Wystan A. Lindqvist POD | POD certificate | DP_Ownership_Ind REV | DP_Cur_Bal $474,000.00 | DP_Acc_Int $0.00\"},{\"doc\":\"pod_beneficiary_designation_059_pod-hv-2210-9365\",\"line\":14,\"quote\":\"Account holder: Wystan A. Lindqvist\"},{\"doc\":\"pod_beneficiary_designation_059_pod-hv-2210-9365\",\"line\":20,\"quote\":\"Beneficiary 1: Galen M. Ravensworth\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "8c4528e18cd62c77ec57557d1af0c4a45ae1f4ef94a6b5712f77be07a0aff856",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:24.359Z",
+     "latencyMs": 15139,
+     "promptTokens": 973,
+     "completionTokens": 364,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":1,\"quote\":\"HV-2210-9365 <- C01-024 | CS_Rel_Code PRI | CS_Bene_Code - | source file Appendix G (join)\",\"role\":\"grantor\",\"party\":\"Wystan A. Lindqvist\"},{\"doc\":\"[APPENDIX_G] Deposit-customer join (Appendix G / I)\",\"line\":2,\"quote\":\"HV-2210-9365 <- C02-024 | CS_Rel_Code BNF | CS_Bene_Code P | source file Appendix G (join)\",\"role\":\"beneficiary\",\"party\":\"Galen M. Ravensworth\"},{\"doc\":\"[pod_beneficiary_designation_059_pod-hv-2210-9365] POD beneficiary designation\",\"line\":20,\"quote\":\"Beneficiary 1: Galen M. Ravensworth\",\"role\":\"beneficiary\",\"party\":\"Galen M. Ravensworth\"},{\"doc\":\"[pod_beneficiary_designation_059_pod-hv-2210-9365] POD beneficiary designation\",\"line\":22,\"quote\":\"Beneficiary 2: Yardley Family Trust\",\"role\":\"beneficiary\",\"party\":\"Yardley Family Trust\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "8c4528e18cd62c77ec57557d1af0c4a45ae1f4ef94a6b5712f77be07a0aff856",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:39.503Z",
+     "latencyMs": 8319,
+     "promptTokens": 1211,
+     "completionTokens": 210,
+     "raw": "{\"agreement\":\"undetermined\",\"rule_section\":\"12 CFR 330.10\",\"explanation\":\"The deterministic engine output indicates that the primary proposal of $250,000.00 insured cannot be confirmed until ownership evidence arrives, and the designation includes a trust beneficiary, which is not allowed under the account terms. Because of these unresolved issues, the engine marks the agreement as undetermined. The specialist must review the ownership evidence and the beneficiary designation to resolve the status.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Trust category; 1 beneficiaries taken from the join; primary insured $250,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Difference: undetermined\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: undetermined\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "8c4528e18cd62c77ec57557d1af0c4a45ae1f4ef94a6b5712f77be07a0aff856",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:47.823Z",
+     "latencyMs": 3752,
+     "promptTokens": 314,
+     "completionTokens": 82,
+     "raw": "{\"destination\":\"Counsel\",\"explanation\":\"The routing policy directed this case to Counsel because the instrument requires legal interpretation, as indicated by the trigger \\\"Instrument needs legal interpretation -> Counsel.\\\" All other triggers point to Specialist, but the legal trigger takes precedence, resulting in the final destination of Counsel.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-025",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "cde702f1c671146bd1d9238781d30f07499f382a120c17432d7bf4c12b6c4d09",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:54:51.583Z",
+     "latencyMs": 25802,
+     "promptTokens": 1096,
+     "completionTokens": 498,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2247-1272\",\"part330_category\":\"330.6\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Both accounts are owned by the same individual, Ulric Greaves, as indicated by matching DP_Ownership_Ind SGL and customer join records.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"APPENDIX_C\",\"line\":2,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"APPENDIX_G\",\"line\":1,\"quote\":\"HV-2247-1272 <- C01-025\"},{\"doc\":\"APPENDIX_G\",\"line\":2,\"quote\":\"HV-2284-7648 <- C02-025\"},{\"doc\":\"customer_maintenance_record_060_alias-hv-2247-1272\",\"line\":17,\"quote\":\"Determination: same individual\"}]},{\"account\":\"HV-2284-7648\",\"part330_category\":\"330.6\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Both accounts are owned by the same individual, Ulric Greaves, as indicated by matching DP_Ownership_Ind SGL and customer join records.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"APPENDIX_C\",\"line\":2,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"APPENDIX_G\",\"line\":1,\"quote\":\"HV-2247-1272 <- C01-025\"},{\"doc\":\"APPENDIX_G\",\"line\":2,\"quote\":\"HV-2284-7648 <- C02-025\"},{\"doc\":\"customer_maintenance_record_060_alias-hv-2247-1272\",\"line\":17,\"quote\":\"Determination: same individual\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "cde702f1c671146bd1d9238781d30f07499f382a120c17432d7bf4c12b6c4d09",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:55:17.389Z",
+     "latencyMs": 32929,
+     "promptTokens": 993,
+     "completionTokens": 325,
+     "raw": "{\"pairs\":[{\"a\":\"C01-025\",\"b\":\"C02-025\",\"decision\":\"same\",\"components\":{\"identifier\":\"match\",\"birth\":\"match\",\"address\":\"match\",\"institution_confirmation\":\"match\"},\"rationale\":\"All evidence shows identical identity token, birth year, and maintenance record confirms same individual.\",\"citations\":[{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":1,\"quote\":\"C01-025 | Ulric Greaves | synthetic identity token T63377 | birth year 1974\"},{\"doc\":\"[APPENDIX_F] Customer file (Appendix F)\",\"line\":2,\"quote\":\"C02-025 | Ulr Greaves | synthetic identity token T63377 | birth year 1974\"},{\"doc\":\"[customer_maintenance_record_060_alias-hv-2247-1272] Customer maintenance record\",\"line\":14,\"quote\":\"Identity token on file: C01-025 → T63377; C02-025 → T63377\"},{\"doc\":\"[customer_maintenance_record_060_alias-hv-2247-1272] Customer maintenance record\",\"line\":15,\"quote\":\"Birth year on file: C01-025 → 1974; C02-025 → 1974\"},{\"doc\":\"[customer_maintenance_record_060_alias-hv-2247-1272] Customer maintenance record\",\"line\":17,\"quote\":\"Determination: same individual\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "cde702f1c671146bd1d9238781d30f07499f382a120c17432d7bf4c12b6c4d09",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:55:50.325Z",
+     "latencyMs": 16452,
+     "promptTokens": 925,
+     "completionTokens": 216,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_C]\",\"line\":1,\"quote\":\"Ulric Greaves\",\"role\":\"grantor\",\"party\":\"Ulric Greaves\"},{\"doc\":\"[APPENDIX_C]\",\"line\":2,\"quote\":\"Ulr Greaves\",\"role\":\"grantor\",\"party\":\"Ulr Greaves\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "cde702f1c671146bd1d9238781d30f07499f382a120c17432d7bf4c12b6c4d09",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:56:06.791Z",
+     "latencyMs": 21619,
+     "promptTokens": 1199,
+     "completionTokens": 262,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.6\",\"explanation\":\"The deterministic engine output indicates that the primary proposal treated the two customer keys as separate single‑ownership depositors, yielding a primary insured amount of $330,008.65. However, the engine’s recomputation aggregates the deposits for one individual, resulting in a secondary insured amount of $250,000.00 and an uninsured balance of $80,008.65. The difference between the secondary and primary proposals is –$80,008.65, and the worksheet explicitly states that the primary proposal could not be confirmed. Therefore, the agreement is not confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Two source customer keys treated as two single-ownership depositors; primary insured $330,008.65.\"},{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Difference (secondary minus primary): -$80,008.65\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: not_confirmed\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "cde702f1c671146bd1d9238781d30f07499f382a120c17432d7bf4c12b6c4d09",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:56:28.423Z",
+     "latencyMs": 7600,
+     "promptTokens": 321,
+     "completionTokens": 103,
+     "raw": "{\"destination\":\"Supervisor\",\"explanation\":\"The case was routed to Supervisor because the primary proposal was not confirmed with a difference of -$80,008.65, which meets the trigger for a supervisor threshold, and the proposed depositor match merges customer keys, also triggering a supervisor review. These two triggers together justify the decision to send the case to the Supervisor tier.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-026",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "923199c4e573b449e98bd1058e5f0ebd4482ee3942aa332635640e5a16312597",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:56:36.036Z",
+     "latencyMs": 27104,
+     "promptTokens": 1143,
+     "completionTokens": 292,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2321-7946\",\"part330_category\":\"330.6 single ownership\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Both accounts are listed as single ownership and belong to distinct individuals per the customer maintenance record.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"customer_maintenance_record_061_collision-hv-2321-7946\",\"line\":17,\"quote\":\"two distinct individuals\"}]},{\"account\":\"HV-2358-6434\",\"part330_category\":\"330.6 single ownership\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"Both accounts are listed as single ownership and belong to distinct individuals per the customer maintenance record.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":2,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"customer_maintenance_record_061_collision-hv-2321-7946\",\"line\":17,\"quote\":\"two distinct individuals\"}]}]}"
+    },
+    {
+     "agent": "matcher",
+     "promptVersion": "f3894c29502c",
+     "packetHash": "923199c4e573b449e98bd1058e5f0ebd4482ee3942aa332635640e5a16312597",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:57:03.155Z",
+     "latencyMs": 30464,
+     "promptTokens": 1040,
+     "completionTokens": 273,
+     "raw": "{\"pairs\":[{\"a\":\"C01-026\",\"b\":\"C02-026\",\"decision\":\"different\",\"components\":{\"identifier\":\"mismatch\",\"birth\":\"mismatch\",\"address\":\"missing\",\"institution_confirmation\":\"match\"},\"rationale\":\"The institution maintenance record confirms the two keys belong to distinct individuals with different identity tokens and birth years.\",\"citations\":[{\"doc\":\"[customer_maintenance_record_061_collision-hv-2321-7946]\",\"line\":14,\"quote\":\"Identity token on file: C01-026 → T79942; C02-026 → T20202\"},{\"doc\":\"[customer_maintenance_record_061_collision-hv-2321-7946]\",\"line\":15,\"quote\":\"Birth year on file: C01-026 → 1983; C02-026 → 1993\"},{\"doc\":\"[customer_maintenance_record_061_collision-hv-2321-7946]\",\"line\":17,\"quote\":\"Determination: two distinct individuals. Similar names flagged by the matching screen. Verified identifiers differ; the institution confirms two individuals.\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "923199c4e573b449e98bd1058e5f0ebd4482ee3942aa332635640e5a16312597",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:57:33.627Z",
+     "latencyMs": 15624,
+     "promptTokens": 972,
+     "completionTokens": 179,
+     "raw": "{\"findings\":[{\"doc\":\"[APPENDIX_C]\",\"line\":1,\"quote\":\"Nerys Thistlewood | Checking | DP_Ownership_Ind SGL\",\"role\":\"grantor\",\"party\":\"Nerys Thistlewood\"},{\"doc\":\"[APPENDIX_C]\",\"line\":2,\"quote\":\"Nerys Thistlewooe | Savings | DP_Ownership_Ind SGL\",\"role\":\"grantor\",\"party\":\"Nerys Thistlewooe\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "923199c4e573b449e98bd1058e5f0ebd4482ee3942aa332635640e5a16312597",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:57:49.259Z",
+     "latencyMs": 17494,
+     "promptTokens": 1259,
+     "completionTokens": 214,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.6\",\"explanation\":\"The deterministic engine output shows that each depositor is treated as a distinct individual, with closing balances of $187,019.80 and $157,000.00, both within the $250,000.00 limit. The secondary insured total of $344,019.80 matches the primary proposal, and the difference is $0.00, confirming the primary determination. The engine notes that the two similar names are different people, consistent with the customer maintenance record. Thus the recomputation confirms the primary proposal.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Primary proposal: Single-ownership depositors keyed on distinct customer identifiers; primary insured $344,019.80.\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"Difference (secondary minus primary): $0.00\"},{\"doc\":\"WORKSHEET\",\"line\":7,\"quote\":\"agreement: confirmed\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "923199c4e573b449e98bd1058e5f0ebd4482ee3942aa332635640e5a16312597",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:58:06.756Z",
+     "latencyMs": 6367,
+     "promptTokens": 287,
+     "completionTokens": 85,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The routing policy directs this case to the Specialist tier because two triggers are met: (1) similar names are kept as separate depositors, and (2) the group balance exceeds $250,000. Both conditions activate the Specialist destination as specified in the policy.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-027",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "b46c93105fb1c54e136deedfd88f817d79ef2865770431eb2d30f43dc1b7ed15",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:58:13.135Z",
+     "latencyMs": 15469,
+     "promptTokens": 1311,
+     "completionTokens": 180,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2395-6056\",\"part330_category\":\"330.6 single ownership\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"The signature card indicates the account is owned by an individual with no joint or trust designation.\",\"citations\":[{\"doc\":\"signature_card_062_sigcard-hv-2395-6056\",\"line\":14,\"quote\":\"Ownership: [X] Individual  [ ] Joint with right of survivorship  [ ] Trust  [ ] Agency / fiduciary\"}]}]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "b46c93105fb1c54e136deedfd88f817d79ef2865770431eb2d30f43dc1b7ed15",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:58:28.606Z",
+     "latencyMs": 17024,
+     "promptTokens": 1140,
+     "completionTokens": 220,
+     "raw": "{\"findings\":[{\"doc\":\"[signature_card_062_sigcard-hv-2395-6056]\",\"line\":13,\"quote\":\"Account title: Hesper Pemberton\",\"role\":\"grantor\",\"party\":\"Hesper Pemberton\"},{\"doc\":\"[fdic_depositor_interview_063_interview-hv-2395-6056]\",\"line\":22,\"quote\":\"Depositor Name: Hesper Pemberton\",\"role\":\"depositor\",\"party\":\"Hesper Pemberton\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "b46c93105fb1c54e136deedfd88f817d79ef2865770431eb2d30f43dc1b7ed15",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:58:45.632Z",
+     "latencyMs": 20571,
+     "promptTokens": 1439,
+     "completionTokens": 214,
+     "raw": "{\"agreement\":\"not_confirmed\",\"rule_section\":\"12 CFR 330.6\",\"explanation\":\"The deterministic recomputation shows that the official item of $70,000.00 is aggregated with the depositor’s single‑ownership account, resulting in a secondary insured amount of $250,000.00 and an uninsured balance of $42,000.00. The primary proposal had insured the full $292,000.00, which cannot be confirmed because the recomputed insured amount is $42,000.00 lower. Therefore the agreement is not confirmed.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Official item rated separately from the payee's single-ownership account; primary insured $292,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":5,\"quote\":\"Difference (secondary minus primary): -$42,000.00\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: not_confirmed\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "b46c93105fb1c54e136deedfd88f817d79ef2865770431eb2d30f43dc1b7ed15",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:59:06.209Z",
+     "latencyMs": 8449,
+     "promptTokens": 303,
+     "completionTokens": 97,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to a Specialist because the primary proposal was not confirmed and the group balance exceeds $250,000, both of which trigger Specialist handling. Additionally, the agent output failed a validator, reinforcing the decision to assign it to a Specialist.\"}"
+    }
+   ]
+  },
+  {
+   "caseId": "EX-028",
+   "runs": [
+    {
+     "agent": "categorizer",
+     "promptVersion": "990209565dea",
+     "packetHash": "7a164e5ad1766918120f6e04fcd4ad89a624e5938651ee31eb56f786c41a0acc",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:59:14.664Z",
+     "latencyMs": 31821,
+     "promptTokens": 1307,
+     "completionTokens": 330,
+     "raw": "{\"accounts\":[{\"account\":\"HV-2432-2868\",\"part330_category\":\"330.6 single ownership\",\"dp_ownership_ind\":\"SGL\",\"claims_category\":\"SGL\",\"abstain\":false,\"rationale\":\"The account is listed as single ownership in the deposit file and no trust or joint ownership is indicated.\",\"citations\":[{\"doc\":\"APPENDIX_C\",\"line\":1,\"quote\":\"DP_Ownership_Ind SGL\"},{\"doc\":\"fdic_depositor_interview_064_interview-hv-2432-2868\",\"line\":27,\"quote\":\"Accounts in REV-ITF, REV-LIV, IRR, BUS-ESC, GOV-ESC or EBP categories: No.\"},{\"doc\":\"fdic_depositor_interview_064_interview-hv-2432-2868\",\"line\":28,\"quote\":\"Are all account owners living? No — Cassian J. Marchetti, date of death September 10, 2026\"}] }]}"
+    },
+    {
+     "agent": "extractor",
+     "promptVersion": "2645e5dd9a1c",
+     "packetHash": "7a164e5ad1766918120f6e04fcd4ad89a624e5938651ee31eb56f786c41a0acc",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T17:59:46.485Z",
+     "latencyMs": 22553,
+     "promptTokens": 1136,
+     "completionTokens": 224,
+     "raw": "{\"findings\":[{\"doc\":\"[signature_card_065_sigcard-hv-2432-2868]\",\"line\":13,\"quote\":\"Account title: Cassian J. Marchetti\",\"role\":\"grantor\",\"party\":\"Cassian J. Marchetti\"},{\"doc\":\"[signature_card_065_sigcard-hv-2432-2868]\",\"line\":18,\"quote\":\"- Cassian J. Marchetti   /s/ Cassian J. Marchetti\",\"role\":\"signer_not_owner\",\"party\":\"Cassian J. Marchetti\"}]}"
+    },
+    {
+     "agent": "reviewer",
+     "promptVersion": "7c8d1fcc2c72",
+     "packetHash": "7a164e5ad1766918120f6e04fcd4ad89a624e5938651ee31eb56f786c41a0acc",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T18:00:09.045Z",
+     "latencyMs": 24121,
+     "promptTokens": 1423,
+     "completionTokens": 233,
+     "raw": "{\"agreement\":\"confirmed\",\"rule_section\":\"12 CFR 330.6 / 330.3(j)\",\"explanation\":\"The deterministic engine output confirms that the primary proposal of $250,000.00 insured is correct. Line 4 of the worksheet states the primary insured amount, and line 9 confirms the recomputation matches that amount. The engine notes that the account is a single‑ownership account of a deceased owner, which is the basis for the insured amount under the cited regulations.\",\"citations\":[{\"doc\":\"WORKSHEET\",\"line\":4,\"quote\":\"Primary proposal: Single ownership; owner's death within six months of failure; primary insured $250,000.00.\"},{\"doc\":\"WORKSHEET\",\"line\":9,\"quote\":\"Engine check: Recomputation confirms the primary proposal of $250,000.00 insured.\"},{\"doc\":\"WORKSHEET\",\"line\":6,\"quote\":\"agreement: confirmed\"}]}"
+    },
+    {
+     "agent": "router",
+     "promptVersion": "3a9c5a888ac3",
+     "packetHash": "7a164e5ad1766918120f6e04fcd4ad89a624e5938651ee31eb56f786c41a0acc",
+     "model": "gpt-oss:20b",
+     "startedAt": "2026-11-20T18:00:33.169Z",
+     "latencyMs": 7909,
+     "promptTokens": 277,
+     "completionTokens": 93,
+     "raw": "{\"destination\":\"Specialist\",\"explanation\":\"The case is routed to Specialist because the group balance exceeds $250,000, meeting the routing trigger for Specialist handling. Primary confirmation has also verified the balance, confirming the decision.\"}"
     }
    ]
   }
