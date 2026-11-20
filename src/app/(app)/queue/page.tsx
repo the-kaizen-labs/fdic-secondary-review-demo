@@ -4,8 +4,8 @@ import { createDataTableConfig, DataTable } from "@the-kaizen-labs/taproot/datat
 import { Button } from "@the-kaizen-labs/taproot/uds";
 import { toast } from "@the-kaizen-labs/taproot/uds/toast";
 import { CheckCheck, ListChecks } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
 
 import { EXCEPTION_TYPES } from "@/demo/cases";
 
@@ -21,12 +21,22 @@ import { formatCents } from "@/lib/format";
 const ALL = "all";
 const opts = (xs: string[]) => [ALL, ...xs];
 
-function initialParam(key: string) {
-  if (typeof window === "undefined") return ALL;
-  return new URLSearchParams(window.location.search).get(key) ?? ALL;
+/** The queue's filters start from the URL, so overview tiles open the matching view. Remounts when the URL changes. */
+export default function QueuePage() {
+  return (
+    <Suspense>
+      <QueueFromUrl />
+    </Suspense>
+  );
 }
 
-export default function QueuePage() {
+function QueueFromUrl() {
+  const params = useSearchParams();
+  return <Queue key={params.toString()} params={params} />;
+}
+
+function Queue({ params }: { params: URLSearchParams }) {
+  const initialParam = (key: string) => params.get(key) ?? ALL;
   const persona = usePersona();
   const rows = useQueueRows();
   const update = useDemo((s) => s.update);

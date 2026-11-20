@@ -16,7 +16,8 @@
     "test": "node scripts/golden-parity.ts && node scripts/validators-test.ts",
     "data": "node scripts/build-data.ts",
     "agents": "node scripts/run-agents.ts",
-    "score": "node scripts/score-agents.ts"
+    "score": "node scripts/score-agents.ts",
+    "export": "rm -rf .next-export && STATIC_EXPORT=1 next build && echo \"Static site written to .next-export/\""
   },
   "dependencies": {
     "@the-kaizen-labs/taproot": "^0.71.0",
