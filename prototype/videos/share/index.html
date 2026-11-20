@@ -1,0 +1,70 @@
+<title>FDIC Secondary Review Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one centered column, video first, then the four scenarios as a sequenced list and an honest scope note. */
+:root {
+  --bg: #f5f6f4; --surface: #ffffff; --fg: #17201d; --muted: #5d6863; --line: #dde2df; --accent: #1f5c4d; --accent-soft: #e3eee9;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121715; --surface: #1a211e; --fg: #e8ede9; --muted: #9aa69f; --line: #2b3430; --accent: #7cc3ad; --accent-soft: #1f2e28; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --fg: #e8ede9; --muted: #9aa69f; --line: #2b3430; --accent: #7cc3ad; --accent-soft: #1f2e28; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 6px 0 10px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+.tag { display: inline-block; margin-top: 12px; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+video { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 18px; margin: 0 0 12px; }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+li::before { content: counter(s); font-family: var(--mono); font-size: 13px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg); }
+li strong { display: block; font-weight: 600; }
+li span { color: var(--muted); font-size: 14px; }
+.cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.note { font-size: 14px; color: var(--muted); display: grid; gap: 10px; }
+.note p { margin: 0; }
+.figure { font-family: var(--mono); font-size: 13px; color: var(--fg); }
+footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Kaizen Labs · prototype demo · 2:37</div>
+    <h1>FDIC Deposit Insurance Determination · Secondary Review</h1>
+    <p class="lede">A case-management workbench that sits after the primary determination pass. It recomputes every owner group in integer cents, runs open-weight SI agents on the exceptions, and routes only the risky or ambiguous groups to people. There is no chat interface.</p>
+    <span class="tag">Synthetic data · fictional institution · not an FDIC system</span>
+  </header>
+
+  <video id="demo" controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="fdic-secondary-review-demo.mp4" type="video/mp4">
+  </video>
+
+  <div class="cols">
+    <section>
+      <h2>What the video shows</h2>
+      <ol>
+        <li><div><strong>Closing triage at volume</strong><span>A 50,000-account closing reconciles to the cent. About 13% of owner groups need a person; 32,018 routine groups clear in one recorded batch.</span></div></li>
+        <li><div><strong>Trust beneficiaries</strong><span>SR-101: the bank join omits a beneficiary. Agents cite the exact document line, and the specialist accepts with a recorded rationale.</span></div></li>
+        <li><div><strong>Depositor matching and sign-off</strong><span>SR-301's alias is not confirmed (−$60,012.50) while SR-501's similar names stay separate. A supervisor signs off; the preparer cannot approve.</span></div></li>
+        <li><div><strong>Escrow pass-through</strong><span>SR-801 (+$95,000) is explained in plain language. SR-201 stays pending and requests a Declaration of Agency Account (7200/22) with Exhibit A.</span></div></li>
+      </ol>
+    </section>
+    <aside class="note">
+      <h2>How the SI was run</h2>
+      <p>Five agents (categorizer, depositor matcher, relationship extractor, secondary reviewer, router) ran live on <span class="figure">gpt-oss-20b</span> on a laptop GPU, with no outbound network. Every run was saved and is replayed in the app.</p>
+      <p>Deterministic validators drop any finding without an exact quote, an allowed role, or numbers that match the worksheet. Models never set amounts or approve a match.</p>
+      <p>Measured on 36 evidence cases: depositor matcher <span class="figure">4 of 4</span> correct; extractor <span class="figure">87%</span> precision, <span class="figure">48%</span> recall against a synthetic answer key awaiting specialist adjudication.</p>
+      <p>Primary-pass proposals are synthetic, with discrepancies seeded for the exercise.</p>
+    </aside>
+  </div>
+
+  <footer>Scope: one IDI · USD domestic deposits · categories shown · no sweeps or holds. Names, accounts and amounts are fictional.</footer>
+</div>

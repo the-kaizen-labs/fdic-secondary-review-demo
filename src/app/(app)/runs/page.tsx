@@ -3,6 +3,7 @@
 import { createDataTableConfig, DataTable } from "@the-kaizen-labs/taproot/datatable";
 import { Badge } from "@the-kaizen-labs/taproot/uds";
 import { Activity } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 
 import { ListEmpty } from "@/components/list/list-empty";
@@ -26,6 +27,7 @@ type Row = {
 
 export default function RunsPage() {
   const queue = useQueueRows();
+  const router = useRouter();
   const rows = useMemo<Row[]>(
     () =>
       agentRuns.cases.flatMap((c) => {
@@ -55,7 +57,7 @@ export default function RunsPage() {
     () =>
       createDataTableConfig<Row>()({
         columns: [
-          { key: "caseId", header: "Case", pin: "left", size: 120, minSize: 110, href: (r) => `/cases/${r.caseId}` },
+          { key: "caseId", header: "Case", pin: "left", size: 120, minSize: 110, href: (r) => `/case?id=${r.caseId}` },
           { key: "agent", header: "Agent", size: 140, minSize: 120 },
           { key: "model", header: "Model", size: 140, minSize: 120 },
           { key: "latency", header: "Latency (s)", size: 120, minSize: 110, render: (v) => <span className="tabular-nums">{Number(v).toFixed(1)}</span> },
@@ -96,6 +98,7 @@ export default function RunsPage() {
           enableColumnResizing={false}
           data={{ items: rows, total: rows.length, page: 1, pageSize: 20, pageCount: Math.max(1, Math.ceil(rows.length / 20)) }}
           getRowId={(r) => r.id}
+          onRowClick={(r) => router.push(`/case?id=${r.caseId}`)}
           clientFilter={(r, { searchValue, filterValues }) => {
             const q = (searchValue ?? "").toLowerCase();
             const a = filterValues.agent;

@@ -20,7 +20,7 @@ export const searchGroups: SearchGroup[] = [
     items: () =>
       EVIDENCE_IDS.flatMap((id) => {
         const c = getCase(id);
-        return c ? [{ id, title: `${id} · ${c.subject}`, subtitle: c.kind, href: `/cases/${id}` }] : [];
+        return c ? [{ id, title: `${id} · ${c.subject}`, subtitle: c.kind, href: `/case?id=${id}` }] : [];
       }),
   },
 ];

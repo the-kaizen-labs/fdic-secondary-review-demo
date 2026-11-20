@@ -30,6 +30,7 @@ import { usePersona } from "@/demo/store";
 import { navigationFor, type NavItem } from "@/lib/navigation";
 
 import { CommandPalette } from "./command-palette";
+import { ResetDemoButton } from "./reset-demo";
 import { RunModeSwitch } from "./run-mode";
 import { TopBarSlot, TopBarSlotsProvider } from "./top-bar-slots";
 import { WorkspaceHeaderContext } from "./workspace-header";
@@ -97,6 +98,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 ⌘ K
               </Kbd>
             </Button>
+            <ResetDemoButton />
             <PersonaMenu />
           </header>
           {children}
@@ -151,7 +153,7 @@ function AppSidebar({ brand, pages, toggleRef, expandRef }: { brand: string; pag
     <Sidebar variant="sidebar" collapsible="icon">
       <SidebarHeader className="h-13 flex-row items-center gap-1 border-b border-stroke-default px-2 py-0">
         <Link
-          href="/"
+          href="/overview"
           aria-label={brand}
           className="flex min-w-0 flex-1 flex-col px-2 leading-tight group-data-[collapsible=icon]:hidden"
         >

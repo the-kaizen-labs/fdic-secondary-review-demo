@@ -8,6 +8,38 @@ import { route, type PolicyDecision } from "../engine/policy.ts";
 import { canonical, sha256 } from "../lib/sha256.ts";
 
 export type CaseSource = "golden" | "corpus" | "generated";
+
+/** FDIC's own words for why an account needs additional review (the written scenario). */
+export const EXCEPTION_TYPES = [
+  "Account ownership",
+  "Depositor relationships",
+  "Fiduciary capacity",
+  "Beneficiary information",
+  "Data quality",
+] as const;
+export type ExceptionType = (typeof EXCEPTION_TYPES)[number] | "Primary proposal variance" | "Balance threshold" | "None";
+
+const GOLDEN_EXCEPTION: Record<string, ExceptionType> = {
+  "SR-101": "Beneficiary information",
+  "SR-201": "Fiduciary capacity",
+  "SR-301": "Depositor relationships",
+  "SR-401": "Account ownership",
+  "SR-501": "Depositor relationships",
+  "SR-601": "Data quality",
+  "SR-701": "None",
+  "SR-801": "Fiduciary capacity",
+};
+export const CORPUS_EXCEPTION: Record<string, ExceptionType> = {
+  trust: "Beneficiary information",
+  pod: "Beneficiary information",
+  irrevocable_trust: "Beneficiary information",
+  joint: "Account ownership",
+  pass_through: "Fiduciary capacity",
+  custodian: "Fiduciary capacity",
+  identity: "Depositor relationships",
+  single_official_item: "Account ownership",
+  deceased_owner: "Account ownership",
+};
 export type CaseDoc = { title: string; kind: string; accounts: string[]; lines: string[]; hidden: number[] };
 export type ReviewCase = {
   id: string;
@@ -33,6 +65,7 @@ export type ReviewCase = {
   citations: Citation[];
   checks: string[];
   evidenceNeeded?: string;
+  exceptionType: ExceptionType;
   legalQuestion: boolean;
   ownerCodeGap: boolean;
   aliasProposed: boolean;
@@ -127,6 +160,7 @@ export function goldenCases(snapshot: Snapshot & { hash: string }): ReviewCase[]
       citations: c.citations,
       checks: c.checks,
       evidenceNeeded,
+      exceptionType: GOLDEN_EXCEPTION[c.id] ?? "None",
       legalQuestion: false,
       ownerCodeGap,
       aliasProposed,
@@ -215,6 +249,7 @@ export function corpusCases(cases: CorpusCase[]): ReviewCase[] {
         `${c.accounts.length} deposit row(s) • closing total ${usd(c.total)}.`,
       ],
       evidenceNeeded: pending ? EVIDENCE_NEEDED[c.id] : undefined,
+      exceptionType: CORPUS_EXCEPTION[c.kind] ?? "Account ownership",
       legalQuestion,
       ownerCodeGap,
       aliasProposed,

@@ -4,7 +4,10 @@ import { createDataTableConfig, DataTable } from "@the-kaizen-labs/taproot/datat
 import { Button } from "@the-kaizen-labs/taproot/uds";
 import { toast } from "@the-kaizen-labs/taproot/uds/toast";
 import { CheckCheck, ListChecks } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+
+import { EXCEPTION_TYPES } from "@/demo/cases";
 
 import { ListEmpty } from "@/components/list/list-empty";
 import { FULL_PAGE_TABLE, TablePageBody } from "@/components/list/table-page";
@@ -36,14 +39,18 @@ export default function QueuePage() {
     tier: initialParam("tier"),
     confirmation: initialParam("confirmation"),
     source: initialParam("source"),
+    exception: initialParam("exception"),
+    needsPerson: initialParam("needsPerson") === "yes" ? "Needs a person" : ALL,
   }));
+  const router = useRouter();
 
   const config = useMemo(
     () =>
       createDataTableConfig<QueueRow>()({
         columns: [
-          { key: "id", header: "Owner group", pin: "left", size: 128, minSize: 112, href: (r) => `/cases/${r.id}` },
+          { key: "id", header: "Owner group", pin: "left", size: 128, minSize: 112, href: (r) => `/case?id=${r.id}` },
           { key: "subject", header: "Depositor / title", size: 280, minSize: 200 },
+          { key: "exceptionType", header: "Exception type", size: 200, minSize: 170 },
           { key: "kind", header: "Review type", size: 220, minSize: 180 },
           { key: "tier", header: "Risk tier", size: 112, minSize: 100, render: (v) => <TierBadge tier={String(v)} /> },
           { key: "destination", header: "Routed to", size: 150, minSize: 130 },
@@ -79,6 +86,20 @@ export default function QueuePage() {
         ],
         search: { placeholder: "Search group, depositor or type" },
         filters: [
+          {
+            key: "exceptionType",
+            label: "Exception type",
+            type: "radio",
+            options: opts([...EXCEPTION_TYPES, "Primary proposal variance", "Balance threshold", "None"]),
+            defaultValue: initial.exception,
+          },
+          {
+            key: "needsPerson",
+            label: "Needs a person",
+            type: "radio",
+            options: opts(["Needs a person", "Clears by rule"]),
+            defaultValue: initial.needsPerson,
+          },
           { key: "tier", label: "Risk tier", type: "radio", options: opts(["High", "Elevated", "Routine"]), defaultValue: initial.tier },
           {
             key: "destination",
@@ -175,6 +196,7 @@ export default function QueuePage() {
           loadingLabel="Loading work queue"
           data={{ items: rows, total: rows.length, page: 1, pageSize: 20, pageCount: Math.max(1, Math.ceil(rows.length / 20)) }}
           getRowId={(r) => r.id}
+          onRowClick={(r) => router.push(`/case?id=${r.id}`)}
           clientFilter={(r, { searchValue, filterValues }) => {
             const q = (searchValue ?? "").toLowerCase().trim();
             const eq = (k: keyof QueueRow) => {
@@ -184,6 +206,10 @@ export default function QueuePage() {
             return (
               (!q || `${r.id} ${r.subject} ${r.kind}`.toLowerCase().includes(q)) &&
               eq("tier") &&
+              eq("exceptionType") &&
+              (!filterValues.needsPerson ||
+                filterValues.needsPerson === ALL ||
+                (filterValues.needsPerson === "Needs a person") === (r.destination !== "Sample and clear")) &&
               eq("destination") &&
               eq("confirmation") &&
               eq("status") &&

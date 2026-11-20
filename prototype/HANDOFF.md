@@ -2,6 +2,10 @@
 
 A standalone case-management workbench that sits after FDIC's primary determination pass. It recomputes every owner group deterministically, runs five SI agents on the evidence-bearing exceptions, and routes by versioned risk thresholds. Routine groups clear in recorded batches; the hard minority goes to a specialist, supervisor or counsel. It has no chat interface. Every institution, person and amount is fictional.
 
+## Shareable links (private until you share them from each page's Share menu)
+- **Clickable prototype:** https://claude.ai/artifact/L5eywbnuTiCxf9BXFuXFc4. A static export of the whole app. It runs entirely in the viewer's browser, and each viewer's actions stay in their own browser. Rebuild it with `STATIC_EXPORT=1 pnpm build && node scripts/package-share.mjs <folder>`, then republish.
+- **Video page:** https://claude.ai/artifact/K2VTqGmYEdS4XEAz6RKTdv (2:32 demo plus a link to the clickable prototype).
+
 ## Videos
 The videos aren't committed. Rebuild them with the steps in `prototype/videos/`.
 
@@ -14,7 +18,7 @@ The videos aren't committed. Rebuild them with the steps in `prototype/videos/`.
 All four were recorded at 1440×900 desktop size.
 
 ## Run it
-Open a Code session in `~/Code/prototypes/fdic-secondary-review` and say "run my prototype". By hand: `pnpm dev -p 3100` (port 3000 is taken on this laptop), then open http://localhost:3100. Use the account menu's **Reset demo data** between rehearsals.
+Open a Code session in `~/Code/prototypes/fdic-secondary-review` and say "run my prototype". By hand: `pnpm dev -p 3100` (port 3000 is taken on this laptop), then open http://localhost:3100. Click **Reset demo** in the top bar, next to the persona avatar, between rehearsals. It clears every review action and returns you to the specialist's overview.
 
 Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|auditor` picks the persona.
 
@@ -35,15 +39,22 @@ Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|audi
 | Renata Solis | Read-only auditor | Activity | View and export only |
 
 ## Screens
-- **Closing overview:**
+- **Closing overview:** the scenario framed as a funnel (accounts → owner groups → confirmed and routine → need a person), plus exceptions in FDIC's five categories (account ownership, depositor relationships, fiduciary capacity, beneficiary information, data quality). Every tile opens the matching queue view. It also has:
   - closing controls that reconcile to the cent
   - primary vs secondary insured totals, with gross differences in both directions
   - routing by destination
   - SI summary with the run mode shown
-- **Work queue:**
+- **Work queue:** rows open their case on click, and there's an exception-type filter. It has:
   - a DataTable over all 36,748 owner groups, filterable by tier, destination, primary confirmation, status, category and population
   - bulk "Sample and clear", which needs a person's click and a recorded rationale
-- **Case workspace:** tabs for Worksheet (deterministic buckets, primary confirmation, routing triggers, confidence components), Evidence (line-numbered documents with cited lines highlighted), Relationships (Appendix G and I rows with CS_Rel_Code, CS_Bene_Code and source file), Agent review, and Audit trail.
+- **Agent review run:** replays the deterministic pass over every group (measured in the browser) and then the agents working each exception, using each run's real model time. It shows live counters, and every reviewed case is clickable.
+- **Case workspace:** opens on a **Review summary**:
+  - the verdict, with primary, recomputed and difference figures
+  - the reviewer agent's plain-language explanation
+  - bank records (Appendix G and I) beside signed evidence, with each gap flagged and linked to its document line
+  - the decision needed, what the agents identified, and confidence components
+
+  Further tabs: Worksheet (deterministic buckets, primary confirmation, routing triggers, confidence components), Evidence (line-numbered documents with cited lines highlighted), Relationships (Appendix G and I rows with CS_Rel_Code, CS_Bene_Code and source file), Agent review, and Audit trail.
 - **Agent review tab:**
   - each agent's output with the citations and validator results; dropped output shows the reason it was dropped
   - Accept and Reject buttons; the decision is logged

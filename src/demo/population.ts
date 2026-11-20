@@ -6,6 +6,7 @@
  */
 import { LIMIT, type Account, type Bucket, type Customer, type Link } from "../engine/coverage.ts";
 import { route, type PolicyInput, type PolicyDecision } from "../engine/policy.ts";
+import type { ExceptionType } from "./cases.ts";
 
 export const GENERATED_ACCOUNTS = 49_950;
 export const PRIMARY_DISCREPANCY_RATE = 0.015;
@@ -67,7 +68,27 @@ export type GenGroup = {
   policyInput: PolicyInput;
   policy: PolicyDecision;
   checks: string[];
+  exceptionType: ExceptionType;
 };
+
+const GEN_EXCEPTION: Partial<Record<GenKind, ExceptionType>> = {
+  "trust-gap": "Beneficiary information",
+  "escrow-no-ledger": "Fiduciary capacity",
+  escrow: "Fiduciary capacity",
+  alias: "Depositor relationships",
+  "near-name": "Depositor relationships",
+  unmapped: "Data quality",
+  "missing-owner-join": "Data quality",
+  "joint-signature": "Account ownership",
+};
+
+function exceptionFor(gen: GenKind, policy: PolicyDecision, variance: number | null): ExceptionType {
+  const typed = GEN_EXCEPTION[gen];
+  if (typed && (gen !== "escrow" || policy.destination !== "Sample and clear")) return typed;
+  if (variance) return "Primary proposal variance";
+  if (policy.destination !== "Sample and clear") return "Balance threshold";
+  return "None";
+}
 
 const FIRST = "Avery Blair Casey Dalia Emery Farrah Gideon Harlow Imogen Jasper Keira Linus Marisol Nolan Odette Pierce Quinn Rosalind Silas Talia Ulric Vera Wesley Xavi Yara Zane Amara Bennett Celeste Dorian Elio Fiona Griffin Helena Isidore Juniper Kellan Lucia Malcolm Noor Orla Percy Rhea Soren Tobias Una Viggo Willa".split(" ");
 const LAST = "Abernathy Bellweather Calloway Delacroix Everhart Fairbanks Galloway Holloway Ingersoll Jessup Kinsella Lockhart Merriweather Northcott Oakhurst Pemberly Quayle Ravenscroft Stanhope Thorne Upshaw Vandermeer Whitcombe Yarborough Ashby Brightwater Cresswell Dunleavy Ellsworth Fenwick Greythorne Harcourt Iverson Jardine Kettering Lindell Marchbank Netherby Ormsby Prescott Rutherford Sinclair Treadwell Underwood Valcourt Winthrop".split(" ");
@@ -334,7 +355,9 @@ export function generatedGroups(): GenGroup[] {
       policyInput,
       policy: route(policyInput),
       checks,
+      exceptionType: "None",
     });
+    groups.at(-1)!.exceptionType = exceptionFor(gen, groups.at(-1)!.policy, variance);
     used += accounts.length;
   }
   // Trim the final group so the population is exactly GENERATED_ACCOUNTS accounts.
@@ -360,6 +383,7 @@ export function generatedGroups(): GenGroup[] {
       policyInput,
       policy: route(policyInput),
       checks: [],
+      exceptionType: "None",
     });
     used++;
   }

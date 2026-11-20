@@ -20,6 +20,7 @@ import { AgentsTab } from "./agents-tab";
 import { AuditTab, exportPacket } from "./audit-tab";
 import { EvidenceTab } from "./evidence-tab";
 import { RelationshipsTab } from "./relationships-tab";
+import { ReviewSummary } from "./review-summary";
 import { WorksheetTab } from "./worksheet-tab";
 
 /** Prefilled notes keep a live demo moving; the presenter can edit every one. */
@@ -36,7 +37,7 @@ export function CaseWorkspace({ id }: { id: string }) {
   const view = useCaseView(id);
   const persona = usePersona();
   const record = useDemo((s) => s.record);
-  const [tab, setTab] = useState("worksheet");
+  const [tab, setTab] = useState("summary");
   const [focus, setFocus] = useState<{ doc: string; line: number } | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
 
@@ -184,6 +185,12 @@ export function CaseWorkspace({ id }: { id: string }) {
         value={tab}
         onValueChange={setTab}
         tabs={[
+          {
+            value: "summary",
+            label: "Review summary",
+            layout: "stacked",
+            content: <ReviewSummary view={view} onCite={goToLine} />,
+          },
           {
             value: "worksheet",
             label: "Worksheet",

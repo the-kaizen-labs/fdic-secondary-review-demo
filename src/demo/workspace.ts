@@ -98,6 +98,7 @@ export type QueueRow = {
   primaryInsured: number;
   difference: number | null;
   confirmation: "Confirmed" | "Not confirmed" | "Pending";
+  exceptionType: string;
   tier: "High" | "Elevated" | "Routine";
   destination: string;
   reason: string;
@@ -134,6 +135,7 @@ function evidenceRows(mode: DemoData["runMode"]): BaseRow[] {
       primaryInsured: c.primary.insured,
       difference: c.primary.variance,
       confirmation: c.confirmation,
+      exceptionType: c.exceptionType,
       tier: p.tier,
       destination: p.destination,
       reason: p.triggers[0]?.label ?? "",
@@ -162,6 +164,7 @@ function generatedRows(): BaseRow[] {
       primaryInsured: g.primary.insured,
       difference: g.primary.variance,
       confirmation: g.pending ? "Pending" : g.primary.variance ? "Not confirmed" : "Confirmed",
+      exceptionType: g.exceptionType,
       tier: g.policy.tier,
       destination: g.policy.destination,
       reason: g.policy.triggers[0]?.label ?? "",
@@ -245,6 +248,7 @@ export function getCase(id: string): ReviewCase | null {
     documents: {},
     citations: [],
     checks: [...g.checks, `${g.accounts.length} deposit row(s) • closing total ${(g.balance / 100).toLocaleString("en-US", { style: "currency", currency: "USD" })}.`],
+    exceptionType: g.exceptionType,
     legalQuestion: false,
     ownerCodeGap: Boolean(g.policyInput.ownerCodeGap),
     aliasProposed: Boolean(g.policyInput.aliasProposed),
