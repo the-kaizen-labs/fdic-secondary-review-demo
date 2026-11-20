@@ -1,0 +1,13 @@
+# pnpm 11 refuses to install until every dependency build script is allowed or denied.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  core-js-pure: true
+  msgpackr-extract: false
+  cpu-features: false
+  ssh2: false
+  protobufjs: false
+
+# taproot releases are internal and used as soon as they ship.
+minimumReleaseAgeExclude:
+  - "@the-kaizen-labs/taproot"

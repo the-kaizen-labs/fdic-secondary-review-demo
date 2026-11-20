@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* taproot ships UDS components as JS with class names in string literals, so
+   Tailwind has to scan its dist folder. Keep this a concrete directory: a glob
+   would hit Tailwind's default node_modules ignore and match nothing. */
+@source "../../node_modules/@the-kaizen-labs/taproot/dist";
+@source "../**/*.{ts,tsx}";
+
+@import "@the-kaizen-labs/taproot/uds/styles.css";

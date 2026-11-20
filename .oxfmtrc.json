@@ -1,0 +1,4 @@
+{
+  "printWidth": 120,
+  "ignorePatterns": ["src/generated/**", "prisma/migrations/**", "pnpm-lock.yaml"]
+}
