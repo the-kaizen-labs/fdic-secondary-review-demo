@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_029_trust-decl-ellery.md",
+ "case": "EX-011",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2137,
+   "end": 2154
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1544-6120",
+   "start": 2177,
+   "end": 2189
+  },
+  {
+   "type": "trust_name",
+   "text": "Ellery Family Living Trust",
+   "start": 2278,
+   "end": 2304
+  },
+  {
+   "type": "trustee",
+   "text": "Verity M. Ellery",
+   "start": 2596,
+   "end": 2612
+  },
+  {
+   "type": "grantor",
+   "text": "Verity M. Ellery",
+   "start": 2776,
+   "end": 2792
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin J. Ellery",
+   "start": 3080,
+   "end": 3096
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Cassian L. Yardley",
+   "start": 3130,
+   "end": 3148
+  }
+ ]
+}

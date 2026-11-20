@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_customer_maintenance_record_061_collision-hv-2321-7946.md",
+ "case": "EX-026",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "customer_key",
+   "text": "C01-026",
+   "start": 423,
+   "end": 430
+  },
+  {
+   "type": "customer_key",
+   "text": "C02-026",
+   "start": 432,
+   "end": 439
+  },
+  {
+   "type": "identity_token",
+   "text": "T79942",
+   "start": 474,
+   "end": 480
+  },
+  {
+   "type": "identity_token",
+   "text": "T20202",
+   "start": 492,
+   "end": 498
+  },
+  {
+   "type": "birth_year",
+   "text": "1983",
+   "start": 529,
+   "end": 533
+  },
+  {
+   "type": "birth_year",
+   "text": "1993",
+   "start": 545,
+   "end": 549
+  },
+  {
+   "type": "identity_determination",
+   "text": "two distinct individuals",
+   "start": 566,
+   "end": 590
+  }
+ ]
+}

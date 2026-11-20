@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_escrow_agreement_051_escrow-agmt-hv-1988-2449.md",
+ "case": "EX-020",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "agent",
+   "text": "Tidewater Custody Group LLC",
+   "start": 366,
+   "end": 393
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1988-2449",
+   "start": 552,
+   "end": 564
+  },
+  {
+   "type": "agency_disclosure",
+   "text": "held solely as agent for the Escrow Agent\u2019s closing clients",
+   "start": 783,
+   "end": 842
+  },
+  {
+   "type": "ordinary_course_records",
+   "text": "in good faith and in the regular course of business",
+   "start": 1172,
+   "end": 1223
+  }
+ ]
+}

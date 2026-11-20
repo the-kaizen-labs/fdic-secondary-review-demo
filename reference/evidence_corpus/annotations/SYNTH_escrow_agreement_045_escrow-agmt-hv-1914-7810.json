@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_escrow_agreement_045_escrow-agmt-hv-1914-7810.md",
+ "case": "EX-018",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "agent",
+   "text": "Northcote Closing Agents LLC",
+   "start": 333,
+   "end": 361
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1914-7810",
+   "start": 517,
+   "end": 529
+  },
+  {
+   "type": "agency_disclosure",
+   "text": "held solely as agent for the Escrow Agent\u2019s closing clients",
+   "start": 749,
+   "end": 808
+  },
+  {
+   "type": "ordinary_course_records",
+   "text": "in good faith and in the regular course of business",
+   "start": 1138,
+   "end": 1189
+  }
+ ]
+}

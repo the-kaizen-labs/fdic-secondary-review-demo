@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_irrevocable_trust_agreement_030_irr-dunmore.md",
+ "case": "EX-012",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Dunmore Education Trust",
+   "start": 342,
+   "end": 365
+  },
+  {
+   "type": "effective_date",
+   "text": "September 5, 2022",
+   "start": 430,
+   "end": 447
+  },
+  {
+   "type": "grantor",
+   "text": "Ysolde Dunmore",
+   "start": 451,
+   "end": 465
+  },
+  {
+   "type": "trustee",
+   "text": "Fenna R. Zoller",
+   "start": 520,
+   "end": 535
+  },
+  {
+   "type": "irrevocable",
+   "text": "irrevocable",
+   "start": 992,
+   "end": 1003
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fenna J. Ravensworth",
+   "start": 2358,
+   "end": 2378
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Verity R. Castellan",
+   "start": 2396,
+   "end": 2415
+  },
+  {
+   "type": "beneficiary_charity_unrecognized",
+   "text": "Friends of the Brindle Harbor Lighthouse",
+   "start": 2426,
+   "end": 2466
+  }
+ ]
+}

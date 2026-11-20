@@ -5,7 +5,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import { demo } from "./config";
 import { personas, seed } from "./fixtures";
-import type { AuditEvent, DemoData, Persona } from "./types";
+import type { AuditEvent, CaseEvent, DemoData, Persona } from "./types";
 
 type DemoState = {
   data: DemoData;
@@ -15,6 +15,8 @@ type DemoState = {
   /** Append an audit event attributed to the current persona. */
   log: (event: Omit<AuditEvent, "id" | "at" | "actor">) => void;
   setPersona: (id: string) => void;
+  /** Append a reviewer action to a case, with compare-and-set on the case's revision. */
+  record: (caseId: string, revision: number, event: Omit<CaseEvent, "id" | "at" | "actor" | "personaId">) => string | null;
   reset: () => void;
 };
 
@@ -49,6 +51,25 @@ export const useDemo = create<DemoState>()(
         });
       },
       setPersona: (personaId) => set({ personaId }),
+      record: (caseId, revision, event) => {
+        const data = get().data;
+        const current = data.events[caseId] ?? [];
+        // Compare-and-set against both this tab's state and what another tab may have saved since.
+        let saved = current.length;
+        try {
+          const raw = JSON.parse(localStorage.getItem("fdic-secondary-review") ?? "null");
+          saved = raw?.state?.data?.events?.[caseId]?.length ?? 0;
+        } catch {
+          /* storage unavailable: fall back to this tab's state */
+        }
+        if (current.length !== revision || saved !== revision)
+          return "This case changed since you opened it (another session recorded an action). Reload to review the latest packet.";
+        const persona = currentPersona(get().personaId);
+        const full: CaseEvent = { id: newId("act"), at: new Date().toISOString(), actor: persona.name, personaId: persona.id, ...event };
+        set({ data: { ...data, events: { ...data.events, [caseId]: [...current, full] } } });
+        get().log({ action: event.action, target: caseId, detail: event.note });
+        return null;
+      },
       reset: () => set(initial()),
     }),
     {

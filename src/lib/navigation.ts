@@ -1,4 +1,4 @@
-import { Files, History, LayoutDashboard, PlugZap, type LucideIcon } from "lucide-react";
+import { Activity, Gauge, History, ListChecks, PlugZap, Scale, type LucideIcon } from "lucide-react";
 // build-prototype:nav-imports
 
 export type NavItem = {
@@ -11,8 +11,11 @@ export type NavItem = {
 
 /** The sidebar, the command palette's pages and the breadcrumbs all read this list. Add every new page here. */
 export const navigation: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/records", label: "Records", icon: Files },
+  { href: "/overview", label: "Closing overview", icon: Gauge },
+  { href: "/queue", label: "Work queue", icon: ListChecks },
+  { href: "/cases", label: "Work queue", icon: ListChecks, personas: ["__hidden__"] },
+  { href: "/policy", label: "Routing policy", icon: Scale },
+  { href: "/runs", label: "Run monitor", icon: Activity },
   // build-prototype:nav-items
   { href: "/activity", label: "Activity", icon: History },
   { href: "/integrations", label: "Integrations", icon: PlugZap },

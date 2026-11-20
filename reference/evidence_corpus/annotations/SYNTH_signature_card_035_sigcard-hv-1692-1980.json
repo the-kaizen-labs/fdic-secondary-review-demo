@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_signature_card_035_sigcard-hv-1692-1980.md",
+ "case": "EX-014",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "account_number",
+   "text": "HV-1692-1980",
+   "start": 357,
+   "end": 369
+  },
+  {
+   "type": "account_title",
+   "text": "Quill A. Whitlock and Petra R. Marchetti",
+   "start": 387,
+   "end": 427
+  },
+  {
+   "type": "co_owner",
+   "text": "Quill A. Whitlock",
+   "start": 618,
+   "end": 635
+  },
+  {
+   "type": "co_owner",
+   "text": "Petra R. Marchetti",
+   "start": 691,
+   "end": 709
+  }
+ ]
+}

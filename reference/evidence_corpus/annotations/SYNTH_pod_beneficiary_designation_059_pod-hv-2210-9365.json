@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_pod_beneficiary_designation_059_pod-hv-2210-9365.md",
+ "case": "EX-024",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Wystan A. Lindqvist",
+   "start": 449,
+   "end": 468
+  },
+  {
+   "type": "account_number",
+   "text": "HV-2210-9365",
+   "start": 502,
+   "end": 514
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Galen M. Ravensworth",
+   "start": 659,
+   "end": 679
+  },
+  {
+   "type": "beneficiary_invalid_trust",
+   "text": "Yardley Family Trust",
+   "start": 793,
+   "end": 813
+  },
+  {
+   "type": "effective_date",
+   "text": "August 18, 2024",
+   "start": 1747,
+   "end": 1762
+  }
+ ]
+}

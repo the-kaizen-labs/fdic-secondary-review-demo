@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_irrevocable_trust_agreement_032_irr-underhill.md",
+ "case": "EX-013",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Underhill Education Trust",
+   "start": 326,
+   "end": 351
+  },
+  {
+   "type": "effective_date",
+   "text": "December 11, 2019",
+   "start": 416,
+   "end": 433
+  },
+  {
+   "type": "grantor",
+   "text": "Ulric J. Underhill",
+   "start": 437,
+   "end": 455
+  },
+  {
+   "type": "trustee",
+   "text": "Emeric J. Abernethy",
+   "start": 508,
+   "end": 527
+  },
+  {
+   "type": "irrevocable",
+   "text": "irrevocable",
+   "start": 992,
+   "end": 1003
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Rosalind M. Ashgrove",
+   "start": 2281,
+   "end": 2301
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Pernilla A. Pemberton",
+   "start": 2312,
+   "end": 2333
+  },
+  {
+   "type": "beneficiary_charity",
+   "text": "Alder Point Literacy Fund",
+   "start": 2347,
+   "end": 2372
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_009_trust-ashgrove.md",
+ "case": "EX-003",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 351,
+   "end": 379
+  },
+  {
+   "type": "effective_date",
+   "text": "June 17, 2018",
+   "start": 449,
+   "end": 462
+  },
+  {
+   "type": "grantor",
+   "text": "Nerys R. Ashgrove",
+   "start": 466,
+   "end": 483
+  },
+  {
+   "type": "trustee",
+   "text": "Nerys R. Ashgrove",
+   "start": 547,
+   "end": 564
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Delphine Ashgrove",
+   "start": 2953,
+   "end": 2970
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Osric A. Ashgrove",
+   "start": 2983,
+   "end": 3000
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Wystan A. Ashgrove",
+   "start": 3014,
+   "end": 3032
+  }
+ ]
+}

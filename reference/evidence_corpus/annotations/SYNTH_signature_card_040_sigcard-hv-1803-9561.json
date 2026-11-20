@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_signature_card_040_sigcard-hv-1803-9561.md",
+ "case": "EX-016",
+ "ocr_noise": true,
+ "annotations": [
+  {
+   "type": "account_number",
+   "text": "HV-1803-9561",
+   "start": 396,
+   "end": 408
+  },
+  {
+   "type": "account_title",
+   "text": "Hesper J. Yardley and Orrin T. Ellery and Wystan L. Brackett",
+   "start": 426,
+   "end": 486
+  },
+  {
+   "type": "co_owner",
+   "text": "Hesper J. Yardley",
+   "start": 677,
+   "end": 694
+  },
+  {
+   "type": "co_owner",
+   "text": "Orrin T. Ellery",
+   "start": 749,
+   "end": 764
+  },
+  {
+   "type": "co_owner",
+   "text": "Wystan L. Brackett",
+   "start": 822,
+   "end": 840
+  }
+ ]
+}

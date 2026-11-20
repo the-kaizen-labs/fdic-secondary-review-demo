@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_pod_beneficiary_designation_057_pod-new-hv-2173-6232.md",
+ "case": "EX-023",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Soren A. Lindqvist",
+   "start": 488,
+   "end": 506
+  },
+  {
+   "type": "account_number",
+   "text": "HV-2173-6232",
+   "start": 540,
+   "end": 552
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Ysolde J. Fairhurst",
+   "start": 697,
+   "end": 716
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Soren T. Blackwood",
+   "start": 825,
+   "end": 843
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda Esterhay",
+   "start": 955,
+   "end": 969
+  },
+  {
+   "type": "effective_date",
+   "text": "June 19, 2026",
+   "start": 2114,
+   "end": 2127
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_escrow_agreement_042_escrow-agmt-hv-1840-8937.md",
+ "case": "EX-017",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "agent",
+   "text": "Saltmarsh Settlement Services Inc.",
+   "start": 333,
+   "end": 367
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1840-8937",
+   "start": 524,
+   "end": 536
+  },
+  {
+   "type": "agency_disclosure",
+   "text": "held solely as agent for the Escrow Agent\u2019s closing clients",
+   "start": 762,
+   "end": 821
+  },
+  {
+   "type": "ordinary_course_records",
+   "text": "in good faith and in the regular course of business",
+   "start": 1151,
+   "end": 1202
+  }
+ ]
+}

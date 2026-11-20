@@ -1,0 +1,67 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_018_trust-jessop.md",
+ "case": "EX-006",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Jessop Family Living Trust",
+   "start": 349,
+   "end": 375
+  },
+  {
+   "type": "effective_date",
+   "text": "September 24, 2019",
+   "start": 445,
+   "end": 463
+  },
+  {
+   "type": "grantor",
+   "text": "Noelle A. Jessop",
+   "start": 467,
+   "end": 483
+  },
+  {
+   "type": "trustee",
+   "text": "Noelle A. Jessop",
+   "start": 540,
+   "end": 556
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Osric M. Jessop",
+   "start": 3055,
+   "end": 3070
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fiora L. Jessop",
+   "start": 3088,
+   "end": 3103
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Ines Castellan",
+   "start": 3118,
+   "end": 3132
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zander T. Jessop",
+   "start": 3148,
+   "end": 3164
+  },
+  {
+   "type": "beneficiary_contingent",
+   "text": "Corin L. Jessop",
+   "start": 3348,
+   "end": 3363
+  },
+  {
+   "type": "beneficiary_contingent",
+   "text": "Corin T. Thistlewood",
+   "start": 3377,
+   "end": 3397
+  }
+ ]
+}

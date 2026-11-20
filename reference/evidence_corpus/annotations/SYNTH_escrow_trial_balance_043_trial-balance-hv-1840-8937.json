@@ -1,0 +1,91 @@
+{
+ "document": "SYNTH_escrow_trial_balance_043_trial-balance-hv-1840-8937.md",
+ "case": "EX-017",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "agent",
+   "text": "Saltmarsh Settlement Services Inc.",
+   "start": 351,
+   "end": 385
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1840-8937",
+   "start": 446,
+   "end": 458
+  },
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 488,
+   "end": 505
+  },
+  {
+   "type": "principal",
+   "text": "Jory L. Underhill",
+   "start": 597,
+   "end": 614
+  },
+  {
+   "type": "principal_amount",
+   "text": "$186,000.00",
+   "start": 624,
+   "end": 635
+  },
+  {
+   "type": "principal",
+   "text": "Hesper R. Abernethy",
+   "start": 650,
+   "end": 669
+  },
+  {
+   "type": "principal_amount",
+   "text": "$261,000.00",
+   "start": 679,
+   "end": 690
+  },
+  {
+   "type": "principal",
+   "text": "Rosalind L. Yardley",
+   "start": 705,
+   "end": 724
+  },
+  {
+   "type": "principal_amount",
+   "text": "$222,000.00",
+   "start": 734,
+   "end": 745
+  },
+  {
+   "type": "principal",
+   "text": "Ines J. Vantongeren",
+   "start": 760,
+   "end": 779
+  },
+  {
+   "type": "principal_amount",
+   "text": "$161,000.00",
+   "start": 789,
+   "end": 800
+  },
+  {
+   "type": "ledger_total",
+   "text": "$830,000.00",
+   "start": 1351,
+   "end": 1362
+  },
+  {
+   "type": "bank_balance",
+   "text": "$830,000.00",
+   "start": 1414,
+   "end": 1425
+  },
+  {
+   "type": "recon_variance",
+   "text": "$0.00",
+   "start": 1481,
+   "end": 1486
+  }
+ ]
+}

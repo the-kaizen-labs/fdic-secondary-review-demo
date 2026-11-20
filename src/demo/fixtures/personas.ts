@@ -1,20 +1,29 @@
 import type { Persona } from "../types";
 
+/** Fictional FDIC DRR roles. The first persona is who the demo opens as after a reset. */
 export const personas: Persona[] = [
   {
-    id: "analyst",
-    name: "Jordan Ellis",
-    title: "Program analyst",
-    email: "jordan.ellis@agency.example",
-    office: "Program office",
-    home: "/dashboard",
+    id: "specialist",
+    name: "Dana Whitfield",
+    title: "Claims specialist",
+    email: "dana.whitfield@drr.example",
+    office: "DRR · Claims",
+    home: "/overview",
   },
   {
-    id: "approver",
-    name: "Priya Natarajan",
-    title: "Branch chief",
-    email: "priya.natarajan@agency.example",
-    office: "Program office",
-    home: "/records",
+    id: "supervisor",
+    name: "Marcus Oyelaran",
+    title: "Supervisory claims specialist",
+    email: "marcus.oyelaran@drr.example",
+    office: "DRR · Claims",
+    home: "/queue",
+  },
+  {
+    id: "auditor",
+    name: "Renata Solis",
+    title: "Read-only auditor",
+    email: "renata.solis@oversight.example",
+    office: "Internal review",
+    home: "/activity",
   },
 ];

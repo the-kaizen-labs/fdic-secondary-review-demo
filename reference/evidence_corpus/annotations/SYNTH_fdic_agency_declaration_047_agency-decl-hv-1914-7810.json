@@ -1,0 +1,109 @@
+{
+ "document": "SYNTH_fdic_agency_declaration_047_agency-decl-hv-1914-7810.md",
+ "case": "EX-018",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2131,
+   "end": 2148
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1914-7810",
+   "start": 2171,
+   "end": 2183
+  },
+  {
+   "type": "agent",
+   "text": "Northcote Closing Agents LLC",
+   "start": 2295,
+   "end": 2323
+  },
+  {
+   "type": "principal",
+   "text": "Sabine M. Lindqvist",
+   "start": 3854,
+   "end": 3873
+  },
+  {
+   "type": "principal_amount",
+   "text": "$234,000.00",
+   "start": 3913,
+   "end": 3924
+  },
+  {
+   "type": "principal",
+   "text": "Fenna J. Quarrie",
+   "start": 3944,
+   "end": 3960
+  },
+  {
+   "type": "principal_amount",
+   "text": "$70,000.00",
+   "start": 4015,
+   "end": 4025
+  },
+  {
+   "type": "principal",
+   "text": "Petra J. Sallow",
+   "start": 4045,
+   "end": 4060
+  },
+  {
+   "type": "principal_amount",
+   "text": "$259,000.00",
+   "start": 4110,
+   "end": 4121
+  },
+  {
+   "type": "principal",
+   "text": "Ysolde Yardley",
+   "start": 4141,
+   "end": 4155
+  },
+  {
+   "type": "principal_amount",
+   "text": "$184,000.00",
+   "start": 4202,
+   "end": 4213
+  },
+  {
+   "type": "principal",
+   "text": "Wren A. Ashgrove",
+   "start": 4233,
+   "end": 4249
+  },
+  {
+   "type": "principal_amount",
+   "text": "$83,000.00",
+   "start": 4293,
+   "end": 4303
+  },
+  {
+   "type": "principal",
+   "text": "Rosalind T. Kittering",
+   "start": 4323,
+   "end": 4344
+  },
+  {
+   "type": "principal_amount",
+   "text": "$242,000.00",
+   "start": 4394,
+   "end": 4405
+  },
+  {
+   "type": "ledger_total",
+   "text": "$1,072,000.00",
+   "start": 4435,
+   "end": 4448
+  },
+  {
+   "type": "bank_balance",
+   "text": "$1,072,000.00",
+   "start": 4521,
+   "end": 4534
+  }
+ ]
+}

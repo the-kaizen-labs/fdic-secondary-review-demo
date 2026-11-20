@@ -1,0 +1,61 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_012_trust-kittering.md",
+ "case": "EX-004",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Kittering Family Living Trust",
+   "start": 351,
+   "end": 380
+  },
+  {
+   "type": "effective_date",
+   "text": "November 22, 2019",
+   "start": 450,
+   "end": 467
+  },
+  {
+   "type": "grantor",
+   "text": "Osric R. Kittering",
+   "start": 471,
+   "end": 489
+  },
+  {
+   "type": "trustee",
+   "text": "Osric R. Kittering",
+   "start": 542,
+   "end": 560
+  },
+  {
+   "type": "trustee",
+   "text": "Magnus L. Ellery",
+   "start": 562,
+   "end": 578
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fiora R. Kittering",
+   "start": 2774,
+   "end": 2792
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Xanthe M. Brackett",
+   "start": 2810,
+   "end": 2828
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Kasimir A. Kittering",
+   "start": 2834,
+   "end": 2854
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Orrin A. Quarrie",
+   "start": 2872,
+   "end": 2888
+  }
+ ]
+}

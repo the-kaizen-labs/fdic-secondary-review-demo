@@ -12,7 +12,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint src --max-warnings 0"
+    "lint": "oxlint src --max-warnings 0",
+    "test": "node scripts/golden-parity.ts && node scripts/validators-test.ts",
+    "data": "node scripts/build-data.ts",
+    "agents": "node scripts/run-agents.ts",
+    "score": "node scripts/score-agents.ts"
   },
   "dependencies": {
     "@the-kaizen-labs/taproot": "^0.71.0",

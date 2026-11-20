@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_033_irr-decl-underhill.md",
+ "case": "EX-013",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2160,
+   "end": 2177
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1618-3582",
+   "start": 2200,
+   "end": 2212
+  },
+  {
+   "type": "trust_name",
+   "text": "Underhill Education Trust",
+   "start": 2301,
+   "end": 2326
+  },
+  {
+   "type": "trustee",
+   "text": "Emeric J. Abernethy",
+   "start": 2618,
+   "end": 2637
+  },
+  {
+   "type": "grantor",
+   "text": "Ulric J. Underhill",
+   "start": 2801,
+   "end": 2819
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Rosalind M. Ashgrove",
+   "start": 3107,
+   "end": 3127
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Pernilla A. Pemberton",
+   "start": 3161,
+   "end": 3182
+  },
+  {
+   "type": "beneficiary_charity",
+   "text": "Alder Point Literacy Fund",
+   "start": 3216,
+   "end": 3241
+  }
+ ]
+}

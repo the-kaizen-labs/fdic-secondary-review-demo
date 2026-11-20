@@ -1,0 +1,61 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_027_trust-decl-zoller.md",
+ "case": "EX-010",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2137,
+   "end": 2154
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1507-3985",
+   "start": 2177,
+   "end": 2189
+  },
+  {
+   "type": "trust_name",
+   "text": "Zoller Family Living Trust",
+   "start": 2278,
+   "end": 2304
+  },
+  {
+   "type": "trustee",
+   "text": "Nerys R. Zoller",
+   "start": 2596,
+   "end": 2611
+  },
+  {
+   "type": "grantor",
+   "text": "Nerys R. Zoller",
+   "start": 2775,
+   "end": 2790
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin T. Underhill",
+   "start": 3078,
+   "end": 3097
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Noelle Zoller",
+   "start": 3131,
+   "end": 3144
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin J. Vantongeren",
+   "start": 3178,
+   "end": 3199
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin T. Zoller",
+   "start": 3233,
+   "end": 3249
+  }
+ ]
+}

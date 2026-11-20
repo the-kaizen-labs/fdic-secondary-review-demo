@@ -1,0 +1,25 @@
+{
+ "document": "SYNTH_signature_card_065_sigcard-hv-2432-2868.md",
+ "case": "EX-028",
+ "ocr_noise": true,
+ "annotations": [
+  {
+   "type": "account_number",
+   "text": "HV-2432-2868",
+   "start": 371,
+   "end": 383
+  },
+  {
+   "type": "account_title",
+   "text": "Cassian J. Marchetti",
+   "start": 401,
+   "end": 421
+  },
+  {
+   "type": "owner",
+   "text": "Cassian J. Marchetti",
+   "start": 564,
+   "end": 584
+  }
+ ]
+}

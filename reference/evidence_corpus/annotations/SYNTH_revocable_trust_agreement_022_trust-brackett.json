@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_022_trust-brackett.md",
+ "case": "EX-008",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Brackett Family Living Trust",
+   "start": 331,
+   "end": 359
+  },
+  {
+   "type": "effective_date",
+   "text": "May 3, 2016",
+   "start": 429,
+   "end": 440
+  },
+  {
+   "type": "grantor",
+   "text": "Rafferty A. Brackett",
+   "start": 444,
+   "end": 464
+  },
+  {
+   "type": "trustee",
+   "text": "Rafferty A. Brackett",
+   "start": 519,
+   "end": 539
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fiora M. Brackett",
+   "start": 3046,
+   "end": 3063
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda A. Yardley",
+   "start": 3077,
+   "end": 3093
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Galen A. Lindqvist",
+   "start": 3106,
+   "end": 3124
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Rafferty J. Abernethy",
+   "start": 3135,
+   "end": 3156
+  }
+ ]
+}

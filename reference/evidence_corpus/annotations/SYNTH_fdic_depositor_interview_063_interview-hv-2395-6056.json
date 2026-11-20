@@ -1,0 +1,19 @@
+{
+ "document": "SYNTH_fdic_depositor_interview_063_interview-hv-2395-6056.md",
+ "case": "EX-027",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "depositor",
+   "text": "Hesper Pemberton",
+   "start": 2193,
+   "end": 2209
+  },
+  {
+   "type": "official_item",
+   "text": "cashier's check, $70,000.00",
+   "start": 2570,
+   "end": 2597
+  }
+ ]
+}

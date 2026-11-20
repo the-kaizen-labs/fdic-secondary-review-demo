@@ -1,0 +1,19 @@
+{
+ "document": "SYNTH_fdic_depositor_interview_064_interview-hv-2432-2868.md",
+ "case": "EX-028",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "depositor",
+   "text": "Cassian J. Marchetti",
+   "start": 2196,
+   "end": 2216
+  },
+  {
+   "type": "owner_deceased",
+   "text": "Cassian J. Marchetti, date of death September 10, 2026",
+   "start": 2540,
+   "end": 2594
+  }
+ ]
+}

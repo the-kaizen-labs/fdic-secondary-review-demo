@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_fdic_testamentary_declaration_008_pod-decl-zoller.md",
+ "case": "EX-002",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2142,
+   "end": 2159
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1211-3618",
+   "start": 2182,
+   "end": 2194
+  },
+  {
+   "type": "grantor",
+   "text": "Ines T. Zoller",
+   "start": 2453,
+   "end": 2467
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Delphine L. Zoller",
+   "start": 2917,
+   "end": 2935
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda M. Zoller",
+   "start": 2969,
+   "end": 2984
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Anselm J. Zoller",
+   "start": 3018,
+   "end": 3034
+  }
+ ]
+}

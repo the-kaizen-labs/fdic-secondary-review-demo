@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_pod_beneficiary_designation_056_pod-old-hv-2173-6232.md",
+ "case": "EX-023",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Soren A. Lindqvist",
+   "start": 423,
+   "end": 441
+  },
+  {
+   "type": "account_number",
+   "text": "HV-2173-6232",
+   "start": 475,
+   "end": 487
+  },
+  {
+   "type": "beneficiary_revoked",
+   "text": "Cassian Okonkwo-Hale",
+   "start": 632,
+   "end": 652
+  },
+  {
+   "type": "beneficiary_revoked",
+   "text": "Magnus J. Calloway",
+   "start": 766,
+   "end": 784
+  },
+  {
+   "type": "effective_date",
+   "text": "December 11, 2021",
+   "start": 1917,
+   "end": 1934
+  }
+ ]
+}

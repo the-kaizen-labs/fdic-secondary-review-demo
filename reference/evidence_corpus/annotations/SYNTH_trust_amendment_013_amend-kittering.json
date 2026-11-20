@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_trust_amendment_013_amend-kittering.md",
+ "case": "EX-004",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Osric R. Kittering",
+   "start": 474,
+   "end": 492
+  },
+  {
+   "type": "trust_name",
+   "text": "Kittering Family Living Trust",
+   "start": 505,
+   "end": 534
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Xanthe M. Brackett",
+   "start": 1306,
+   "end": 1324
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Kasimir A. Kittering",
+   "start": 1330,
+   "end": 1350
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Orrin A. Quarrie",
+   "start": 1368,
+   "end": 1384
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Petra R. Kittering",
+   "start": 1398,
+   "end": 1416
+  },
+  {
+   "type": "effective_date",
+   "text": "April 6, 2026",
+   "start": 2103,
+   "end": 2116
+  }
+ ]
+}

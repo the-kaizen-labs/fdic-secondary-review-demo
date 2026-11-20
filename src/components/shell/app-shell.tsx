@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Badge,
   AppShell,
   Button,
   Kbd,
@@ -29,6 +30,7 @@ import { usePersona } from "@/demo/store";
 import { navigationFor, type NavItem } from "@/lib/navigation";
 
 import { CommandPalette } from "./command-palette";
+import { RunModeSwitch } from "./run-mode";
 import { TopBarSlot, TopBarSlotsProvider } from "./top-bar-slots";
 import { WorkspaceHeaderContext } from "./workspace-header";
 
@@ -77,6 +79,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
               className="flex h-8 min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap leading-none [&_[data-slot=breadcrumb-list]]:flex-nowrap"
             />
             <TopBarSlot name="autosave" />
+            <RunModeSwitch />
+            <Badge variant="neutral" className="max-lg:hidden">
+              {demo.tag}
+            </Badge>
             <Button
               variant="secondary"
               size="sm"
@@ -145,11 +151,12 @@ function AppSidebar({ brand, pages, toggleRef, expandRef }: { brand: string; pag
     <Sidebar variant="sidebar" collapsible="icon">
       <SidebarHeader className="h-13 flex-row items-center gap-1 border-b border-stroke-default px-2 py-0">
         <Link
-          href="/dashboard"
+          href="/"
           aria-label={brand}
-          className="min-w-0 flex-1 truncate px-2 text-sm font-semibold group-data-[collapsible=icon]:hidden"
+          className="flex min-w-0 flex-1 flex-col px-2 leading-tight group-data-[collapsible=icon]:hidden"
         >
-          {brand}
+          <span className="truncate text-xs font-semibold">{brand}</span>
+          <span className="truncate text-xs text-on-surface-primary-subtle">{demo.subtitle}</span>
         </Link>
         <Tooltip>
           <TooltipTrigger

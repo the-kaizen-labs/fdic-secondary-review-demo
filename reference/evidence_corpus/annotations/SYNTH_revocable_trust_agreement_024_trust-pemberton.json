@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_024_trust-pemberton.md",
+ "case": "EX-009",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Pemberton Family Living Trust",
+   "start": 362,
+   "end": 391
+  },
+  {
+   "type": "effective_date",
+   "text": "November 25, 2020",
+   "start": 461,
+   "end": 478
+  },
+  {
+   "type": "grantor",
+   "text": "Rafferty L. Pemberton",
+   "start": 482,
+   "end": 503
+  },
+  {
+   "type": "trustee",
+   "text": "Rafferty L. Pemberton",
+   "start": 562,
+   "end": 583
+  },
+  {
+   "type": "beneficiary_deceased",
+   "text": "Marek M. Pemberton",
+   "start": 3093,
+   "end": 3111
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Wystan J. Pemberton",
+   "start": 3124,
+   "end": 3143
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_fdic_joint_declaration_036_joint-decl-whitlock.md",
+ "case": "EX-014",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2086,
+   "end": 2103
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1655-5489",
+   "start": 2126,
+   "end": 2138
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1692-1980",
+   "start": 2140,
+   "end": 2152
+  },
+  {
+   "type": "co_owner",
+   "text": "Quill A. Whitlock",
+   "start": 2461,
+   "end": 2478
+  },
+  {
+   "type": "co_owner",
+   "text": "Petra R. Marchetti",
+   "start": 2489,
+   "end": 2507
+  }
+ ]
+}

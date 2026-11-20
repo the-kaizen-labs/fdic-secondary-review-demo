@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_017_trust-decl-esterhay.md",
+ "case": "EX-005",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2175,
+   "end": 2192
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1322-3357",
+   "start": 2215,
+   "end": 2227
+  },
+  {
+   "type": "trust_name",
+   "text": "Esterhay Family Living Trust",
+   "start": 2316,
+   "end": 2344
+  },
+  {
+   "type": "trustee",
+   "text": "Ysolde L. Esterhay",
+   "start": 2636,
+   "end": 2654
+  },
+  {
+   "type": "grantor",
+   "text": "Ysolde L. Esterhay",
+   "start": 2818,
+   "end": 2836
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Emeric L. Quarrie",
+   "start": 3124,
+   "end": 3141
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Linnea L. Kittering",
+   "start": 3175,
+   "end": 3194
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Nerys A. Esterhay",
+   "start": 3228,
+   "end": 3245
+  }
+ ]
+}

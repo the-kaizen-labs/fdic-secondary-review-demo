@@ -1,0 +1,25 @@
+{
+ "document": "SYNTH_signature_card_062_sigcard-hv-2395-6056.md",
+ "case": "EX-027",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "account_number",
+   "text": "HV-2395-6056",
+   "start": 357,
+   "end": 369
+  },
+  {
+   "type": "account_title",
+   "text": "Hesper Pemberton",
+   "start": 387,
+   "end": 403
+  },
+  {
+   "type": "owner",
+   "text": "Hesper Pemberton",
+   "start": 546,
+   "end": 562
+  }
+ ]
+}

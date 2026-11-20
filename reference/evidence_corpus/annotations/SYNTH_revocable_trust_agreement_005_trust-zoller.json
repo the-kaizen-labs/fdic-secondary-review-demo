@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_005_trust-zoller.md",
+ "case": "EX-002",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Zoller Family Living Trust",
+   "start": 354,
+   "end": 380
+  },
+  {
+   "type": "effective_date",
+   "text": "July 3, 2019",
+   "start": 450,
+   "end": 462
+  },
+  {
+   "type": "grantor",
+   "text": "Ines T. Zoller",
+   "start": 466,
+   "end": 480
+  },
+  {
+   "type": "trustee",
+   "text": "Ines T. Zoller",
+   "start": 541,
+   "end": 555
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Delphine L. Zoller",
+   "start": 2687,
+   "end": 2705
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda M. Zoller",
+   "start": 2723,
+   "end": 2738
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Anselm J. Zoller",
+   "start": 2753,
+   "end": 2769
+  }
+ ]
+}

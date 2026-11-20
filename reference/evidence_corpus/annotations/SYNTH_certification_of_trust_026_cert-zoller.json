@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_certification_of_trust_026_cert-zoller.md",
+ "case": "EX-010",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Zoller Family Living Trust",
+   "start": 378,
+   "end": 404
+  },
+  {
+   "type": "effective_date",
+   "text": "October 12, 2019",
+   "start": 560,
+   "end": 576
+  },
+  {
+   "type": "grantor",
+   "text": "Nerys R. Zoller",
+   "start": 618,
+   "end": 633
+  },
+  {
+   "type": "trustee",
+   "text": "Nerys R. Zoller",
+   "start": 681,
+   "end": 696
+  }
+ ]
+}

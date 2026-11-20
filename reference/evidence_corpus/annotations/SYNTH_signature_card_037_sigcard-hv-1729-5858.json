@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_signature_card_037_sigcard-hv-1729-5858.md",
+ "case": "EX-015",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "account_number",
+   "text": "HV-1729-5858",
+   "start": 407,
+   "end": 419
+  },
+  {
+   "type": "account_title",
+   "text": "Brielle R. Fairhurst and Lisbet M. Esterhay",
+   "start": 437,
+   "end": 480
+  },
+  {
+   "type": "co_owner",
+   "text": "Brielle R. Fairhurst",
+   "start": 671,
+   "end": 691
+  },
+  {
+   "type": "co_owner",
+   "text": "Lisbet M. Esterhay",
+   "start": 755,
+   "end": 773
+  },
+  {
+   "type": "signature_missing",
+   "text": "signature line blank",
+   "start": 776,
+   "end": 796
+  }
+ ]
+}

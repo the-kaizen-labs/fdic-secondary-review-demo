@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_fdic_joint_declaration_039_joint-decl-fairhurst.md",
+ "case": "EX-015",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2136,
+   "end": 2153
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1729-5858",
+   "start": 2176,
+   "end": 2188
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1766-4628",
+   "start": 2190,
+   "end": 2202
+  },
+  {
+   "type": "co_owner",
+   "text": "Brielle R. Fairhurst",
+   "start": 2511,
+   "end": 2531
+  },
+  {
+   "type": "co_owner",
+   "text": "Lisbet M. Esterhay",
+   "start": 2542,
+   "end": 2560
+  },
+  {
+   "type": "signature_missing",
+   "text": "not signed",
+   "start": 3312,
+   "end": 3322
+  }
+ ]
+}

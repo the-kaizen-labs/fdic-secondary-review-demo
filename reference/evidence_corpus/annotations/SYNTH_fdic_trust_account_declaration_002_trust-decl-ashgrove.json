@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_002_trust-decl-ashgrove.md",
+ "case": "EX-001",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2189,
+   "end": 2206
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1100-8992",
+   "start": 2229,
+   "end": 2241
+  },
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 2330,
+   "end": 2358
+  },
+  {
+   "type": "trustee",
+   "text": "Lisbet Ashgrove",
+   "start": 2650,
+   "end": 2665
+  },
+  {
+   "type": "grantor",
+   "text": "Lisbet Ashgrove",
+   "start": 2829,
+   "end": 2844
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Galen J. Ashgrove",
+   "start": 3132,
+   "end": 3149
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin A. Ashgrove",
+   "start": 3183,
+   "end": 3201
+  }
+ ]
+}

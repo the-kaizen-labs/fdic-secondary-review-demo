@@ -1,0 +1,67 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_020_trust-ashgrove.md",
+ "case": "EX-007",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 330,
+   "end": 358
+  },
+  {
+   "type": "effective_date",
+   "text": "March 5, 2017",
+   "start": 428,
+   "end": 441
+  },
+  {
+   "type": "grantor",
+   "text": "Adela Ashgrove",
+   "start": 445,
+   "end": 459
+  },
+  {
+   "type": "trustee",
+   "text": "Adela Ashgrove",
+   "start": 520,
+   "end": 534
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Rosalind J. Blackwood",
+   "start": 2643,
+   "end": 2664
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin A. Thistlewood",
+   "start": 2680,
+   "end": 2701
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Brielle R. Ashgrove",
+   "start": 2717,
+   "end": 2736
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Orrin M. Ashgrove",
+   "start": 2750,
+   "end": 2767
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Ewan Ashgrove",
+   "start": 2781,
+   "end": 2794
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fenna J. Ashgrove",
+   "start": 2808,
+   "end": 2825
+  }
+ ]
+}

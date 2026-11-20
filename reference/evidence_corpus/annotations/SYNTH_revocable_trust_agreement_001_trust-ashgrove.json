@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_001_trust-ashgrove.md",
+ "case": "EX-001",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 354,
+   "end": 382
+  },
+  {
+   "type": "effective_date",
+   "text": "October 21, 2017",
+   "start": 452,
+   "end": 468
+  },
+  {
+   "type": "grantor",
+   "text": "Lisbet Ashgrove",
+   "start": 472,
+   "end": 487
+  },
+  {
+   "type": "trustee",
+   "text": "Lisbet Ashgrove",
+   "start": 547,
+   "end": 562
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Galen J. Ashgrove",
+   "start": 2846,
+   "end": 2863
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin A. Ashgrove",
+   "start": 2879,
+   "end": 2897
+  }
+ ]
+}

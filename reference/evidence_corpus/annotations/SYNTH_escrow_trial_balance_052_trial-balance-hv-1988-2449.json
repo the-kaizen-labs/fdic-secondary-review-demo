@@ -1,0 +1,91 @@
+{
+ "document": "SYNTH_escrow_trial_balance_052_trial-balance-hv-1988-2449.md",
+ "case": "EX-020",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "agent",
+   "text": "Tidewater Custody Group LLC",
+   "start": 384,
+   "end": 411
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1988-2449",
+   "start": 472,
+   "end": 484
+  },
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 514,
+   "end": 531
+  },
+  {
+   "type": "principal",
+   "text": "Cassian A. Northcote",
+   "start": 623,
+   "end": 643
+  },
+  {
+   "type": "principal_amount",
+   "text": "$238,000.00",
+   "start": 653,
+   "end": 664
+  },
+  {
+   "type": "principal",
+   "text": "Dorit R. Pemberton",
+   "start": 679,
+   "end": 697
+  },
+  {
+   "type": "principal_amount",
+   "text": "$149,000.00",
+   "start": 707,
+   "end": 718
+  },
+  {
+   "type": "principal",
+   "text": "Zander M. Calloway",
+   "start": 733,
+   "end": 751
+  },
+  {
+   "type": "principal_amount",
+   "text": "$40,000.00",
+   "start": 761,
+   "end": 771
+  },
+  {
+   "type": "principal",
+   "text": "Adela A. Ellery",
+   "start": 786,
+   "end": 801
+  },
+  {
+   "type": "principal_amount",
+   "text": "$196,000.00",
+   "start": 811,
+   "end": 822
+  },
+  {
+   "type": "ledger_total",
+   "text": "$623,000.00",
+   "start": 1293,
+   "end": 1304
+  },
+  {
+   "type": "bank_balance",
+   "text": "$585,000.00",
+   "start": 1356,
+   "end": 1367
+  },
+  {
+   "type": "recon_variance",
+   "text": "$38,000.00",
+   "start": 1423,
+   "end": 1433
+  }
+ ]
+}

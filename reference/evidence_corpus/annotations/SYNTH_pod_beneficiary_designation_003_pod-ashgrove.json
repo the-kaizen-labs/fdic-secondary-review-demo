@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_pod_beneficiary_designation_003_pod-ashgrove.md",
+ "case": "EX-001",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Lisbet Ashgrove",
+   "start": 442,
+   "end": 457
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1137-6446",
+   "start": 491,
+   "end": 503
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Galen J. Ashgrove",
+   "start": 648,
+   "end": 665
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin A. Ashgrove",
+   "start": 783,
+   "end": 801
+  },
+  {
+   "type": "effective_date",
+   "text": "December 3, 2022",
+   "start": 1643,
+   "end": 1659
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_031_irr-decl-dunmore.md",
+ "case": "EX-012",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2174,
+   "end": 2191
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1581-3998",
+   "start": 2214,
+   "end": 2226
+  },
+  {
+   "type": "trust_name",
+   "text": "Dunmore Education Trust",
+   "start": 2315,
+   "end": 2338
+  },
+  {
+   "type": "trustee",
+   "text": "Fenna R. Zoller",
+   "start": 2630,
+   "end": 2645
+  },
+  {
+   "type": "grantor",
+   "text": "Ysolde Dunmore",
+   "start": 2809,
+   "end": 2823
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fenna J. Ravensworth",
+   "start": 3111,
+   "end": 3131
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Verity R. Castellan",
+   "start": 3165,
+   "end": 3184
+  },
+  {
+   "type": "beneficiary_charity_unrecognized",
+   "text": "Friends of the Brindle Harbor Lighthouse",
+   "start": 3218,
+   "end": 3258
+  }
+ ]
+}

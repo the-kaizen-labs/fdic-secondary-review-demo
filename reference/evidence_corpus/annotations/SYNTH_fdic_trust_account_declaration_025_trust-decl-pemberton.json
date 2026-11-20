@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_025_trust-decl-pemberton.md",
+ "case": "EX-009",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2198,
+   "end": 2215
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1470-8900",
+   "start": 2238,
+   "end": 2250
+  },
+  {
+   "type": "trust_name",
+   "text": "Pemberton Family Living Trust",
+   "start": 2339,
+   "end": 2368
+  },
+  {
+   "type": "trustee",
+   "text": "Rafferty L. Pemberton",
+   "start": 2660,
+   "end": 2681
+  },
+  {
+   "type": "grantor",
+   "text": "Rafferty L. Pemberton",
+   "start": 2845,
+   "end": 2866
+  },
+  {
+   "type": "beneficiary_deceased",
+   "text": "Marek M. Pemberton",
+   "start": 3154,
+   "end": 3172
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Wystan J. Pemberton",
+   "start": 3205,
+   "end": 3224
+  }
+ ]
+}

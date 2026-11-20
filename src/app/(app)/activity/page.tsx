@@ -26,9 +26,11 @@ export default function ActivityPage() {
               <>
                 <span className="font-medium">{entry.actor?.name}</span> {entry.action.toLowerCase()}{" "}
                 {String(entry.metadata?.target ?? "")}
+                {entry.metadata?.detail ? (
+                  <span className="mt-1 block text-sm text-on-surface-primary-subtle">“{String(entry.metadata.detail)}”</span>
+                ) : null}
               </>
             ),
-            quote: entry.metadata?.detail ? String(entry.metadata.detail) : undefined,
           })}
         />
       </PageBody>

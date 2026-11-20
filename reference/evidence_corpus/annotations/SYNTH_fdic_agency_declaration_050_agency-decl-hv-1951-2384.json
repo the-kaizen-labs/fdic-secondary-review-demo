@@ -1,0 +1,109 @@
+{
+ "document": "SYNTH_fdic_agency_declaration_050_agency-decl-hv-1951-2384.md",
+ "case": "EX-019",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2174,
+   "end": 2191
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1951-2384",
+   "start": 2214,
+   "end": 2226
+  },
+  {
+   "type": "agent",
+   "text": "Ferrule Escrow Partners",
+   "start": 2323,
+   "end": 2346
+  },
+  {
+   "type": "principal",
+   "text": "Wren R. Vantongeren",
+   "start": 3875,
+   "end": 3894
+  },
+  {
+   "type": "principal_amount",
+   "text": "$294,000.00",
+   "start": 3942,
+   "end": 3953
+  },
+  {
+   "type": "principal",
+   "text": "Dorit Zoller",
+   "start": 3973,
+   "end": 3985
+  },
+  {
+   "type": "principal_amount",
+   "text": "$229,000.00",
+   "start": 4033,
+   "end": 4044
+  },
+  {
+   "type": "principal",
+   "text": "Anselm J. Lindqvist",
+   "start": 4064,
+   "end": 4083
+  },
+  {
+   "type": "principal_amount",
+   "text": "$254,000.00",
+   "start": 4133,
+   "end": 4144
+  },
+  {
+   "type": "principal",
+   "text": "Ursa J. Castellan",
+   "start": 4164,
+   "end": 4181
+  },
+  {
+   "type": "principal_amount",
+   "text": "$209,000.00",
+   "start": 4231,
+   "end": 4242
+  },
+  {
+   "type": "principal",
+   "text": "Galen Zoller",
+   "start": 4262,
+   "end": 4274
+  },
+  {
+   "type": "principal_amount",
+   "text": "$106,000.00",
+   "start": 4321,
+   "end": 4332
+  },
+  {
+   "type": "principal",
+   "text": "Rosalind M. Greaves",
+   "start": 4352,
+   "end": 4371
+  },
+  {
+   "type": "principal_amount",
+   "text": "$193,000.00",
+   "start": 4415,
+   "end": 4426
+  },
+  {
+   "type": "ledger_total",
+   "text": "$1,285,000.00",
+   "start": 4456,
+   "end": 4469
+  },
+  {
+   "type": "bank_balance",
+   "text": "$1,333,000.00",
+   "start": 4542,
+   "end": 4555
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_trust_amendment_016_amend-late-esterhay.md",
+ "case": "EX-005",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Ysolde L. Esterhay",
+   "start": 461,
+   "end": 479
+  },
+  {
+   "type": "trust_name",
+   "text": "Esterhay Family Living Trust",
+   "start": 492,
+   "end": 520
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Emeric L. Quarrie",
+   "start": 1291,
+   "end": 1308
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Linnea L. Kittering",
+   "start": 1322,
+   "end": 1341
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Nerys A. Esterhay",
+   "start": 1355,
+   "end": 1372
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Gideon Ingleby",
+   "start": 1383,
+   "end": 1397
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Hesper Esterhay",
+   "start": 1413,
+   "end": 1428
+  },
+  {
+   "type": "effective_date_after_close",
+   "text": "November 25, 2026",
+   "start": 1956,
+   "end": 1973
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "document": "SYNTH_fdic_joint_declaration_041_joint-decl-yardley.md",
+ "case": "EX-016",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2101,
+   "end": 2118
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1803-9561",
+   "start": 2141,
+   "end": 2153
+  },
+  {
+   "type": "co_owner",
+   "text": "Hesper J. Yardley",
+   "start": 2462,
+   "end": 2479
+  },
+  {
+   "type": "co_owner",
+   "text": "Orrin T. Ellery",
+   "start": 2490,
+   "end": 2505
+  },
+  {
+   "type": "co_owner",
+   "text": "Wystan L. Brackett",
+   "start": 2516,
+   "end": 2534
+  }
+ ]
+}

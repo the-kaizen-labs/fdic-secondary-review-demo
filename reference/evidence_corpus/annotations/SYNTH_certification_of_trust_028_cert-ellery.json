@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_certification_of_trust_028_cert-ellery.md",
+ "case": "EX-011",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Ellery Family Living Trust",
+   "start": 378,
+   "end": 404
+  },
+  {
+   "type": "effective_date",
+   "text": "April 9, 2019",
+   "start": 560,
+   "end": 573
+  },
+  {
+   "type": "grantor",
+   "text": "Verity M. Ellery",
+   "start": 615,
+   "end": 631
+  },
+  {
+   "type": "trustee",
+   "text": "Verity M. Ellery",
+   "start": 679,
+   "end": 695
+  }
+ ]
+}

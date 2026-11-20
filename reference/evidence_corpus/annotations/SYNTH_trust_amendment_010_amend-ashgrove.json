@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_trust_amendment_010_amend-ashgrove.md",
+ "case": "EX-003",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Nerys R. Ashgrove",
+   "start": 472,
+   "end": 489
+  },
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 502,
+   "end": 530
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Osric A. Ashgrove",
+   "start": 1298,
+   "end": 1315
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Wystan A. Ashgrove",
+   "start": 1329,
+   "end": 1347
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zander J. Ashgrove",
+   "start": 1362,
+   "end": 1380
+  },
+  {
+   "type": "effective_date",
+   "text": "January 17, 2026",
+   "start": 1923,
+   "end": 1939
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+  "version": "demo-part330-2026.11.19.1",
+  "snapshot": "f0aee14e84701fed56cfd99fe5b1771eab34f26077ca5780879bb74452b81d0a",
+  "cases": [
+    {
+      "id": "SR-101",
+      "kind": "Trust beneficiary reconciliation",
+      "rule": "330.10",
+      "balance": 62000000,
+      "buckets": [
+        {
+          "owner": "Nora Bell \u00b7 2 distinct beneficiaries",
+          "balance": 62000000,
+          "limit": 50000000,
+          "insured": 50000000,
+          "uninsured": 12000000
+        }
+      ],
+      "risk": "High",
+      "status": "Ready to verify",
+      "routing_basis": "Conflicting relationship sources",
+      "confidence": "Requires reconciliation",
+      "primary": {
+        "basis": "Revocable trust category; unique beneficiaries taken from joins across both accounts",
+        "insured": 50000000,
+        "uninsured": 12000000,
+        "variance": 0
+      },
+      "citations": [
+        {
+          "doc": "T-17",
+          "line": 3,
+          "quote": "Current eligible individual beneficiary: Eli Bell."
+        },
+        {
+          "doc": "T-17",
+          "line": 4,
+          "quote": "Current eligible individual beneficiary: Maya Bell."
+        },
+        {
+          "doc": "P-08",
+          "line": 3,
+          "quote": "Current eligible individual beneficiary: Eli Bell."
+        },
+        {
+          "doc": "P-08",
+          "line": 4,
+          "quote": "Current eligible individual beneficiary: Maya Bell."
+        },
+        {
+          "doc": "T-17",
+          "line": 2,
+          "quote": "Sole grantor: Nora Bell."
+        },
+        {
+          "doc": "P-08",
+          "line": 2,
+          "quote": "Sole grantor: Nora Bell."
+        }
+      ]
+    },
+    {
+      "id": "SR-201",
+      "kind": "Escrow ownership gap",
+      "rule": "330.5 / 330.7",
+      "balance": 91000000,
+      "buckets": [],
+      "risk": "High",
+      "status": "Evidence missing",
+      "routing_basis": "Missing ownership evidence",
+      "confidence": "Incomplete evidence",
+      "primary": {
+        "basis": "Coded BUS with an AGT join only; treated as the agent's corporate deposit",
+        "insured": 25000000,
+        "uninsured": 66000000,
+        "variance": null
+      },
+      "citations": [
+        {
+          "doc": "E-04",
+          "line": 2,
+          "quote": "Aster Title Services holds these funds solely as agent for closing clients."
+        },
+        {
+          "doc": "E-04",
+          "line": 3,
+          "quote": "The client allocation schedule is maintained separately. Schedule absent from delivery."
+        }
+      ]
+    },
+    {
+      "id": "SR-301",
+      "kind": "Duplicate depositor candidate",
+      "rule": "330.6",
+      "balance": 31001250,
+      "buckets": [
+        {
+          "owner": "Gabriel Torres",
+          "balance": 31001250,
+          "limit": 25000000,
+          "insured": 25000000,
+          "uninsured": 6001250
+        }
+      ],
+      "risk": "High",
+      "status": "Ready to verify",
+      "routing_basis": "Primary proposal not confirmed",
+      "confidence": "Requires reconciliation",
+      "primary": {
+        "basis": "Two source customer keys treated as two single-ownership depositors",
+        "insured": 31001250,
+        "uninsured": 0,
+        "variance": -6001250
+      },
+      "citations": [
+        {
+          "doc": "I-21",
+          "line": 2,
+          "quote": "Both customer identifiers reference verified token X30 and birth year 1982."
+        },
+        {
+          "doc": "I-21",
+          "line": 3,
+          "quote": "Customer requested preferred name Gabe. Both accounts are individually owned."
+        }
+      ]
+    },
+    {
+      "id": "SR-601",
+      "kind": "Unmapped capacity",
+      "rule": "330.5",
+      "balance": 7100000,
+      "buckets": [],
+      "risk": "High",
+      "status": "Evidence missing",
+      "routing_basis": "Missing ownership evidence",
+      "confidence": "Incomplete evidence",
+      "primary": {
+        "basis": "Blank ownership defaulted to the titled entity as a corporate deposit",
+        "insured": 7100000,
+        "uninsured": 0,
+        "variance": null
+      },
+      "citations": [
+        {
+          "doc": "Q-32",
+          "line": 2,
+          "quote": "Ownership field blank. Product code 72 lacks a validated crosswalk."
+        }
+      ]
+    },
+    {
+      "id": "SR-801",
+      "kind": "Pass-through reconciliation",
+      "rule": "330.5 / 330.6 / 330.7",
+      "balance": 50500000,
+      "buckets": [
+        {
+          "owner": "Amara Ford",
+          "balance": 32500000,
+          "limit": 25000000,
+          "insured": 25000000,
+          "uninsured": 7500000
+        },
+        {
+          "owner": "Luis Chen",
+          "balance": 18000000,
+          "limit": 25000000,
+          "insured": 18000000,
+          "uninsured": 0
+        }
+      ],
+      "risk": "High",
+      "status": "Ready to verify",
+      "routing_basis": "Primary proposal not confirmed",
+      "confidence": "Corroborated within fixture",
+      "primary": {
+        "basis": "Escrow coded BUS and insured to the agent; principal shares not passed through",
+        "insured": 33500000,
+        "uninsured": 17000000,
+        "variance": 9500000
+      },
+      "citations": [
+        {
+          "doc": "E-19",
+          "line": 2,
+          "quote": "Bank title discloses agency. The named principals own the funds in their individual capacities."
+        },
+        {
+          "doc": "E-19",
+          "line": 3,
+          "quote": "Contemporaneous allocation ledger at close: C81 24000000 cents; C82 18000000 cents."
+        },
+        {
+          "doc": "E-19",
+          "line": 4,
+          "quote": "The signed fiduciary register identifies these beneficial owners and their ascertainable interests."
+        }
+      ]
+    },
+    {
+      "id": "SR-401",
+      "kind": "Joint ownership review",
+      "rule": "330.9",
+      "balance": 56000000,
+      "buckets": [
+        {
+          "owner": "Renee Park",
+          "balance": 28000000,
+          "limit": 25000000,
+          "insured": 25000000,
+          "uninsured": 3000000
+        },
+        {
+          "owner": "Alex Park",
+          "balance": 28000000,
+          "limit": 25000000,
+          "insured": 25000000,
+          "uninsured": 3000000
+        }
+      ],
+      "risk": "Elevated",
+      "status": "Ready to verify",
+      "routing_basis": "Group balance above illustrative $250,000 review threshold",
+      "confidence": "Corroborated within fixture",
+      "primary": {
+        "basis": "Joint category; equal shares across both accounts",
+        "insured": 50000000,
+        "uninsured": 6000000,
+        "variance": 0
+      },
+      "citations": [
+        {
+          "doc": "J-11",
+          "line": 2,
+          "quote": "Both natural-person co-owners signed both accounts and have equal withdrawal rights."
+        },
+        {
+          "doc": "J-11",
+          "line": 3,
+          "quote": "Both agreements specify equal interests. The extract contains all their joint deposits here."
+        }
+      ]
+    },
+    {
+      "id": "SR-501",
+      "kind": "Similar-name collision",
+      "rule": "330.6",
+      "balance": 28500000,
+      "buckets": [
+        {
+          "owner": "Jordan Lee",
+          "balance": 9000000,
+          "limit": 25000000,
+          "insured": 9000000,
+          "uninsured": 0
+        },
+        {
+          "owner": "Jordon Lee",
+          "balance": 19500000,
+          "limit": 25000000,
+          "insured": 19500000,
+          "uninsured": 0
+        }
+      ],
+      "risk": "Elevated",
+      "status": "Ready to verify",
+      "routing_basis": "Group balance above illustrative $250,000 review threshold",
+      "confidence": "Requires reconciliation",
+      "primary": {
+        "basis": "Two single-ownership depositors keyed on distinct customer identifiers",
+        "insured": 28500000,
+        "uninsured": 0,
+        "variance": 0
+      },
+      "citations": [
+        {
+          "doc": "I-44",
+          "line": 2,
+          "quote": "Similar names returned by the matching screen. Different verified identity tokens and birth years."
+        },
+        {
+          "doc": "I-44",
+          "line": 3,
+          "quote": "The institution confirms two distinct individual owners."
+        }
+      ]
+    },
+    {
+      "id": "SR-701",
+      "kind": "Individual ownership",
+      "rule": "330.6",
+      "balance": 4200000,
+      "buckets": [
+        {
+          "owner": "Mira Fields",
+          "balance": 4200000,
+          "limit": 25000000,
+          "insured": 4200000,
+          "uninsured": 0
+        }
+      ],
+      "risk": "Routine",
+      "status": "Ready to verify",
+      "routing_basis": "Routine quality check",
+      "confidence": "Corroborated within fixture",
+      "primary": {
+        "basis": "Single ownership",
+        "insured": 4200000,
+        "uninsured": 0,
+        "variance": 0
+      },
+      "citations": []
+    }
+  ],
+  "totals": {
+    "closing": 330301250,
+    "insured": 200700000,
+    "uninsured": 31501250,
+    "pending": 98100000
+  }
+}

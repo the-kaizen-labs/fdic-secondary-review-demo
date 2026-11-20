@@ -114,7 +114,7 @@ export function DetailSection({
 
 export function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <InlineRow className="sm:grid-cols-[10rem_minmax(0,1fr)_auto]">
+    <InlineRow className="sm:grid-cols-[12.5rem_minmax(0,1fr)_auto]">
       <InlineRow.Label align="center" className="whitespace-nowrap">
         {label}
       </InlineRow.Label>

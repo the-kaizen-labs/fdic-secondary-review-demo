@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_006_trust-decl-zoller.md",
+ "case": "EX-002",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2187,
+   "end": 2204
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1174-3140",
+   "start": 2227,
+   "end": 2239
+  },
+  {
+   "type": "trust_name",
+   "text": "Zoller Family Living Trust",
+   "start": 2328,
+   "end": 2354
+  },
+  {
+   "type": "trustee",
+   "text": "Ines T. Zoller",
+   "start": 2646,
+   "end": 2660
+  },
+  {
+   "type": "grantor",
+   "text": "Ines T. Zoller",
+   "start": 2824,
+   "end": 2838
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Delphine L. Zoller",
+   "start": 3126,
+   "end": 3144
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda M. Zoller",
+   "start": 3178,
+   "end": 3193
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Anselm J. Zoller",
+   "start": 3227,
+   "end": 3243
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_023_trust-decl-brackett.md",
+ "case": "EX-008",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2166,
+   "end": 2183
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1433-8997",
+   "start": 2206,
+   "end": 2218
+  },
+  {
+   "type": "trust_name",
+   "text": "Brackett Family Living Trust",
+   "start": 2307,
+   "end": 2335
+  },
+  {
+   "type": "trustee",
+   "text": "Rafferty A. Brackett",
+   "start": 2627,
+   "end": 2647
+  },
+  {
+   "type": "grantor",
+   "text": "Rafferty A. Brackett",
+   "start": 2811,
+   "end": 2831
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fiora M. Brackett",
+   "start": 3120,
+   "end": 3137
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda A. Yardley",
+   "start": 3171,
+   "end": 3187
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Galen A. Lindqvist",
+   "start": 3221,
+   "end": 3239
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Rafferty J. Abernethy",
+   "start": 3273,
+   "end": 3294
+  },
+  {
+   "type": "grantor_as_beneficiary",
+   "text": "Rafferty A. Brackett",
+   "start": 3328,
+   "end": 3348
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+SYNTHETIC DOCUMENT — generated for testing. Not an authentic record of any organization, including the FDIC.
+---
+archetype: escrow_trial_balance
+site_category: Depositor attachments
+case: EX-018
+edge_case: ""
+references: [SYNTH_escrow_agreement_045_escrow-agmt-hv-1914-7810.md]
+institution: Harbor Vale Bank (fictional)
+closing_date: 2026-11-13
+---
+# Northcote Closing Agents LLC — ESCROW TRIAL BALANCE AND THREE-WAY RECONCILIATION
+Account HV-1914-7810 at Harbor Vale Bank   As of: November 13, 2026
+
+| File | Client | Last 4 of Tax ID | Balance held |
+| --- | --- | --- | --- |
+| F-87644 | Sabine M. Lindqvist | 5913 | $234,000.00 |
+| F-80685 | Fenna J. Quarrie | 6529 | $70,000.00 |
+| F-56943 | Petra J. Sallow | 8502 | $259,000.00 |
+| F-78125 | Ysolde Yardley | 8073 | $184,000.00 |
+| F-93113 | Wren A. Ashgrove | 2897 | $83,000.00 |
+| F-83089 | Rosalind T. Kittering | 9672 | $242,000.00 |
+| F-11190 | (closed file) | — | $0.00 |
+| F-59447 | (closed file) | — | $0.00 |
+| F-25466 | (closed file) | — | $0.00 |
+| F-78668 | (closed file) | — | $0.00 |
+| F-76420 | (closed file) | — | $0.00 |
+| F-83492 | (closed file) | — | $0.00 |
+| F-63818 | (closed file) | — | $0.00 |
+| F-94052 | (closed file) | — | $0.00 |
+| F-30697 | (closed file) | — | $0.00 |
+
+Reconciliation detail:
+- Deposits in transit: $0.00
+- Outstanding disbursement checks: $0.00
+- Bank adjustments: none
+- Prior-month variance carried forward: $0.00
+
+Escrow trial balance: $1,072,000.00
+Book balance: $1,072,000.00
+Reconciled bank balance: $1,072,000.00
+Variance (trial balance less reconciled bank balance): $0.00
+
+Reconciled; no unresolved items.
+
+Prepared by: Kasimir Brackett (reconciliation clerk)   Reviewed by: Orrin A. Kittering (controller)
+
+SYNTHETIC DOCUMENT — fictional institution, people and amounts. Not an authentic record of any organization.

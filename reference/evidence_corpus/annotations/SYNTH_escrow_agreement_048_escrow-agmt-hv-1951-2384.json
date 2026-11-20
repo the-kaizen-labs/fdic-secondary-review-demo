@@ -1,0 +1,31 @@
+{
+ "document": "SYNTH_escrow_agreement_048_escrow-agmt-hv-1951-2384.md",
+ "case": "EX-019",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "agent",
+   "text": "Ferrule Escrow Partners",
+   "start": 376,
+   "end": 399
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1951-2384",
+   "start": 555,
+   "end": 567
+  },
+  {
+   "type": "agency_disclosure",
+   "text": "held solely as agent for the Escrow Agent\u2019s closing clients",
+   "start": 782,
+   "end": 841
+  },
+  {
+   "type": "ordinary_course_records",
+   "text": "in good faith and in the regular course of business",
+   "start": 1171,
+   "end": 1222
+  }
+ ]
+}

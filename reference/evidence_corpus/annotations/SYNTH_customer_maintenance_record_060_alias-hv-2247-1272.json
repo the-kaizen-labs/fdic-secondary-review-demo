@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_customer_maintenance_record_060_alias-hv-2247-1272.md",
+ "case": "EX-025",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "customer_key",
+   "text": "C01-025",
+   "start": 406,
+   "end": 413
+  },
+  {
+   "type": "customer_key",
+   "text": "C02-025",
+   "start": 415,
+   "end": 422
+  },
+  {
+   "type": "identity_token",
+   "text": "T63377",
+   "start": 457,
+   "end": 463
+  },
+  {
+   "type": "identity_token",
+   "text": "T63377",
+   "start": 475,
+   "end": 481
+  },
+  {
+   "type": "birth_year",
+   "text": "1974",
+   "start": 512,
+   "end": 516
+  },
+  {
+   "type": "birth_year",
+   "text": "1974",
+   "start": 528,
+   "end": 532
+  },
+  {
+   "type": "identity_determination",
+   "text": "same individual",
+   "start": 549,
+   "end": 564
+  }
+ ]
+}

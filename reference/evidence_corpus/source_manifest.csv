@@ -1,0 +1,14 @@
+filename,source_url,site_category,title,format,bytes,retrieved_utc
+f7200-05.txt,https://www.fdic.gov/formsdocuments/f7200-05.pdf,FDIC claimant declarations (7200 series),Declaration for Revocable Living Trust,pdf,4273,2026-11-20T13:56Z
+f7200-09.txt,https://www.fdic.gov/system/files/2024-06/f7200-09.pdf,FDIC claimant declarations (7200 series),Declaration for Testamentary Deposit,pdf,2572,2026-11-20T13:56Z
+f7200-18.txt,https://www.fdic.gov/system/files/2024-06/f7200-18.pdf,FDIC claimant declarations (7200 series),Declaration for Irrevocable Trust,pdf,2480,2026-11-20T13:56Z
+f7200-08.txt,https://www.fdic.gov/formsdocuments/f7200-08.pdf,FDIC claimant declarations (7200 series),Declaration for Joint Ownership Deposit,pdf,1731,2026-11-20T13:56Z
+f7200-13.txt,https://www.fdic.gov/formsdocuments/f7200-13.pdf,FDIC claimant declarations (7200 series),Declaration for Custodian Deposit,pdf,1724,2026-11-20T13:56Z
+f7200-22.txt,https://www.fdic.gov/formsdocuments/f7200-22.pdf,FDIC claimant declarations (7200 series),Declaration of Agency Account,pdf,3492,2026-11-20T13:56Z
+f7200-27.txt,https://www.fdic.gov/formsdocuments/f7200-27.pdf,FDIC claimant declarations (7200 series),Declaration for Trust Account,pdf,3314,2026-11-20T13:56Z
+f7200-26.txt,https://www.fdic.gov/formsdocuments/f7200-26.pdf,FDIC claims agent forms,Depositor Interview,pdf,2258,2026-11-20T13:56Z
+broker-guide-affidavits.txt,https://www.fdic.gov/deposit-brokers-processing-guide/affidavits-and-declarations-printable-format,Deposit Broker's Processing Guide,Affidavits and Declarations in Printable Format,html,3549,2026-11-20T13:56Z
+../notes/drr-claims-manual-v2-structure.md,https://webarchive.library.unt.edu/web/20120916030458id_/http://www.fdic.gov/about/freedom/DRRClaimsManualVol2.pdf,DRR Claims Manual Vol. II (2004),Claims Deposit Insurance Manual Vol. II (structure notes only),pdf,1979,2026-11-20T13:56Z
+ca-prob-18100-5.txt,https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=18100.5,Bank-side templates,Cal. Prob. Code § 18100.5 certification of trust,html,2134,2026-11-20T13:56Z
+wac-284-29-330.txt,https://app.leg.wa.gov/WAC/default.aspx?cite=284-29-330&pdf=true,Bank-side templates,WAC 284-29-330 escrow trust account controls,pdf,2171,2026-11-20T13:56Z
+bank-pod-designation-structure.txt,https://ecm.capitalone.com/WCM/help-center/beneficiary-form-updated.pdf,Bank-side templates,Bank POD beneficiary designation form (structure notes only),pdf,820,2026-11-20T13:56Z

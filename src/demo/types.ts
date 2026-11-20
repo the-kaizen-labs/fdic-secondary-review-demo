@@ -10,8 +10,7 @@ export type Persona = {
 
 /**
  * A system the prototype shows or talks about. Every outside system is `mocked` unless it is really called;
- * `canned` marks AI output replayed from a recording. The integrations page lists these so nobody mistakes a
- * mock for a live connection.
+ * `canned` marks AI output replayed from a recording.
  */
 export type Integration = {
   id: string;
@@ -31,20 +30,47 @@ export type AuditEvent = {
   detail?: string;
 };
 
-/** The sample entity. Replace it with the prototype's own entities and keep `audit`. */
-export type SampleRecord = {
+export type CaseAction =
+  | "Accepted"
+  | "Submitted for sign-off"
+  | "Signed off"
+  | "Returned to specialist"
+  | "Evidence requested"
+  | "Escalated"
+  | "Reopened"
+  | "Sampled and cleared"
+  | "Agent finding accepted"
+  | "Agent finding rejected";
+
+/** One reviewer action on a case, with what it was decided against. */
+export type CaseEvent = {
   id: string;
-  title: string;
-  status: string;
-  owner: string;
-  updatedAt: string;
-  summary: string;
+  at: string;
+  actor: string;
+  personaId: string;
+  action: CaseAction;
+  note: string;
+  packetHash: string;
+  policyVersion: string;
+  rulesVersion: string;
+  runRef?: string;
+  evidenceItem?: string;
 };
 
-// build-prototype:types
+export type ClearBatch = {
+  id: string;
+  at: string;
+  actor: string;
+  rationale: string;
+  policyVersion: string;
+  /** Explicit case ids, or "all-ready" for every group the policy routed to sample and clear. */
+  scope: string[] | "all-ready";
+  count: number;
+};
 
 export type DemoData = {
-  records: SampleRecord[];
+  events: Record<string, CaseEvent[]>;
+  batches: ClearBatch[];
+  runMode: "replay" | "off";
   audit: AuditEvent[];
-  // build-prototype:data-keys
 };

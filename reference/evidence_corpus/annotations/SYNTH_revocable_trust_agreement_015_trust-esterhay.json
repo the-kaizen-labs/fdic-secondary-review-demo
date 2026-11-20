@@ -1,0 +1,49 @@
+{
+ "document": "SYNTH_revocable_trust_agreement_015_trust-esterhay.md",
+ "case": "EX-005",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "trust_name",
+   "text": "Esterhay Family Living Trust",
+   "start": 340,
+   "end": 368
+  },
+  {
+   "type": "effective_date",
+   "text": "January 15, 2022",
+   "start": 438,
+   "end": 454
+  },
+  {
+   "type": "grantor",
+   "text": "Ysolde L. Esterhay",
+   "start": 458,
+   "end": 476
+  },
+  {
+   "type": "trustee",
+   "text": "Ysolde L. Esterhay",
+   "start": 538,
+   "end": 556
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Emeric L. Quarrie",
+   "start": 2769,
+   "end": 2786
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Linnea L. Kittering",
+   "start": 2800,
+   "end": 2819
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Nerys A. Esterhay",
+   "start": 2833,
+   "end": 2850
+  }
+ ]
+}

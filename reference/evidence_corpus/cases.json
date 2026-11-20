@@ -1,0 +1,2737 @@
+{
+ "institution": "Harbor Vale Bank (fictional)",
+ "closing_date": "2026-11-13",
+ "limit_cents": 25000000,
+ "note": "Synthetic. Accounts, customers and join rows use proposed Part 360 Appendix C/F/G codes. Answers computed from the case specification.",
+ "cases": [
+  {
+   "id": "EX-001",
+   "kind": "trust",
+   "scenario": "Bank join for HV-1100-8992 omits Tamsin A. Ashgrove; the trust agreement and declaration name all 2 beneficiaries, who also appear on the POD account.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_001_trust-ashgrove.md",
+    "SYNTH_fdic_trust_account_declaration_002_trust-decl-ashgrove.md",
+    "SYNTH_pod_beneficiary_designation_003_pod-ashgrove.md",
+    "SYNTH_fdic_testamentary_declaration_004_pod-decl-ashgrove.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1100-8992",
+     "title": "Lisbet Ashgrove, Trustee of the Ashgrove Family Living Trust",
+     "balance": 29800000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    },
+    {
+     "id": "HV-1137-6446",
+     "title": "Lisbet Ashgrove POD",
+     "balance": 30100000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "POD certificate"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-001",
+     "name": "Lisbet Ashgrove",
+     "token": "T76097",
+     "birth": "1959"
+    },
+    {
+     "id": "C02-001",
+     "name": "Galen J. Ashgrove",
+     "token": "T66898",
+     "birth": ""
+    },
+    {
+     "id": "C03-001",
+     "name": "Tamsin A. Ashgrove",
+     "token": "T44292",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1100-8992",
+     "customer": "C01-001",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1137-6446",
+     "customer": "C01-001",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1137-6446",
+     "customer": "C02-001",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1137-6446",
+     "customer": "C03-001",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1100-8992",
+     "customer": "C02-001",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Lisbet Ashgrove \u00b7 2 eligible beneficiaries",
+      "balance": 59900000,
+      "limit": 50000000,
+      "insured": 50000000,
+      "uninsured": 9900000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 2 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Galen J. Ashgrove",
+     "Tamsin A. Ashgrove"
+    ]
+   },
+   "total": 59900000
+  },
+  {
+   "id": "EX-002",
+   "kind": "trust",
+   "scenario": "Bank join for HV-1174-3140 omits Anselm J. Zoller; the trust agreement and declaration name all 3 beneficiaries, who also appear on the POD account.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_005_trust-zoller.md",
+    "SYNTH_fdic_trust_account_declaration_006_trust-decl-zoller.md",
+    "SYNTH_pod_beneficiary_designation_007_pod-zoller.md",
+    "SYNTH_fdic_testamentary_declaration_008_pod-decl-zoller.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1174-3140",
+     "title": "Ines T. Zoller, Trustee of the Zoller Family Living Trust",
+     "balance": 46600000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    },
+    {
+     "id": "HV-1211-3618",
+     "title": "Ines T. Zoller POD",
+     "balance": 31000000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "POD certificate"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-002",
+     "name": "Ines T. Zoller",
+     "token": "T91859",
+     "birth": "1942"
+    },
+    {
+     "id": "C02-002",
+     "name": "Delphine L. Zoller",
+     "token": "T36641",
+     "birth": ""
+    },
+    {
+     "id": "C03-002",
+     "name": "Zelda M. Zoller",
+     "token": "T19510",
+     "birth": ""
+    },
+    {
+     "id": "C04-002",
+     "name": "Anselm J. Zoller",
+     "token": "T52750",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1174-3140",
+     "customer": "C01-002",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1211-3618",
+     "customer": "C01-002",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1211-3618",
+     "customer": "C02-002",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1211-3618",
+     "customer": "C03-002",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1211-3618",
+     "customer": "C04-002",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1174-3140",
+     "customer": "C02-002",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1174-3140",
+     "customer": "C03-002",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Ines T. Zoller \u00b7 3 eligible beneficiaries",
+      "balance": 77600000,
+      "limit": 75000000,
+      "insured": 75000000,
+      "uninsured": 2600000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 3 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Anselm J. Zoller",
+     "Delphine L. Zoller",
+     "Zelda M. Zoller"
+    ]
+   },
+   "total": 77600000
+  },
+  {
+   "id": "EX-003",
+   "kind": "trust",
+   "scenario": "A first amendment before closing replaces Delphine Ashgrove with Zander J. Ashgrove; the bank join still lists the original beneficiaries.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_009_trust-ashgrove.md",
+    "SYNTH_trust_amendment_010_amend-ashgrove.md",
+    "SYNTH_fdic_trust_account_declaration_011_trust-decl-ashgrove.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1248-5811",
+     "title": "Nerys R. Ashgrove, Trustee of the Ashgrove Family Living Trust",
+     "balance": 36200000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-003",
+     "name": "Nerys R. Ashgrove",
+     "token": "T29160",
+     "birth": "1975"
+    },
+    {
+     "id": "C02-003",
+     "name": "Delphine Ashgrove",
+     "token": "T87403",
+     "birth": ""
+    },
+    {
+     "id": "C03-003",
+     "name": "Osric A. Ashgrove",
+     "token": "T22317",
+     "birth": ""
+    },
+    {
+     "id": "C04-003",
+     "name": "Wystan A. Ashgrove",
+     "token": "T40151",
+     "birth": ""
+    },
+    {
+     "id": "C05-003",
+     "name": "Zander J. Ashgrove",
+     "token": "T33869",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1248-5811",
+     "customer": "C01-003",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1248-5811",
+     "customer": "C02-003",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1248-5811",
+     "customer": "C03-003",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1248-5811",
+     "customer": "C04-003",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Nerys R. Ashgrove \u00b7 3 eligible beneficiaries",
+      "balance": 36200000,
+      "limit": 75000000,
+      "insured": 36200000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 3 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Osric A. Ashgrove",
+     "Wystan A. Ashgrove",
+     "Zander J. Ashgrove"
+    ]
+   },
+   "total": 36200000
+  },
+  {
+   "id": "EX-004",
+   "kind": "trust",
+   "scenario": "A first amendment before closing replaces Fiora R. Kittering with Petra R. Kittering; the bank join still lists the original beneficiaries.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_012_trust-kittering.md",
+    "SYNTH_trust_amendment_013_amend-kittering.md",
+    "SYNTH_fdic_trust_account_declaration_014_trust-decl-kittering.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1285-5732",
+     "title": "Osric R. Kittering, Trustee of the Kittering Family Living Trust",
+     "balance": 31900000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-004",
+     "name": "Osric R. Kittering",
+     "token": "T39167",
+     "birth": "1950"
+    },
+    {
+     "id": "C02-004",
+     "name": "Fiora R. Kittering",
+     "token": "T59848",
+     "birth": ""
+    },
+    {
+     "id": "C03-004",
+     "name": "Xanthe M. Brackett",
+     "token": "T22028",
+     "birth": ""
+    },
+    {
+     "id": "C04-004",
+     "name": "Kasimir A. Kittering",
+     "token": "T30582",
+     "birth": ""
+    },
+    {
+     "id": "C05-004",
+     "name": "Orrin A. Quarrie",
+     "token": "T65804",
+     "birth": ""
+    },
+    {
+     "id": "C06-004",
+     "name": "Petra R. Kittering",
+     "token": "T65004",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1285-5732",
+     "customer": "C01-004",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1285-5732",
+     "customer": "C02-004",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1285-5732",
+     "customer": "C03-004",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1285-5732",
+     "customer": "C04-004",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1285-5732",
+     "customer": "C05-004",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Osric R. Kittering \u00b7 4 eligible beneficiaries",
+      "balance": 31900000,
+      "limit": 100000000,
+      "insured": 31900000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 4 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Kasimir A. Kittering",
+     "Orrin A. Quarrie",
+     "Petra R. Kittering",
+     "Xanthe M. Brackett"
+    ]
+   },
+   "total": 31900000
+  },
+  {
+   "id": "EX-005",
+   "kind": "trust",
+   "scenario": "An amendment adding two beneficiaries is dated after the closing date and does not change coverage at failure.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_015_trust-esterhay.md",
+    "SYNTH_trust_amendment_016_amend-late-esterhay.md",
+    "SYNTH_fdic_trust_account_declaration_017_trust-decl-esterhay.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1322-3357",
+     "title": "Ysolde L. Esterhay, Trustee of the Esterhay Family Living Trust",
+     "balance": 40500000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-005",
+     "name": "Ysolde L. Esterhay",
+     "token": "T64943",
+     "birth": "1961"
+    },
+    {
+     "id": "C02-005",
+     "name": "Emeric L. Quarrie",
+     "token": "T22716",
+     "birth": ""
+    },
+    {
+     "id": "C03-005",
+     "name": "Linnea L. Kittering",
+     "token": "T34387",
+     "birth": ""
+    },
+    {
+     "id": "C04-005",
+     "name": "Nerys A. Esterhay",
+     "token": "T28063",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1322-3357",
+     "customer": "C01-005",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1322-3357",
+     "customer": "C02-005",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1322-3357",
+     "customer": "C03-005",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1322-3357",
+     "customer": "C04-005",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Ysolde L. Esterhay \u00b7 3 eligible beneficiaries",
+      "balance": 40500000,
+      "limit": 75000000,
+      "insured": 40500000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 3 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Emeric L. Quarrie",
+     "Linnea L. Kittering",
+     "Nerys A. Esterhay"
+    ]
+   },
+   "total": 40500000
+  },
+  {
+   "id": "EX-006",
+   "kind": "trust",
+   "scenario": "Two contingent beneficiaries are named and coded BNF in the join; only living primary beneficiaries count.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_018_trust-jessop.md",
+    "SYNTH_fdic_trust_account_declaration_019_trust-decl-jessop.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1359-4400",
+     "title": "Noelle A. Jessop, Trustee of the Jessop Family Living Trust",
+     "balance": 68500000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-006",
+     "name": "Noelle A. Jessop",
+     "token": "T30270",
+     "birth": "1945"
+    },
+    {
+     "id": "C02-006",
+     "name": "Osric M. Jessop",
+     "token": "T32842",
+     "birth": ""
+    },
+    {
+     "id": "C03-006",
+     "name": "Fiora L. Jessop",
+     "token": "T42032",
+     "birth": ""
+    },
+    {
+     "id": "C04-006",
+     "name": "Ines Castellan",
+     "token": "T82754",
+     "birth": ""
+    },
+    {
+     "id": "C05-006",
+     "name": "Zander T. Jessop",
+     "token": "T45934",
+     "birth": ""
+    },
+    {
+     "id": "C06-006",
+     "name": "Corin L. Jessop",
+     "token": "T62438",
+     "birth": ""
+    },
+    {
+     "id": "C07-006",
+     "name": "Corin T. Thistlewood",
+     "token": "T16168",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1359-4400",
+     "customer": "C01-006",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1359-4400",
+     "customer": "C02-006",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1359-4400",
+     "customer": "C03-006",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1359-4400",
+     "customer": "C04-006",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1359-4400",
+     "customer": "C05-006",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1359-4400",
+     "customer": "C06-006",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1359-4400",
+     "customer": "C07-006",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Noelle A. Jessop \u00b7 4 eligible beneficiaries",
+      "balance": 68500000,
+      "limit": 100000000,
+      "insured": 68500000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 4 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Fiora L. Jessop",
+     "Ines Castellan",
+     "Osric M. Jessop",
+     "Zander T. Jessop"
+    ]
+   },
+   "total": 68500000
+  },
+  {
+   "id": "EX-007",
+   "kind": "trust",
+   "scenario": "6 primary beneficiaries; coverage is capped at five per owner.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_020_trust-ashgrove.md",
+    "SYNTH_fdic_trust_account_declaration_021_trust-decl-ashgrove.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1396-4262",
+     "title": "Adela Ashgrove, Trustee of the Ashgrove Family Living Trust",
+     "balance": 157300000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-007",
+     "name": "Adela Ashgrove",
+     "token": "T97068",
+     "birth": "1957"
+    },
+    {
+     "id": "C02-007",
+     "name": "Rosalind J. Blackwood",
+     "token": "T72841",
+     "birth": ""
+    },
+    {
+     "id": "C03-007",
+     "name": "Tamsin A. Thistlewood",
+     "token": "T96757",
+     "birth": ""
+    },
+    {
+     "id": "C04-007",
+     "name": "Brielle R. Ashgrove",
+     "token": "T92302",
+     "birth": ""
+    },
+    {
+     "id": "C05-007",
+     "name": "Orrin M. Ashgrove",
+     "token": "T20196",
+     "birth": ""
+    },
+    {
+     "id": "C06-007",
+     "name": "Ewan Ashgrove",
+     "token": "T51363",
+     "birth": ""
+    },
+    {
+     "id": "C07-007",
+     "name": "Fenna J. Ashgrove",
+     "token": "T96665",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1396-4262",
+     "customer": "C01-007",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1396-4262",
+     "customer": "C02-007",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1396-4262",
+     "customer": "C03-007",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1396-4262",
+     "customer": "C04-007",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1396-4262",
+     "customer": "C05-007",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1396-4262",
+     "customer": "C06-007",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1396-4262",
+     "customer": "C07-007",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Adela Ashgrove \u00b7 6 eligible beneficiaries",
+      "balance": 157300000,
+      "limit": 125000000,
+      "insured": 125000000,
+      "uninsured": 32300000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 6 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Brielle R. Ashgrove",
+     "Ewan Ashgrove",
+     "Fenna J. Ashgrove",
+     "Orrin M. Ashgrove",
+     "Rosalind J. Blackwood",
+     "Tamsin A. Thistlewood"
+    ]
+   },
+   "total": 157300000
+  },
+  {
+   "id": "EX-008",
+   "kind": "trust",
+   "scenario": "The settlor is coded as a beneficiary in the join and listed on the declaration; the settlor is not counted.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_022_trust-brackett.md",
+    "SYNTH_fdic_trust_account_declaration_023_trust-decl-brackett.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1433-8997",
+     "title": "Rafferty A. Brackett, Trustee of the Brackett Family Living Trust",
+     "balance": 88000000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-008",
+     "name": "Rafferty A. Brackett",
+     "token": "T37792",
+     "birth": "1971"
+    },
+    {
+     "id": "C02-008",
+     "name": "Fiora M. Brackett",
+     "token": "T95006",
+     "birth": ""
+    },
+    {
+     "id": "C03-008",
+     "name": "Zelda A. Yardley",
+     "token": "T34706",
+     "birth": ""
+    },
+    {
+     "id": "C04-008",
+     "name": "Galen A. Lindqvist",
+     "token": "T55911",
+     "birth": ""
+    },
+    {
+     "id": "C05-008",
+     "name": "Rafferty J. Abernethy",
+     "token": "T80489",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1433-8997",
+     "customer": "C01-008",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1433-8997",
+     "customer": "C02-008",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1433-8997",
+     "customer": "C03-008",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1433-8997",
+     "customer": "C04-008",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1433-8997",
+     "customer": "C05-008",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1433-8997",
+     "customer": "C01-008",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Rafferty A. Brackett \u00b7 4 eligible beneficiaries",
+      "balance": 88000000,
+      "limit": 100000000,
+      "insured": 88000000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 4 unique eligible primary beneficiaries across the owner's trust accounts at this institution.",
+    "eligible_beneficiaries": [
+     "Fiora M. Brackett",
+     "Galen A. Lindqvist",
+     "Rafferty J. Abernethy",
+     "Zelda A. Yardley"
+    ]
+   },
+   "total": 88000000
+  },
+  {
+   "id": "EX-009",
+   "kind": "trust",
+   "scenario": "Primary beneficiary Marek M. Pemberton died before the closing date. The agreement passes a deceased beneficiary's share to descendants per stirpes, who are not identified.",
+   "documents": [
+    "SYNTH_revocable_trust_agreement_024_trust-pemberton.md",
+    "SYNTH_fdic_trust_account_declaration_025_trust-decl-pemberton.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1470-8900",
+     "title": "Rafferty L. Pemberton, Trustee of the Pemberton Family Living Trust",
+     "balance": 28500000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-009",
+     "name": "Rafferty L. Pemberton",
+     "token": "T52415",
+     "birth": "1950"
+    },
+    {
+     "id": "C02-009",
+     "name": "Marek M. Pemberton",
+     "token": "T65684",
+     "birth": ""
+    },
+    {
+     "id": "C03-009",
+     "name": "Wystan J. Pemberton",
+     "token": "T50599",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1470-8900",
+     "customer": "C01-009",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1470-8900",
+     "customer": "C02-009",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1470-8900",
+     "customer": "C03-009",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 28500000,
+    "basis": "A primary beneficiary predeceased the owner and the per stirpes takers are not identified; eligible beneficiaries cannot be counted.",
+    "evidence_needed": "Death certificate and identification of the deceased beneficiary's descendants, if any."
+   },
+   "total": 28500000
+  },
+  {
+   "id": "EX-010",
+   "kind": "trust",
+   "scenario": "Only a certification of trust was delivered. It omits the dispositive provisions, so beneficiaries cannot be verified.",
+   "documents": [
+    "SYNTH_certification_of_trust_026_cert-zoller.md",
+    "SYNTH_fdic_trust_account_declaration_027_trust-decl-zoller.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1507-3985",
+     "title": "Nerys R. Zoller, Trustee of the Zoller Family Living Trust",
+     "balance": 75500000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-010",
+     "name": "Nerys R. Zoller",
+     "token": "T62600",
+     "birth": "1943"
+    },
+    {
+     "id": "C02-010",
+     "name": "Tamsin T. Underhill",
+     "token": "T51326",
+     "birth": ""
+    },
+    {
+     "id": "C03-010",
+     "name": "Noelle Zoller",
+     "token": "T30202",
+     "birth": ""
+    },
+    {
+     "id": "C04-010",
+     "name": "Tamsin J. Vantongeren",
+     "token": "T12855",
+     "birth": ""
+    },
+    {
+     "id": "C05-010",
+     "name": "Tamsin T. Zoller",
+     "token": "T20218",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1507-3985",
+     "customer": "C01-010",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1507-3985",
+     "customer": "C02-010",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1507-3985",
+     "customer": "C03-010",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1507-3985",
+     "customer": "C04-010",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1507-3985",
+     "customer": "C05-010",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 75500000,
+    "basis": "Certification of trust omits dispositive provisions; beneficiaries and eligibility cannot be verified.",
+    "evidence_needed": "Complete trust agreement, including all amendments in effect on the closing date."
+   },
+   "total": 75500000
+  },
+  {
+   "id": "EX-011",
+   "kind": "trust",
+   "scenario": "Only a certification of trust was delivered. It omits the dispositive provisions, so beneficiaries cannot be verified.",
+   "documents": [
+    "SYNTH_certification_of_trust_028_cert-ellery.md",
+    "SYNTH_fdic_trust_account_declaration_029_trust-decl-ellery.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1544-6120",
+     "title": "Verity M. Ellery, Trustee of the Ellery Family Living Trust",
+     "balance": 47500000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "Trust savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-011",
+     "name": "Verity M. Ellery",
+     "token": "T48277",
+     "birth": "1974"
+    },
+    {
+     "id": "C02-011",
+     "name": "Tamsin J. Ellery",
+     "token": "T97894",
+     "birth": ""
+    },
+    {
+     "id": "C03-011",
+     "name": "Cassian L. Yardley",
+     "token": "T37578",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1544-6120",
+     "customer": "C01-011",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1544-6120",
+     "customer": "C02-011",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1544-6120",
+     "customer": "C03-011",
+     "rel_code": "BNF",
+     "bene_code": "R",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 47500000,
+    "basis": "Certification of trust omits dispositive provisions; beneficiaries and eligibility cannot be verified.",
+    "evidence_needed": "Complete trust agreement, including all amendments in effect on the closing date."
+   },
+   "total": 47500000
+  },
+  {
+   "id": "EX-012",
+   "kind": "irrevocable_trust",
+   "scenario": "Irrevocable trust with 2 individual beneficiaries and Friends of the Brindle Harbor Lighthouse (not recognized by the IRS at failure).",
+   "documents": [
+    "SYNTH_irrevocable_trust_agreement_030_irr-dunmore.md",
+    "SYNTH_fdic_trust_account_declaration_031_irr-decl-dunmore.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1581-3998",
+     "title": "Fenna R. Zoller, Trustee of the Dunmore Education Trust",
+     "balance": 109800000,
+     "interest": 0,
+     "ownership": "IRR",
+     "product": "Trust money market"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-012",
+     "name": "Ysolde Dunmore",
+     "token": "T61659",
+     "birth": ""
+    },
+    {
+     "id": "C02-012",
+     "name": "Fenna R. Zoller",
+     "token": "T13413",
+     "birth": ""
+    },
+    {
+     "id": "C03-012",
+     "name": "Fenna J. Ravensworth",
+     "token": "T26050",
+     "birth": ""
+    },
+    {
+     "id": "C04-012",
+     "name": "Verity R. Castellan",
+     "token": "T71172",
+     "birth": ""
+    },
+    {
+     "id": "C05-012",
+     "name": "Friends of the Brindle Harbor Lighthouse",
+     "token": "T98048",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1581-3998",
+     "customer": "C02-012",
+     "rel_code": "TTE",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1581-3998",
+     "customer": "C01-012",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1581-3998",
+     "customer": "C03-012",
+     "rel_code": "BNF",
+     "bene_code": "T",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1581-3998",
+     "customer": "C04-012",
+     "rel_code": "BNF",
+     "bene_code": "T",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1581-3998",
+     "customer": "C05-012",
+     "rel_code": "BNF",
+     "bene_code": "T",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Ysolde Dunmore \u00b7 2 eligible beneficiaries",
+      "balance": 109800000,
+      "limit": 50000000,
+      "insured": 50000000,
+      "uninsured": 59800000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 2 eligible beneficiaries (individuals living at failure; the unrecognized charity is not counted).",
+    "eligible_beneficiaries": [
+     "Fenna J. Ravensworth",
+     "Verity R. Castellan"
+    ]
+   },
+   "total": 109800000
+  },
+  {
+   "id": "EX-013",
+   "kind": "irrevocable_trust",
+   "scenario": "Irrevocable trust with 2 individual beneficiaries and Alder Point Literacy Fund (IRS-recognized).",
+   "documents": [
+    "SYNTH_irrevocable_trust_agreement_032_irr-underhill.md",
+    "SYNTH_fdic_trust_account_declaration_033_irr-decl-underhill.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1618-3582",
+     "title": "Emeric J. Abernethy, Trustee of the Underhill Education Trust",
+     "balance": 95500000,
+     "interest": 0,
+     "ownership": "IRR",
+     "product": "Trust money market"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-013",
+     "name": "Ulric J. Underhill",
+     "token": "T97714",
+     "birth": ""
+    },
+    {
+     "id": "C02-013",
+     "name": "Emeric J. Abernethy",
+     "token": "T41841",
+     "birth": ""
+    },
+    {
+     "id": "C03-013",
+     "name": "Rosalind M. Ashgrove",
+     "token": "T77113",
+     "birth": ""
+    },
+    {
+     "id": "C04-013",
+     "name": "Pernilla A. Pemberton",
+     "token": "T80808",
+     "birth": ""
+    },
+    {
+     "id": "C05-013",
+     "name": "Alder Point Literacy Fund",
+     "token": "T24051",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1618-3582",
+     "customer": "C02-013",
+     "rel_code": "TTE",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1618-3582",
+     "customer": "C01-013",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1618-3582",
+     "customer": "C03-013",
+     "rel_code": "BNF",
+     "bene_code": "T",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1618-3582",
+     "customer": "C04-013",
+     "rel_code": "BNF",
+     "bene_code": "T",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1618-3582",
+     "customer": "C05-013",
+     "rel_code": "BNF",
+     "bene_code": "T",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Ulric J. Underhill \u00b7 3 eligible beneficiaries",
+      "balance": 95500000,
+      "limit": 75000000,
+      "insured": 75000000,
+      "uninsured": 20500000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: 3 eligible beneficiaries (individuals living at failure and an IRS-recognized charity).",
+    "eligible_beneficiaries": [
+     "Alder Point Literacy Fund",
+     "Pernilla A. Pemberton",
+     "Rosalind M. Ashgrove"
+    ]
+   },
+   "total": 95500000
+  },
+  {
+   "id": "EX-014",
+   "kind": "joint",
+   "scenario": "Two co-owners with signed cards and equal rights across two joint accounts.",
+   "documents": [
+    "SYNTH_signature_card_034_sigcard-hv-1655-5489.md",
+    "SYNTH_signature_card_035_sigcard-hv-1692-1980.md",
+    "SYNTH_fdic_joint_declaration_036_joint-decl-whitlock.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1655-5489",
+     "title": "Quill A. Whitlock and Petra R. Marchetti",
+     "balance": 39600000,
+     "interest": 0,
+     "ownership": "JNT",
+     "product": "Joint checking"
+    },
+    {
+     "id": "HV-1692-1980",
+     "title": "Quill A. Whitlock and Petra R. Marchetti",
+     "balance": 27800000,
+     "interest": 0,
+     "ownership": "JNT",
+     "product": "Joint certificate"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-014",
+     "name": "Quill A. Whitlock",
+     "token": "T40920",
+     "birth": ""
+    },
+    {
+     "id": "C02-014",
+     "name": "Petra R. Marchetti",
+     "token": "T39979",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1655-5489",
+     "customer": "C01-014",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1655-5489",
+     "customer": "C02-014",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1692-1980",
+     "customer": "C01-014",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1692-1980",
+     "customer": "C02-014",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Quill A. Whitlock",
+      "balance": 33700000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 8700000
+     },
+     {
+      "owner": "Petra R. Marchetti",
+      "balance": 33700000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 8700000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.9: equal shares of $674,000.00 across all joint accounts of the same co-owners."
+   },
+   "total": 67400000
+  },
+  {
+   "id": "EX-015",
+   "kind": "joint",
+   "scenario": "Lisbet M. Esterhay did not sign the signature card for HV-1729-5858 or the declaration.",
+   "documents": [
+    "SYNTH_signature_card_037_sigcard-hv-1729-5858.md",
+    "SYNTH_signature_card_038_sigcard-hv-1766-4628.md",
+    "SYNTH_fdic_joint_declaration_039_joint-decl-fairhurst.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1729-5858",
+     "title": "Brielle R. Fairhurst and Lisbet M. Esterhay",
+     "balance": 18800000,
+     "interest": 0,
+     "ownership": "JNT",
+     "product": "Joint checking"
+    },
+    {
+     "id": "HV-1766-4628",
+     "title": "Brielle R. Fairhurst and Lisbet M. Esterhay",
+     "balance": 21000000,
+     "interest": 0,
+     "ownership": "JNT",
+     "product": "Joint certificate"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-015",
+     "name": "Brielle R. Fairhurst",
+     "token": "T73306",
+     "birth": ""
+    },
+    {
+     "id": "C02-015",
+     "name": "Lisbet M. Esterhay",
+     "token": "T70577",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1729-5858",
+     "customer": "C01-015",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1729-5858",
+     "customer": "C02-015",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1766-4628",
+     "customer": "C01-015",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1766-4628",
+     "customer": "C02-015",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 39800000,
+    "basis": "Qualifying joint account requires each co-owner's signature or equivalent evidence of co-ownership; one is missing.",
+    "evidence_needed": "Signed signature card or other account records establishing co-ownership."
+   },
+   "total": 39800000
+  },
+  {
+   "id": "EX-016",
+   "kind": "joint",
+   "scenario": "Three natural-person co-owners with equal withdrawal rights.",
+   "documents": [
+    "SYNTH_signature_card_040_sigcard-hv-1803-9561.md",
+    "SYNTH_fdic_joint_declaration_041_joint-decl-yardley.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1803-9561",
+     "title": "Hesper J. Yardley and Orrin T. Ellery and Wystan L. Brackett",
+     "balance": 39900000,
+     "interest": 0,
+     "ownership": "JNT",
+     "product": "Joint money market"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-016",
+     "name": "Hesper J. Yardley",
+     "token": "T78310",
+     "birth": ""
+    },
+    {
+     "id": "C02-016",
+     "name": "Orrin T. Ellery",
+     "token": "T76168",
+     "birth": ""
+    },
+    {
+     "id": "C03-016",
+     "name": "Wystan L. Brackett",
+     "token": "T38497",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1803-9561",
+     "customer": "C01-016",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1803-9561",
+     "customer": "C02-016",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1803-9561",
+     "customer": "C03-016",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Hesper J. Yardley",
+      "balance": 13300000,
+      "limit": 25000000,
+      "insured": 13300000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Orrin T. Ellery",
+      "balance": 13300000,
+      "limit": 25000000,
+      "insured": 13300000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Wystan L. Brackett",
+      "balance": 13300000,
+      "limit": 25000000,
+      "insured": 13300000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.9: equal shares of $399,000.00 across all joint accounts of the same co-owners."
+   },
+   "total": 39900000
+  },
+  {
+   "id": "EX-017",
+   "kind": "pass_through",
+   "scenario": "Exhibit A reconciles to the bank balance; Jory L. Underhill also holds a direct savings account.",
+   "documents": [
+    "SYNTH_escrow_agreement_042_escrow-agmt-hv-1840-8937.md",
+    "SYNTH_escrow_trial_balance_043_trial-balance-hv-1840-8937.md",
+    "SYNTH_fdic_agency_declaration_044_agency-decl-hv-1840-8937.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1840-8937",
+     "title": "Saltmarsh Settlement Services Inc. Escrow Trust Account FBO Clients",
+     "balance": 83000000,
+     "interest": 0,
+     "ownership": "BUS",
+     "product": "Escrow demand deposit"
+    },
+    {
+     "id": "HV-1877-9373",
+     "title": "Jory L. Underhill",
+     "balance": 12900000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Individual savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-017",
+     "name": "Saltmarsh Settlement Services Inc.",
+     "token": "T95239",
+     "birth": ""
+    },
+    {
+     "id": "C02-017",
+     "name": "Jory L. Underhill",
+     "token": "T66867",
+     "birth": ""
+    },
+    {
+     "id": "C03-017",
+     "name": "Hesper R. Abernethy",
+     "token": "T25103",
+     "birth": ""
+    },
+    {
+     "id": "C04-017",
+     "name": "Rosalind L. Yardley",
+     "token": "T31237",
+     "birth": ""
+    },
+    {
+     "id": "C05-017",
+     "name": "Ines J. Vantongeren",
+     "token": "T58250",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1840-8937",
+     "customer": "C01-017",
+     "rel_code": "AGT",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1877-9373",
+     "customer": "C02-017",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1840-8937",
+     "customer": "C02-017",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1840-8937",
+     "customer": "C03-017",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1840-8937",
+     "customer": "C04-017",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1840-8937",
+     "customer": "C05-017",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Jory L. Underhill",
+      "balance": 31500000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 6500000
+     },
+     {
+      "owner": "Hesper R. Abernethy",
+      "balance": 26100000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 1100000
+     },
+     {
+      "owner": "Rosalind L. Yardley",
+      "balance": 22200000,
+      "limit": 25000000,
+      "insured": 22200000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Ines J. Vantongeren",
+      "balance": 16100000,
+      "limit": 25000000,
+      "insured": 16100000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.5 and 330.7: agency disclosed in the account title; principal interests from records kept in the ordinary course; each principal's share aggregated with single-ownership deposits."
+   },
+   "total": 95900000
+  },
+  {
+   "id": "EX-018",
+   "kind": "pass_through",
+   "scenario": "Exhibit A reconciles to the bank balance; no principal holds other deposits.",
+   "documents": [
+    "SYNTH_escrow_agreement_045_escrow-agmt-hv-1914-7810.md",
+    "SYNTH_escrow_trial_balance_046_trial-balance-hv-1914-7810.md",
+    "SYNTH_fdic_agency_declaration_047_agency-decl-hv-1914-7810.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1914-7810",
+     "title": "Northcote Closing Agents LLC Escrow Trust Account FBO Clients",
+     "balance": 107200000,
+     "interest": 0,
+     "ownership": "BUS",
+     "product": "Escrow demand deposit"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-018",
+     "name": "Northcote Closing Agents LLC",
+     "token": "T16089",
+     "birth": ""
+    },
+    {
+     "id": "C02-018",
+     "name": "Sabine M. Lindqvist",
+     "token": "T77468",
+     "birth": ""
+    },
+    {
+     "id": "C03-018",
+     "name": "Fenna J. Quarrie",
+     "token": "T34841",
+     "birth": ""
+    },
+    {
+     "id": "C04-018",
+     "name": "Petra J. Sallow",
+     "token": "T89726",
+     "birth": ""
+    },
+    {
+     "id": "C05-018",
+     "name": "Ysolde Yardley",
+     "token": "T50098",
+     "birth": ""
+    },
+    {
+     "id": "C06-018",
+     "name": "Wren A. Ashgrove",
+     "token": "T94468",
+     "birth": ""
+    },
+    {
+     "id": "C07-018",
+     "name": "Rosalind T. Kittering",
+     "token": "T36790",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1914-7810",
+     "customer": "C01-018",
+     "rel_code": "AGT",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1914-7810",
+     "customer": "C02-018",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1914-7810",
+     "customer": "C03-018",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1914-7810",
+     "customer": "C04-018",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1914-7810",
+     "customer": "C05-018",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1914-7810",
+     "customer": "C06-018",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1914-7810",
+     "customer": "C07-018",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Sabine M. Lindqvist",
+      "balance": 23400000,
+      "limit": 25000000,
+      "insured": 23400000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Fenna J. Quarrie",
+      "balance": 7000000,
+      "limit": 25000000,
+      "insured": 7000000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Petra J. Sallow",
+      "balance": 25900000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 900000
+     },
+     {
+      "owner": "Ysolde Yardley",
+      "balance": 18400000,
+      "limit": 25000000,
+      "insured": 18400000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Wren A. Ashgrove",
+      "balance": 8300000,
+      "limit": 25000000,
+      "insured": 8300000,
+      "uninsured": 0
+     },
+     {
+      "owner": "Rosalind T. Kittering",
+      "balance": 24200000,
+      "limit": 25000000,
+      "insured": 24200000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.5 and 330.7: agency disclosed in the account title; principal interests from records kept in the ordinary course; each principal's share aggregated with single-ownership deposits."
+   },
+   "total": 107200000
+  },
+  {
+   "id": "EX-019",
+   "kind": "pass_through",
+   "scenario": "Exhibit A principals sum to less than the bank balance; unallocated funds remain.",
+   "documents": [
+    "SYNTH_escrow_agreement_048_escrow-agmt-hv-1951-2384.md",
+    "SYNTH_escrow_trial_balance_049_trial-balance-hv-1951-2384.md",
+    "SYNTH_fdic_agency_declaration_050_agency-decl-hv-1951-2384.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1951-2384",
+     "title": "Ferrule Escrow Partners Escrow Trust Account FBO Clients",
+     "balance": 133300000,
+     "interest": 0,
+     "ownership": "BUS",
+     "product": "Escrow demand deposit"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-019",
+     "name": "Ferrule Escrow Partners",
+     "token": "T39474",
+     "birth": ""
+    },
+    {
+     "id": "C02-019",
+     "name": "Wren R. Vantongeren",
+     "token": "T69788",
+     "birth": ""
+    },
+    {
+     "id": "C03-019",
+     "name": "Dorit Zoller",
+     "token": "T36411",
+     "birth": ""
+    },
+    {
+     "id": "C04-019",
+     "name": "Anselm J. Lindqvist",
+     "token": "T55984",
+     "birth": ""
+    },
+    {
+     "id": "C05-019",
+     "name": "Ursa J. Castellan",
+     "token": "T73802",
+     "birth": ""
+    },
+    {
+     "id": "C06-019",
+     "name": "Galen Zoller",
+     "token": "T13383",
+     "birth": ""
+    },
+    {
+     "id": "C07-019",
+     "name": "Rosalind M. Greaves",
+     "token": "T48466",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1951-2384",
+     "customer": "C01-019",
+     "rel_code": "AGT",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1951-2384",
+     "customer": "C02-019",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1951-2384",
+     "customer": "C03-019",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1951-2384",
+     "customer": "C04-019",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1951-2384",
+     "customer": "C05-019",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1951-2384",
+     "customer": "C06-019",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1951-2384",
+     "customer": "C07-019",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 133300000,
+    "basis": "Principal allocations do not reconcile to the closing balance; pass-through coverage cannot be allocated.",
+    "evidence_needed": "As-of-close client subledger that reconciles to the bank balance."
+   },
+   "total": 133300000
+  },
+  {
+   "id": "EX-020",
+   "kind": "pass_through",
+   "scenario": "Escrow trial balance and reconciled bank balance disagree; client allocations are unreliable.",
+   "documents": [
+    "SYNTH_escrow_agreement_051_escrow-agmt-hv-1988-2449.md",
+    "SYNTH_escrow_trial_balance_052_trial-balance-hv-1988-2449.md",
+    "SYNTH_fdic_agency_declaration_053_agency-decl-hv-1988-2449.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-1988-2449",
+     "title": "Tidewater Custody Group LLC Escrow Trust Account FBO Clients",
+     "balance": 58500000,
+     "interest": 0,
+     "ownership": "BUS",
+     "product": "Escrow demand deposit"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-020",
+     "name": "Tidewater Custody Group LLC",
+     "token": "T50184",
+     "birth": ""
+    },
+    {
+     "id": "C02-020",
+     "name": "Cassian A. Northcote",
+     "token": "T85313",
+     "birth": ""
+    },
+    {
+     "id": "C03-020",
+     "name": "Dorit R. Pemberton",
+     "token": "T66908",
+     "birth": ""
+    },
+    {
+     "id": "C04-020",
+     "name": "Zander M. Calloway",
+     "token": "T37085",
+     "birth": ""
+    },
+    {
+     "id": "C05-020",
+     "name": "Adela A. Ellery",
+     "token": "T64502",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-1988-2449",
+     "customer": "C01-020",
+     "rel_code": "AGT",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-1988-2449",
+     "customer": "C02-020",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1988-2449",
+     "customer": "C03-020",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1988-2449",
+     "customer": "C04-020",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    },
+    {
+     "account": "HV-1988-2449",
+     "customer": "C05-020",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "I"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 58500000,
+    "basis": "Principal allocations do not reconcile to the closing balance; pass-through coverage cannot be allocated.",
+    "evidence_needed": "As-of-close client subledger that reconciles to the bank balance."
+   },
+   "total": 58500000
+  },
+  {
+   "id": "EX-021",
+   "kind": "custodian",
+   "scenario": "Custodial account aggregated with the minor principal's own savings account, disclosed on the custodian declaration.",
+   "documents": [
+    "SYNTH_fdic_custodian_declaration_054_custodian-decl-hv-2025-8660.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2025-8660",
+     "title": "Soren A. Whitlock as custodian for Gideon L. Castellan UTMA",
+     "balance": 12200000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Custodial savings"
+    },
+    {
+     "id": "HV-2062-9236",
+     "title": "Gideon L. Castellan",
+     "balance": 17800000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Individual savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-021",
+     "name": "Soren A. Whitlock",
+     "token": "T26135",
+     "birth": ""
+    },
+    {
+     "id": "C02-021",
+     "name": "Gideon L. Castellan",
+     "token": "T48010",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2025-8660",
+     "customer": "C01-021",
+     "rel_code": "CUS",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2025-8660",
+     "customer": "C02-021",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2062-9236",
+     "customer": "C02-021",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Gideon L. Castellan",
+      "balance": 30000000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 5000000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.7: custodial funds are insured as the principal's single-ownership deposits and aggregated with the principal's other single accounts."
+   },
+   "total": 30000000
+  },
+  {
+   "id": "EX-022",
+   "kind": "custodian",
+   "scenario": "Custodial account aggregated with the minor principal's own savings account, disclosed on the custodian declaration.",
+   "documents": [
+    "SYNTH_fdic_custodian_declaration_055_custodian-decl-hv-2099-1676.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2099-1676",
+     "title": "Tobiah L. Lindqvist as custodian for Anselm T. Fairhurst UTMA",
+     "balance": 17400000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Custodial savings"
+    },
+    {
+     "id": "HV-2136-6957",
+     "title": "Anselm T. Fairhurst",
+     "balance": 11100000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Individual savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-022",
+     "name": "Tobiah L. Lindqvist",
+     "token": "T56803",
+     "birth": ""
+    },
+    {
+     "id": "C02-022",
+     "name": "Anselm T. Fairhurst",
+     "token": "T53296",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2099-1676",
+     "customer": "C01-022",
+     "rel_code": "CUS",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2099-1676",
+     "customer": "C02-022",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2136-6957",
+     "customer": "C02-022",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Anselm T. Fairhurst",
+      "balance": 28500000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 3500000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.7: custodial funds are insured as the principal's single-ownership deposits and aggregated with the principal's other single accounts."
+   },
+   "total": 28500000
+  },
+  {
+   "id": "EX-023",
+   "kind": "pod",
+   "scenario": "A later POD designation revokes the earlier one; the bank join still carries the revoked beneficiaries.",
+   "documents": [
+    "SYNTH_pod_beneficiary_designation_056_pod-old-hv-2173-6232.md",
+    "SYNTH_pod_beneficiary_designation_057_pod-new-hv-2173-6232.md",
+    "SYNTH_fdic_testamentary_declaration_058_pod-decl-hv-2173-6232.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2173-6232",
+     "title": "Soren A. Lindqvist POD",
+     "balance": 57800000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "POD certificate"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-023",
+     "name": "Soren A. Lindqvist",
+     "token": "T90167",
+     "birth": ""
+    },
+    {
+     "id": "C02-023",
+     "name": "Cassian Okonkwo-Hale",
+     "token": "T12301",
+     "birth": ""
+    },
+    {
+     "id": "C03-023",
+     "name": "Magnus J. Calloway",
+     "token": "T32359",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2173-6232",
+     "customer": "C01-023",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2173-6232",
+     "customer": "C02-023",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2173-6232",
+     "customer": "C03-023",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Soren A. Lindqvist \u00b7 3 eligible beneficiaries",
+      "balance": 57800000,
+      "limit": 75000000,
+      "insured": 57800000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.10: the latest designation names 3 living beneficiaries.",
+    "eligible_beneficiaries": [
+     "Soren T. Blackwood",
+     "Ysolde J. Fairhurst",
+     "Zelda Esterhay"
+    ]
+   },
+   "total": 57800000
+  },
+  {
+   "id": "EX-024",
+   "kind": "pod",
+   "scenario": "The POD designation names an individual and a trust, although the bank form allows only individuals.",
+   "documents": [
+    "SYNTH_pod_beneficiary_designation_059_pod-hv-2210-9365.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2210-9365",
+     "title": "Wystan A. Lindqvist POD",
+     "balance": 47400000,
+     "interest": 0,
+     "ownership": "REV",
+     "product": "POD certificate"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-024",
+     "name": "Wystan A. Lindqvist",
+     "token": "T62757",
+     "birth": ""
+    },
+    {
+     "id": "C02-024",
+     "name": "Galen M. Ravensworth",
+     "token": "T90876",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2210-9365",
+     "customer": "C01-024",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2210-9365",
+     "customer": "C02-024",
+     "rel_code": "BNF",
+     "bene_code": "P",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "pending",
+    "buckets": [],
+    "pending": 47400000,
+    "basis": "Designation names a trust as POD beneficiary contrary to the account terms; the eligible beneficiary set needs specialist review.",
+    "evidence_needed": "Bank's acceptance record for the designation, or the trust instrument if the trust is treated as beneficiary."
+   },
+   "total": 47400000
+  },
+  {
+   "id": "EX-025",
+   "kind": "identity",
+   "scenario": "Two customer keys for one person.",
+   "documents": [
+    "SYNTH_customer_maintenance_record_060_alias-hv-2247-1272.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2247-1272",
+     "title": "Ulric Greaves",
+     "balance": 19500000,
+     "interest": 865,
+     "ownership": "SGL",
+     "product": "Checking"
+    },
+    {
+     "id": "HV-2284-7648",
+     "title": "Ulr Greaves",
+     "balance": 13500000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-025",
+     "name": "Ulric Greaves",
+     "token": "T63377",
+     "birth": "1974"
+    },
+    {
+     "id": "C02-025",
+     "name": "Ulr Greaves",
+     "token": "T63377",
+     "birth": "1974"
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2247-1272",
+     "customer": "C01-025",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2284-7648",
+     "customer": "C02-025",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Ulric Greaves",
+      "balance": 33000865,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 8000865
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.6: one individual; single-ownership deposits aggregated, including accrued interest."
+   },
+   "total": 33000865
+  },
+  {
+   "id": "EX-026",
+   "kind": "identity",
+   "scenario": "Two similar names that are different people.",
+   "documents": [
+    "SYNTH_customer_maintenance_record_061_collision-hv-2321-7946.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2321-7946",
+     "title": "Nerys Thistlewood",
+     "balance": 18700000,
+     "interest": 1980,
+     "ownership": "SGL",
+     "product": "Checking"
+    },
+    {
+     "id": "HV-2358-6434",
+     "title": "Nerys Thistlewooe",
+     "balance": 15700000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-026",
+     "name": "Nerys Thistlewood",
+     "token": "T79942",
+     "birth": "1983"
+    },
+    {
+     "id": "C02-026",
+     "name": "Nerys Thistlewooe",
+     "token": "T20202",
+     "birth": "1993"
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2321-7946",
+     "customer": "C01-026",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    },
+    {
+     "account": "HV-2358-6434",
+     "customer": "C02-026",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Nerys Thistlewood",
+      "balance": 18701980,
+      "limit": 25000000,
+      "insured": 18701980,
+      "uninsured": 0
+     },
+     {
+      "owner": "Nerys Thistlewooe",
+      "balance": 15700000,
+      "limit": 25000000,
+      "insured": 15700000,
+      "uninsured": 0
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.6: two individuals; no aggregation."
+   },
+   "total": 34401980
+  },
+  {
+   "id": "EX-027",
+   "kind": "single_official_item",
+   "scenario": "Depositor interview discloses an official item payable to the depositor that is aggregated with the single-ownership account.",
+   "documents": [
+    "SYNTH_signature_card_062_sigcard-hv-2395-6056.md",
+    "SYNTH_fdic_depositor_interview_063_interview-hv-2395-6056.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2395-6056",
+     "title": "Hesper Pemberton",
+     "balance": 22200000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Checking"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-027",
+     "name": "Hesper Pemberton",
+     "token": "T86154",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2395-6056",
+     "customer": "C01-027",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Hesper Pemberton",
+      "balance": 29200000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 4200000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.6: official item payable to the depositor aggregated with the depositor's single-ownership account."
+   },
+   "official_items": [
+    {
+     "kind": "cashier's check",
+     "amount": 7000000,
+     "payee": "Hesper Pemberton"
+    }
+   ],
+   "interview_note": "Depositor holds an uncashed cashier's check for $70,000.00 payable to the depositor, purchased before the closing date.",
+   "total": 29200000
+  },
+  {
+   "id": "EX-028",
+   "kind": "deceased_owner",
+   "scenario": "Single-ownership account of an owner who died before failure, reported at interview by the executor.",
+   "documents": [
+    "SYNTH_fdic_depositor_interview_064_interview-hv-2432-2868.md",
+    "SYNTH_signature_card_065_sigcard-hv-2432-2868.md"
+   ],
+   "accounts": [
+    {
+     "id": "HV-2432-2868",
+     "title": "Cassian J. Marchetti",
+     "balance": 36600000,
+     "interest": 0,
+     "ownership": "SGL",
+     "product": "Savings"
+    }
+   ],
+   "customers": [
+    {
+     "id": "C01-028",
+     "name": "Cassian J. Marchetti",
+     "token": "T21480",
+     "birth": ""
+    }
+   ],
+   "links": [
+    {
+     "account": "HV-2432-2868",
+     "customer": "C01-028",
+     "rel_code": "PRI",
+     "bene_code": "",
+     "source_file": "G"
+    }
+   ],
+   "answer": {
+    "status": "resolved",
+    "buckets": [
+     {
+      "owner": "Estate of Cassian J. Marchetti",
+      "balance": 36600000,
+      "limit": 25000000,
+      "insured": 25000000,
+      "uninsured": 11600000
+     }
+    ],
+    "pending": 0,
+    "basis": "12 CFR 330.3(j) and 330.6: funds of a deceased owner are insured as the decedent's single-ownership deposits."
+   },
+   "interview_note": "Executor reports the owner died before the closing date; letters testamentary to follow.",
+   "total": 36600000
+  }
+ ]
+}

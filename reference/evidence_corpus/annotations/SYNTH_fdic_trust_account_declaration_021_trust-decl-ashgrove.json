@@ -1,0 +1,73 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_021_trust-decl-ashgrove.md",
+ "case": "EX-007",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2165,
+   "end": 2182
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1396-4262",
+   "start": 2205,
+   "end": 2217
+  },
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 2306,
+   "end": 2334
+  },
+  {
+   "type": "trustee",
+   "text": "Adela Ashgrove",
+   "start": 2626,
+   "end": 2640
+  },
+  {
+   "type": "grantor",
+   "text": "Adela Ashgrove",
+   "start": 2804,
+   "end": 2818
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Rosalind J. Blackwood",
+   "start": 3106,
+   "end": 3127
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Tamsin A. Thistlewood",
+   "start": 3161,
+   "end": 3182
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Brielle R. Ashgrove",
+   "start": 3216,
+   "end": 3235
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Orrin M. Ashgrove",
+   "start": 3269,
+   "end": 3286
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Ewan Ashgrove",
+   "start": 3320,
+   "end": 3333
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Fenna J. Ashgrove",
+   "start": 3367,
+   "end": 3384
+  }
+ ]
+}

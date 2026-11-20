@@ -1,0 +1,67 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_014_trust-decl-kittering.md",
+ "case": "EX-004",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2187,
+   "end": 2204
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1285-5732",
+   "start": 2227,
+   "end": 2239
+  },
+  {
+   "type": "trust_name",
+   "text": "Kittering Family Living Trust",
+   "start": 2328,
+   "end": 2357
+  },
+  {
+   "type": "trustee",
+   "text": "Osric R. Kittering",
+   "start": 2649,
+   "end": 2667
+  },
+  {
+   "type": "trustee",
+   "text": "Magnus L. Ellery",
+   "start": 2679,
+   "end": 2695
+  },
+  {
+   "type": "grantor",
+   "text": "Osric R. Kittering",
+   "start": 2859,
+   "end": 2877
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Xanthe M. Brackett",
+   "start": 3165,
+   "end": 3183
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Kasimir A. Kittering",
+   "start": 3217,
+   "end": 3237
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Orrin A. Quarrie",
+   "start": 3271,
+   "end": 3287
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Petra R. Kittering",
+   "start": 3321,
+   "end": 3339
+  }
+ ]
+}

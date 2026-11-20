@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_fdic_testamentary_declaration_058_pod-decl-hv-2173-6232.md",
+ "case": "EX-023",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2151,
+   "end": 2168
+  },
+  {
+   "type": "account_number",
+   "text": "HV-2173-6232",
+   "start": 2191,
+   "end": 2203
+  },
+  {
+   "type": "grantor",
+   "text": "Soren A. Lindqvist",
+   "start": 2462,
+   "end": 2480
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Ysolde J. Fairhurst",
+   "start": 2930,
+   "end": 2949
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Soren T. Blackwood",
+   "start": 2983,
+   "end": 3001
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda Esterhay",
+   "start": 3035,
+   "end": 3049
+  }
+ ]
+}

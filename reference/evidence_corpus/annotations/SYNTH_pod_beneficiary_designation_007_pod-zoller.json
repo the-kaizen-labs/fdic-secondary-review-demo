@@ -1,0 +1,43 @@
+{
+ "document": "SYNTH_pod_beneficiary_designation_007_pod-zoller.md",
+ "case": "EX-002",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "grantor",
+   "text": "Ines T. Zoller",
+   "start": 442,
+   "end": 456
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1211-3618",
+   "start": 490,
+   "end": 502
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Delphine L. Zoller",
+   "start": 647,
+   "end": 665
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zelda M. Zoller",
+   "start": 782,
+   "end": 797
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Anselm J. Zoller",
+   "start": 912,
+   "end": 928
+  },
+  {
+   "type": "effective_date",
+   "text": "January 18, 2026",
+   "start": 1947,
+   "end": 1963
+  }
+ ]
+}

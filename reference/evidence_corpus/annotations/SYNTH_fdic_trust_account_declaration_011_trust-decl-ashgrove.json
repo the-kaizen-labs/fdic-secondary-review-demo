@@ -1,0 +1,55 @@
+{
+ "document": "SYNTH_fdic_trust_account_declaration_011_trust-decl-ashgrove.md",
+ "case": "EX-003",
+ "ocr_noise": false,
+ "annotations": [
+  {
+   "type": "closing_date",
+   "text": "November 13, 2026",
+   "start": 2186,
+   "end": 2203
+  },
+  {
+   "type": "account_number",
+   "text": "HV-1248-5811",
+   "start": 2226,
+   "end": 2238
+  },
+  {
+   "type": "trust_name",
+   "text": "Ashgrove Family Living Trust",
+   "start": 2327,
+   "end": 2355
+  },
+  {
+   "type": "trustee",
+   "text": "Nerys R. Ashgrove",
+   "start": 2647,
+   "end": 2664
+  },
+  {
+   "type": "grantor",
+   "text": "Nerys R. Ashgrove",
+   "start": 2828,
+   "end": 2845
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Osric A. Ashgrove",
+   "start": 3133,
+   "end": 3150
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Wystan A. Ashgrove",
+   "start": 3184,
+   "end": 3202
+  },
+  {
+   "type": "beneficiary_primary",
+   "text": "Zander J. Ashgrove",
+   "start": 3236,
+   "end": 3254
+  }
+ ]
+}
