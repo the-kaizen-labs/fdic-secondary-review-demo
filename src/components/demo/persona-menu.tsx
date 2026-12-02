@@ -15,11 +15,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@the-kaizen-labs/taproot/uds";
-import { Monitor, Moon, RotateCcw, Sun } from "lucide-react";
+import { Monitor, Moon, MousePointerClick, RotateCcw, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 
+import { useGuideOn } from "@/components/guide/guide-switch";
 import { personas } from "@/demo/fixtures";
+import { restartWithGuide, setGuideOn } from "@/demo/guide/control";
 import { useDemo, usePersona } from "@/demo/store";
 
 const THEMES = [
@@ -35,6 +37,7 @@ export function PersonaMenu() {
   const setPersona = useDemo((state) => state.setPersona);
   const reset = useDemo((state) => state.reset);
   const { theme, setTheme } = useTheme();
+  const guideOn = useGuideOn();
   return (
     <DropdownMenu>
       <Tooltip>
@@ -95,10 +98,14 @@ export function PersonaMenu() {
           ))}
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => setGuideOn(!guideOn)}>
+          <MousePointerClick className="size-4" aria-hidden="true" />
+          Guided walkthrough: {guideOn ? "on" : "off"}
+        </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => {
             reset();
-            router.push(personas[0]!.home);
+            if (!restartWithGuide()) router.push(personas[0]!.home);
           }}
         >
           <RotateCcw className="size-4" aria-hidden="true" />

@@ -5,13 +5,15 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 
+import { basePath, GUIDE_EVENT, guideSteps, isOn, loadGuide, saveGuide, type GuideSaved } from "@/demo/guide/control";
 import { chapters } from "@/demo/guide/tour";
 import type { GuideStep } from "@/demo/guide/types";
 
 import { findTarget } from "./find-target";
 
-const KEY = "fdic-secondary-review-guide";
-type Saved = { on: boolean; index: number; min?: boolean };
+type Saved = GuideSaved;
+const load = loadGuide;
+const save = (state: Saved) => saveGuide(state);
 
 /** Runs a step's helper: types a value into a field the way a person would, so React sees the change. */
 function runAssist(step: GuideStep) {
@@ -26,41 +28,9 @@ function runAssist(step: GuideStep) {
   }
 }
 
-const steps: (GuideStep & { chapter: number })[] = chapters.flatMap((chapter, c) => chapter.steps.map((step) => ({ ...step, chapter: c })));
+const steps = guideSteps;
 const TAG_COLOR: Record<string, string> = { "FDIC outcome": "#0b4f8a", Value: "#1f7a3a", "12 CFR 330": "#6b4fa3", Measured: "#b4471f" };
 const ACCENT = "#FC6242";
-
-function load(): Saved {
-  try {
-    return JSON.parse(sessionStorage.getItem(KEY) ?? "") as Saved;
-  } catch {
-    return { on: false, index: 0 };
-  }
-}
-function save(state: Saved) {
-  try {
-    sessionStorage.setItem(KEY, JSON.stringify(state));
-  } catch {}
-}
-const cleanPath = (p: string) => p.replace(/\/index\.html$/, "").replace(/\/$/, "") || "/";
-/** Hosted builds may live under a sub-path; the app's own routes start at the first known segment. */
-export const basePath = () => {
-  const m = window.location.pathname.match(/^(.*?)\/(overview|review-run|queue|case|policy|runs|activity|integrations)(\/|$)/);
-  return m?.[1] ?? "";
-};
-/** True when the browser is on the step's page, including any query the step names (which case is open). */
-function isOn(step: GuideStep) {
-  const [path, query] = step.path.split("?");
-  if (cleanPath(window.location.pathname.slice(basePath().length)) !== path) return false;
-  const here = new URLSearchParams(window.location.search);
-  return [...new URLSearchParams(query ?? "")].every(([k, v]) => here.get(k) === v);
-}
-
-/** Starts the walkthrough from a clean demo: reset data, claims specialist, first step. */
-export function startGuide() {
-  save({ on: true, index: 0 });
-  window.location.assign(`${basePath()}/overview?reset=1&as=specialist&guide=1`);
-}
 
 /**
  * The guided walkthrough. Turn it on with ?guide=1 (or ?guide=<chapter id>) and off with ?guide=0. It spotlights the
@@ -90,11 +60,28 @@ export function GuideOverlay() {
   const update = useCallback((next: Saved) => {
     save(next);
     setState(next);
+    // Tell the Guided walkthrough switch, after this render.
+    setTimeout(() => window.dispatchEvent(new Event(GUIDE_EVENT)), 0);
   }, []);
 
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+
+  // Announce the state the page opened with (a ?guide= link), so the switch shows it.
+  useEffect(() => {
+    window.dispatchEvent(new Event(GUIDE_EVENT));
+  }, []);
+
+  // The Guided walkthrough switch and Reset demo change the guide from outside; pick that up.
+  useEffect(() => {
+    const sync = () => {
+      const saved = load();
+      setState((current) => (current.on === saved.on && current.index === saved.index && current.min === saved.min ? current : saved));
+    };
+    window.addEventListener(GUIDE_EVENT, sync);
+    return () => window.removeEventListener(GUIDE_EVENT, sync);
+  }, []);
 
   const step = state.on ? steps[Math.min(state.index, steps.length - 1)] : undefined;
 
@@ -286,7 +273,7 @@ export function GuideOverlay() {
           <button type="button" aria-label="Minimize guide" onClick={() => update({ ...state, min: true })} style={iconBtn}>
             <Minimize2 size={16} />
           </button>
-          <button type="button" aria-label="Exit guide" onClick={() => update({ on: false, index: 0 })} style={iconBtn}>
+          <button type="button" aria-label="Exit guide" onClick={() => update({ ...state, on: false, min: false })} style={iconBtn}>
             <X size={16} />
           </button>
         </header>

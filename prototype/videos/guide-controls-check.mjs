@@ -1,0 +1,55 @@
+// Checks the Guided walkthrough switch, resume, and the guide-aware Reset demo, with real clicks.
+//   node prototype/videos/guide-controls-check.mjs
+import { chromium } from "playwright";
+const B = process.env.BASE ?? "http://localhost:3100";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.setDefaultTimeout(15000);
+const fails = [];
+const expect = (ok, msg) => { console.log(`${ok ? "ok  " : "FAIL"} ${msg}`); if (!ok) fails.push(msg); };
+const sw = () => p.getByRole("switch", { name: "Guided walkthrough" });
+const card = () => p.locator('section[aria-label="Guided walkthrough"]');
+const g = () => p.evaluate(() => window.__fdicGuide ? { i: window.__fdicGuide.index, id: window.__fdicGuide.id } : null);
+const settle = (ms = 1500) => p.waitForTimeout(ms);
+
+await p.goto(`${B}/overview?reset=1&as=specialist&guide=0`); await settle();
+expect((await sw().getAttribute("aria-checked")) === "false" && !(await card().count()), "unguided start: switch Off, no guide");
+
+await sw().click(); await settle();
+expect((await sw().getAttribute("aria-checked")) === "true" && (await card().count()) === 1, "switch On shows the guide");
+expect((await g())?.i === 0, "guide starts at step 1");
+
+for (let k = 0; k < 3; k++) { await card().getByRole("button", { name: /Next/ }).click(); await settle(600); }
+await p.getByRole("button", { name: /Watch the agent review run/ }).click(); await settle(2500);
+const at = (await g())?.i;
+expect(at === 4, `guide advanced to step 5 on the review run (at ${at + 1})`);
+
+await sw().click(); await settle();
+expect(!(await card().count()) && (await sw().getAttribute("aria-checked")) === "false", "switch Off hides the guide");
+await p.goto(`${B}/queue?as=specialist`); await settle();
+await sw().click(); await settle(3000);
+expect((await g())?.i === 4 && p.url().includes("/review-run"), "switch On resumes at the same step and reopens its screen");
+
+// Make a change, then Reset demo with the guide on.
+await p.goto(`${B}/queue?as=specialist`); await settle();
+await p.getByRole("button", { name: /Sample and clear all ready/ }).click(); await settle(600);
+await p.locator("[role=alertdialog],[role=dialog]").getByRole("button", { name: "Clear with this rationale" }).click(); await settle();
+await p.getByRole("button", { name: "Reset demo" }).click(); await settle(500);
+await p.locator("[role=alertdialog],[role=dialog]").getByRole("button", { name: "Reset demo" }).click(); await settle(3000);
+expect((await g())?.i === 0 && p.url().includes("/overview"), "Reset demo with the guide on restarts it at step 1 on the overview");
+const routing = await p.locator('[data-demo="routing"]').innerText();
+expect(/0 cleared/.test(routing), "Reset demo restored the data (nothing cleared)");
+
+// Guide off, then reset from the avatar menu.
+await sw().click(); await settle();
+await p.goto(`${B}/runs?as=specialist`); await settle();
+await p.getByRole("button", { name: /Switch persona/ }).click(); await settle(400);
+await p.getByRole("menuitem", { name: /Reset demo data/ }).click(); await settle(2500);
+expect(p.url().includes("/overview") && !(await card().count()), "menu reset with the guide off goes to the overview, guide stays off");
+await p.getByRole("button", { name: /Switch persona/ }).click(); await settle(400);
+await p.getByRole("menuitem", { name: /Guided walkthrough: off/ }).click(); await settle(2000);
+expect((await card().count()) === 1 && (await sw().getAttribute("aria-checked")) === "true", "menu item turns the guide on, and the switch follows");
+
+await b.close();
+if (fails.length) { console.log(`\n${fails.length} failed`); process.exit(1); }
+console.log("\nGuide switch and reset behave like the VA demo.");
