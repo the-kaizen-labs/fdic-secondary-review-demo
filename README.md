@@ -44,6 +44,7 @@ cd prototype/videos && npm i                  # Playwright, once
 node guide-check.mjs                          # clicks all 49 guided steps (BASE=… PASSWORD=… for a hosted or gated copy)
 node guide-controls-check.mjs                 # guide switch, resume, Reset demo
 node guide-mouse-check.mjs                    # real mouse clicks inside dialogs
+node guide-fit-check.mjs                      # guide card stays on screen, including short screens
 ```
 
 ## More

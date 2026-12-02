@@ -216,18 +216,19 @@ export function GuideOverlay() {
 
   const card = useMemo(() => {
     const W = 400;
-    const H = cardH;
     if (typeof window === "undefined") return { left: 24, top: 24 };
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    if (!shown) return { left: vw - W - 24, top: vh - H - 24 };
+    // The card is never taller than the screen (it scrolls inside), and every placement is kept fully on screen.
+    const H = Math.min(cardH, vh - 16);
+    const fit = (left: number, top: number) => ({ left: Math.max(8, Math.min(left, vw - W - 8)), top: Math.max(8, Math.min(top, vh - H - 8)) });
+    if (!shown) return fit(vw - W - 24, vh - H - 24);
     // Prefer the side with room; fall back to below or above the target.
-    if (shown.right + 20 + W <= vw - 16) return { left: shown.right + 20, top: Math.min(Math.max(16, shown.top), vh - H - 16) };
-    if (shown.left - 20 - W >= 16) return { left: shown.left - W - 20, top: Math.min(Math.max(16, shown.top), vh - H - 16) };
-    const left = Math.min(Math.max(16, shown.left), vw - W - 16);
+    if (shown.right + 20 + W <= vw - 16) return fit(shown.right + 20, shown.top);
+    if (shown.left - 20 - W >= 16) return fit(shown.left - W - 20, shown.top);
     const below = shown.bottom + 20;
     const top = below + H <= vh ? below : shown.top - H - 20 >= 16 ? shown.top - H - 20 : vh - H - 16;
-    return { left, top: Math.max(8, Math.min(top, vh - H - 8)) };
+    return fit(shown.left, top);
   }, [shown, cardH]);
 
   if (!state.on || !step || typeof document === "undefined") return null;
@@ -280,7 +281,7 @@ export function GuideOverlay() {
       <section
         ref={cardRef}
         aria-label="Guided walkthrough"
-        style={{ position: "fixed", zIndex: 10000, pointerEvents: "auto", left: card.left, top: card.top, width: 400, background: "#fff", color: "#1b1b1b", borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,.35)", border: "1px solid rgba(0,0,0,.1)", font: `15px/1.45 ${font}`, textAlign: "left" }}
+        style={{ position: "fixed", zIndex: 10000, pointerEvents: "auto", left: card.left, top: card.top, width: 400, maxHeight: "calc(100vh - 16px)", overflowY: "auto", overflowX: "hidden", background: "#fff", color: "#1b1b1b", borderRadius: 10, boxShadow: "0 24px 60px rgba(0,0,0,.35)", border: "1px solid rgba(0,0,0,.1)", font: `15px/1.45 ${font}`, textAlign: "left" }}
       >
         <header style={{ display: "flex", alignItems: "center", gap: 6, background: INK, color: "#fff", padding: "8px 10px 8px 14px", borderTop: `3px solid ${ACCENT}` }}>
           <p style={{ flex: 1, minWidth: 0, margin: 0, font: `600 11px ${font}`, letterSpacing: ".08em", textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
