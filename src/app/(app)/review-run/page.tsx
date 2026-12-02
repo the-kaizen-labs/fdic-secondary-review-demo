@@ -224,6 +224,18 @@ export default function ReviewRunPage() {
           <h2 className="mb-2 text-sm font-semibold">Reviewed exceptions ({done.length})</h2>
           <ul data-demo="results" className="divide-y divide-stroke-default rounded-lg border border-stroke-default">
             {done.length === 0 && <li className="px-4 py-3 text-sm text-on-surface-primary-subtle">None yet.</li>}
+            {done.length > 0 && (
+              <li
+                aria-hidden="true"
+                className="grid grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3 bg-surface-secondary px-4 py-2 text-xs font-medium text-on-surface-primary-subtle max-md:hidden"
+              >
+                <span>Owner group</span>
+                <span>Depositor or account title</span>
+                <span>Exception type</span>
+                <span>Review result · agent findings</span>
+                <span>Routed to</span>
+              </li>
+            )}
             {[...done].reverse().map((i) => {
               const r = byId.get(i.id);
               const k = i.steps.reduce((m, s) => m + s.kept, 0);

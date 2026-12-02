@@ -73,8 +73,8 @@ export const chapters: GuideChapter[] = [
         go: "/overview?as=specialist",
         target: { css: "[data-demo='agents']" },
         action: "look",
-        title: "Agents only where documents carry the facts",
-        say: "Agents review only the exceptions that come with documents, so model calls scale with exceptions, not with 16 million accounts. Findings that fail a validator are dropped, never retried into agreement, and the case goes to a person.",
+        title: "The math is rules. Agents read the documents.",
+        say: "A rules engine recomputes every owner group, with no AI. Agents only read the exceptions that come with documents, such as trust declarations and escrow ledgers. Every finding has to quote the exact line it came from, and anything that fails a check is thrown out and handed to a person, never re-asked until it agrees.",
         tag: { kind: "Measured", text: "Counts come from real runs of an open-weight model on a laptop GPU, replayed here." },
       },
       {
@@ -108,7 +108,7 @@ export const chapters: GuideChapter[] = [
         target: { text: "Start review run", role: "button" },
         action: "click",
         title: "Start the review run",
-        say: "The deterministic pass has already recomputed every group under Part 330. Now five agents take the exceptions.",
+        say: "The rules engine has already recomputed every owner group under Part 330, with no AI. Now five agents take the exceptions that come with documents.",
       },
       {
         id: "pipeline",
@@ -117,7 +117,7 @@ export const chapters: GuideChapter[] = [
         target: { css: "[data-demo='pipeline']" },
         action: "look",
         title: "Five agents, one job each",
-        say: "A categorizer proposes the ownership category, a matcher checks whether two customer keys are one person, an extractor pulls owners, beneficiaries and agents from the signed documents, a reviewer explains the result, and a router applies the policy.",
+        say: "Each agent has one job. The categorizer proposes the FDIC ownership category, such as single, joint, trust, business or an escrow pass-through. The matcher checks whether two customer records are one person. The extractor pulls owners and beneficiaries from the documents. The reviewer explains, and the router applies the policy. None can change a dollar amount.",
         tag: { kind: "FDIC outcome", text: "SI for expanded account categorization, depositor matching and depositor aggregation." },
       },
       {

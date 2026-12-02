@@ -199,21 +199,31 @@ export function GuideOverlay() {
   }, [state, step, onPage, rect, next, goTo]);
 
   const shown = onPage ? rect : null;
+  // The card's real height, so a long talking point never pushes the buttons off a small screen.
+  const [cardH, setCardH] = useState(330);
+  const resize = useRef<ResizeObserver | null>(null);
+  const cardRef = useCallback((el: HTMLElement | null) => {
+    resize.current?.disconnect();
+    if (!el) return;
+    resize.current = new ResizeObserver(() => setCardH(Math.ceil(el.getBoundingClientRect().height)));
+    resize.current.observe(el);
+  }, []);
+
   const card = useMemo(() => {
     const W = 400;
-    const H = 330;
+    const H = cardH;
     if (typeof window === "undefined") return { left: 24, top: 24 };
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     if (!shown) return { left: vw - W - 24, top: vh - H - 24 };
     // Prefer the side with room; fall back to below or above the target.
-    if (shown.right + 20 + W <= vw - 16) return { left: shown.right + 20, top: Math.min(Math.max(16, shown.top), vh - H) };
-    if (shown.left - 20 - W >= 16) return { left: shown.left - W - 20, top: Math.min(Math.max(16, shown.top), vh - H) };
+    if (shown.right + 20 + W <= vw - 16) return { left: shown.right + 20, top: Math.min(Math.max(16, shown.top), vh - H - 16) };
+    if (shown.left - 20 - W >= 16) return { left: shown.left - W - 20, top: Math.min(Math.max(16, shown.top), vh - H - 16) };
     const left = Math.min(Math.max(16, shown.left), vw - W - 16);
     const below = shown.bottom + 20;
     const top = below + H <= vh ? below : shown.top - H - 20 >= 16 ? shown.top - H - 20 : vh - H - 16;
-    return { left, top };
-  }, [shown]);
+    return { left, top: Math.max(8, Math.min(top, vh - H - 8)) };
+  }, [shown, cardH]);
 
   if (!state.on || !step || typeof document === "undefined") return null;
   const chapter = chapters[step.chapter]!;
@@ -263,6 +273,7 @@ export function GuideOverlay() {
         })()}
       <style>{"@keyframes fdic-guide-ping{75%,100%{transform:scale(2);opacity:0}}"}</style>
       <section
+        ref={cardRef}
         aria-label="Guided walkthrough"
         style={{ position: "fixed", zIndex: 10000, pointerEvents: "auto", left: card.left, top: card.top, width: 400, background: "#fff", color: "#1b1b1b", borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,.35)", border: "1px solid rgba(0,0,0,.1)", font: `15px/1.45 ${font}`, textAlign: "left" }}
       >

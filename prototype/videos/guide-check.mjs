@@ -51,6 +51,12 @@ for (let i = 0; i < total; i += 1) {
     continue;
   }
   await page.waitForTimeout(400);
+  const box = await page.evaluate(() => {
+    const r = document.querySelector('section[aria-label="Guided walkthrough"]')?.getBoundingClientRect();
+    return r ? { top: r.top, bottom: r.bottom, left: r.left, right: r.right, vw: innerWidth, vh: innerHeight } : null;
+  });
+  if (box && (box.top < 0 || box.left < 0 || box.bottom > box.vh || box.right > box.vw))
+    misses.push(`step ${i + 1} (${g.id}): guide card runs off screen (${Math.round(box.top)}-${Math.round(box.bottom)} of ${box.vh})`);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${String(i + 1).padStart(2, "0")}-${g.id}.png` });
   await page.evaluate(() => window.__fdicGuide.assist?.());
   await page.waitForTimeout(250);
