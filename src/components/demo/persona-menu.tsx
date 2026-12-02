@@ -105,7 +105,7 @@ export function PersonaMenu() {
         <DropdownMenuItem
           onClick={() => {
             reset();
-            if (!restartWithGuide()) router.push(personas[0]!.home);
+            if (!restartWithGuide()) router.push("/sign-in");
           }}
         >
           <RotateCcw className="size-4" aria-hidden="true" />

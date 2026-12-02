@@ -30,7 +30,7 @@ export const cleanPath = (p: string) => p.replace(/\/index\.html$/, "").replace(
 
 /** Hosted builds may live under a sub-path; the app's own routes start at the first known segment. */
 export const basePath = () => {
-  const m = window.location.pathname.match(/^(.*?)\/(overview|review-run|queue|case|policy|runs|activity|integrations)(\/|$)/);
+  const m = window.location.pathname.match(/^(.*?)\/(sign-in|overview|review-run|queue|case|policy|runs|activity|integrations)(\/|$)/);
   return m?.[1] ?? "";
 };
 

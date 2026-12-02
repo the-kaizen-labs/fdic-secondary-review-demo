@@ -8,7 +8,7 @@ const page = await browser.newPage({ viewport: { width: Number(process.env.W ?? 
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text().slice(0, 200)}`));
-await page.goto(`${BASE}/overview?reset=1&as=specialist&guide=1`);
+await page.goto(`${BASE}/sign-in?reset=1&as=specialist&guide=1`);
 
 const guide = () => page.evaluate(() => {
   const g = window.__fdicGuide;

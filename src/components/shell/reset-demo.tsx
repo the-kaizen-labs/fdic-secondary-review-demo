@@ -6,7 +6,6 @@ import { RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { personas } from "@/demo/fixtures";
 import { restartWithGuide } from "@/demo/guide/control";
 import { useDemo } from "@/demo/store";
 
@@ -26,14 +25,14 @@ export function ResetDemoButton() {
           open
           onOpenChange={(o) => !o && setOpen(false)}
           title="Reset the demo?"
-          description="This clears every review action, sign-off and batch clear in this browser and restores the seeded closing. You'll start again as the claims specialist, and if the guided walkthrough is on, it starts over at step 1."
+          description="This clears every review action, sign-off and batch clear in this browser and restores the seeded closing. You'll start again at sign-in as the claims specialist, and if the guided walkthrough is on, it starts over at step 1."
           confirmText="Reset demo"
           onConfirm={() => {
             reset();
             setOpen(false);
             toast.success("Demo reset to the seeded closing");
             // With the guided walkthrough on, start it over at step 1; otherwise go to the specialist's home.
-            if (!restartWithGuide()) router.push(personas[0]!.home);
+            if (!restartWithGuide()) router.push("/sign-in");
           }}
           onCancel={() => setOpen(false)}
         />

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FDIC Secondary Review Demo</title>
+<style>
+/* One calm column: a dark masthead with the two ways in, then the chapters as direct starting points. */
+:root {
+  --bg: #ffffff; --surface: #ffffff; --soft: #f4f4f4; --fg: #161616; --muted: #646464; --line: #e0e0e0;
+  --ink: #161616; --accent: #fc6242;
+  --font: "Suisse Int'l", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Suisse Int'l Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111111; --surface: #181818; --soft: #202020; --fg: #f2f2f2; --muted: #a8a8a8; --line: #2e2e2e; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111111; --surface: #181818; --soft: #202020; --fg: #f2f2f2; --muted: #a8a8a8; --line: #2e2e2e; color-scheme: dark }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); letter-spacing: -0.005em; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { background: var(--ink); color: #fff; border-top: 3px solid var(--accent); }
+.band .wrap { padding-block: 32px 28px; }
+.eyebrow { font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #bdbdbd; margin: 0; }
+h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; margin: 10px 0 10px; text-wrap: balance; }
+.band p { margin: 0; max-width: 64ch; color: #e6e6e6; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.start { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; font: 400 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+.primary { background: var(--accent); color: #161616; }
+.secondary { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #6b6b6b; }
+.start:hover { filter: brightness(1.08); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { margin-top: 14px !important; font-size: 14px; color: #bdbdbd !important; max-width: 70ch; }
+main.wrap { padding-block: 28px 48px; display: grid; gap: 28px; }
+h2 { font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.list { border: 1px solid var(--line); background: var(--surface); }
+.row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 14px 16px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--soft); }
+.num { font: 400 13px/1.5 var(--mono); color: var(--muted); }
+.row b { font-weight: 500; }
+.row span.sub { display: block; color: var(--muted); font-size: 14px; }
+.who { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.note { color: var(--muted); font-size: 14px; max-width: 72ch; margin: 0; }
+@media (max-width: 560px) { h1 { font-size: 28px; } .row { grid-template-columns: 2rem minmax(0, 1fr); } .who { grid-column: 2; white-space: normal; } }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p class="eyebrow">Kaizen Labs · Prototype · Synthetic data</p>
+  <h1>FDIC Deposit Insurance Determination · Secondary Review</h1>
+  <p>A familiar work queue for the secondary review of a large bank closing. A deterministic engine recomputes every owner group under 12 CFR Part 330, agents review the exceptions that carry documents, and risk-based thresholds send the ambiguous and higher-risk accounts to people.</p>
+  <div class="actions">
+    <a class="start primary" href="sign-in/?reset=1&amp;as=specialist&amp;guide=1">Start the guided walkthrough</a>
+    <a class="start secondary" href="sign-in/?reset=1&amp;as=specialist&amp;guide=0">Start the demo</a>
+  </div>
+  <p class="hint">It's one demo. The guided walkthrough highlights every click and shows what to say and which FDIC outcome it answers. Turn it on or off anytime with the Guided walkthrough switch in the top bar. Reset demo restores the starting data, and starts the guide over at step 1 while it's on.</p>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>Start at a chapter</h2>
+    <div class="list">
+      <a class="row" href="sign-in/?reset=1&amp;as=specialist&amp;guide=sign-in"><span class="num">01</span><span><b>Sign in for the closing</b><span class="sub">PIV sign-in and the assignment for the Harbor Vale Bank closing</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=closing"><span class="num">02</span><span><b>Start at the closing</b><span class="sub">50,000 accounts, and the 12.9% of owner groups that need a person</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=review-run"><span class="num">03</span><span><b>Agents run the secondary review</b><span class="sub">Five agents, each with one job, replayed from measured runs</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=queue"><span class="num">04</span><span><b>Clear the routine majority</b><span class="sub">One recorded batch with a rationale and a 5% quality sample</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=beneficiaries"><span class="num">05</span><span><b>A beneficiary the bank's data missed</b><span class="sub">SR-101 trust, bank records next to the signed declaration</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=matching"><span class="num">06</span><span><b>One depositor, two customer keys</b><span class="sub">SR-301 aggregation, SR-501 contrast, supervisor sign-off</span></span><span class="who">Specialist, then supervisor</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=fiduciary"><span class="num">07</span><span><b>Escrow and fiduciary pass-through</b><span class="sub">SR-801 coverage recovered, SR-201 held pending and the 7200/22 request</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=trust"><span class="num">08</span><span><b>Why reviewers can trust it</b><span class="sub">Validators, measured runs, the versioned routing policy and the activity log</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=close"><span class="num">09</span><span><b>Where the closing stands</b><span class="sub">The routing summary and the proposed next step</span></span><span class="who">Claims specialist</span></a>
+    </div>
+  </section>
+  <p class="note">Every link starts the demo fresh in this browser. Demo data and guide progress stay in this browser only, and nothing is sent anywhere. All institutions, depositors and documents are synthetic. Agent results are replays of real runs of an open-weight model, and coverage arithmetic is deterministic.</p>
+</main>
+</body>
+</html>

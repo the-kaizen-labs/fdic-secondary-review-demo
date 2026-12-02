@@ -3,13 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { personas } from "@/demo/fixtures";
-
-/** The first persona is who the demo opens as after a reset, so the root goes to their home screen. */
+/** The demo opens on the staff sign-in, a softer start than dropping straight into the closing. */
 export default function HomePage() {
   const router = useRouter();
   useEffect(() => {
-    router.replace(personas[0]!.home);
+    router.replace("/sign-in");
   }, [router]);
   return null;
 }

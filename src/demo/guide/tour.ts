@@ -9,17 +9,52 @@ const DIALOG = "[role=alertdialog], [role=dialog]";
  */
 export const chapters: GuideChapter[] = [
   {
+    id: "sign-in",
+    title: "Sign in for the closing",
+    steps: [
+      {
+        id: "sign-in",
+        path: "/sign-in",
+        go: "/sign-in?reset=1&as=specialist",
+        target: { text: "Sign in with your PIV card", role: "button" },
+        action: "click",
+        title: "Start where a reviewer starts",
+        say: "This is a standalone tool for FDIC staff, not a chatbot. A claims specialist signs in with a PIV card like any other internal system. Sign-in here is a stand-in, so nothing is collected.",
+        tag: { kind: "FDIC outcome", text: "A standalone tool with a UI employees will be familiar with." },
+      },
+      {
+        id: "assignment",
+        path: "/sign-in",
+        go: "/sign-in?welcome=1&as=specialist",
+        target: { css: "[data-demo='assignment']" },
+        action: "look",
+        title: "A bank closed on Friday",
+        say: "Dana Whitfield is a claims specialist. Harbor Vale Bank, a fictional bank, closed on Friday with 50,000 deposit accounts and about $2.1 billion in deposits. The primary pass is done, and her job this weekend is the secondary review before depositors get access to their money.",
+        tag: { kind: "Value", text: "Every hour of secondary review is an hour before the determination is final." },
+      },
+      {
+        id: "open-closing",
+        path: "/sign-in",
+        go: "/sign-in?welcome=1&as=specialist",
+        target: { text: "Open the closing", role: "button" },
+        action: "click",
+        title: "Open the closing",
+        say: "Let's open it.",
+      },
+    ],
+  },
+  {
     id: "closing",
     title: "Start at the closing",
     steps: [
       {
         id: "funnel",
         path: "/overview",
-        go: "/overview?reset=1&as=specialist",
+        go: "/overview?as=specialist",
         target: { css: "[data-demo='funnel']" },
         action: "look",
         title: "50,000 accounts in, and who needs a person",
-        say: "This is a synthetic closing for a large bank. The primary pass has already run. The secondary review recomputes every owner group, and only about one in eight needs a person. The rest are confirmed and routine.",
+        say: "This is the closing overview. The secondary review has recomputed every owner group, and only about one in eight needs a person. The rest are confirmed and routine.",
         tag: { kind: "FDIC outcome", text: "Secondary review. Reduce manual burden by sending people only the groups that need judgment." },
       },
       {
