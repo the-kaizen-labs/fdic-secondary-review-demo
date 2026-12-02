@@ -42,11 +42,17 @@ export function isOn(step: GuideStep) {
   return [...new URLSearchParams(query ?? "")].every(([k, v]) => here.get(k) === v);
 }
 
+/** A step's URL under the current host's base path. Static hosts serve each page as a folder, so add the slash. */
+export const stepUrl = (go: string) => {
+  const [path, query] = go.split("?");
+  return `${basePath()}${path!.endsWith("/") ? path : `${path}/`}${query ? `?${query}` : ""}`;
+};
+
 /** Loads a step's page (with its reset and persona) unless the presenter is already on it. */
 export function openStep(index: number, force = false) {
   const step = guideSteps[Math.max(0, Math.min(index, guideSteps.length - 1))]!;
   if (step.go && (force || !isOn(step))) {
-    window.location.assign(basePath() + step.go);
+    window.location.assign(stepUrl(step.go));
     return true;
   }
   return false;

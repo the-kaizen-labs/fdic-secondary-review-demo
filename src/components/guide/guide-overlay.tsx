@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 
-import { basePath, GUIDE_EVENT, guideSteps, isOn, loadGuide, saveGuide, type GuideSaved } from "@/demo/guide/control";
+import { GUIDE_EVENT, stepUrl, guideSteps, isOn, loadGuide, saveGuide, type GuideSaved } from "@/demo/guide/control";
 import { chapters } from "@/demo/guide/tour";
 import type { GuideStep } from "@/demo/guide/types";
 
@@ -89,7 +89,7 @@ export function GuideOverlay() {
   useEffect(() => {
     const flag = new URLSearchParams(window.location.search).get("guide");
     const s = steps[stateRef.current.index];
-    if (flag && flag !== "1" && flag !== "0" && s?.go && !isOn(s)) window.location.assign(basePath() + s.go);
+    if (flag && flag !== "1" && flag !== "0" && s?.go && !isOn(s)) window.location.assign(stepUrl(s.go));
   }, []);
 
   // The URL can change without a new pathname (another case opens), so check the location a few times a second.
@@ -106,7 +106,7 @@ export function GuideOverlay() {
       const target = steps[Math.max(0, Math.min(index, steps.length - 1))]!;
       update({ ...stateRef.current, on: true, index: steps.indexOf(target) });
       setMenu(false);
-      if (target.go && !isOn(target)) window.location.assign(basePath() + target.go);
+      if (target.go && !isOn(target)) window.location.assign(stepUrl(target.go));
     },
     [update],
   );
