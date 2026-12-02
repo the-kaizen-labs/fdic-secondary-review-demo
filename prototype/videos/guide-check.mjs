@@ -1,0 +1,64 @@
+// Walks every step of the guided walkthrough, clicking what a presenter would click, and fails if any step can't find
+// what it points at. Run after any change to the demo:  node prototype/videos/guide-check.mjs
+import { chromium } from "playwright";
+
+const BASE = process.env.BASE ?? "http://localhost:3100";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: Number(process.env.W ?? 1440), height: Number(process.env.H ?? 900) } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text().slice(0, 200)}`));
+await page.goto(`${BASE}/overview?reset=1&as=specialist&guide=1`);
+
+const guide = () => page.evaluate(() => {
+  const g = window.__fdicGuide;
+  return g ? { index: g.index, total: g.total, id: g.id, action: g.action, onPage: g.onPage, found: g.found } : null;
+});
+const waitFor = async (pred, ms) => {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const g = await guide().catch(() => null);
+    if (g && pred(g)) return g;
+    await page.waitForTimeout(150);
+  }
+  return guide().catch(() => null);
+};
+
+const misses = [];
+let g = await waitFor((x) => x.index === 0, 20000);
+const total = g.total;
+for (let i = 0; i < total; i += 1) {
+  g = await waitFor((x) => x.index === i, 15000);
+  if (!g || g.index !== i) {
+    misses.push(`step ${i + 1}: guide never reached this step (stuck at ${g?.index + 1} ${g?.id})`);
+    break;
+  }
+  g = await waitFor((x) => x.index === i && x.onPage, 2500);
+  if (!g.onPage) await page.evaluate(() => window.__fdicGuide.open());
+  g = await waitFor((x) => x.index === i && x.onPage && x.found, 12000);
+  if (!g.onPage || !g.found) {
+    misses.push(`step ${i + 1} (${g.id}): ${g.onPage ? "target not found" : "wrong page"}`);
+    if (process.env.SHOTS) await page.screenshot({ path: `guide-miss-${i + 1}.png` });
+    await page.evaluate(() => window.__fdicGuide.next());
+    continue;
+  }
+  await page.waitForTimeout(400);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${String(i + 1).padStart(2, "0")}-${g.id}.png` });
+  await page.evaluate(() => window.__fdicGuide.assist?.());
+  await page.waitForTimeout(250);
+  if (g.action === "click") await page.evaluate(() => window.__fdicGuide.clickTarget());
+  else await page.evaluate(() => window.__fdicGuide.next());
+  process.stdout.write(`ok   ${String(i + 1).padStart(2)} ${g.id}\n`);
+}
+// The story's state changes should all be on the record.
+await page.goto(`${BASE}/activity?as=specialist`);
+await page.waitForTimeout(1500);
+const activity = await page.locator("main").innerText();
+for (const want of ["SR-101", "SR-301", "SR-201", "routine"]) if (!activity.includes(want)) misses.push(`activity log has no entry mentioning ${want}`);
+await browser.close();
+if (errors.length) misses.push(...[...new Set(errors)].map((e) => `page error: ${e}`));
+if (misses.length) {
+  console.log(`\n${misses.length} problem(s):\n- ${misses.join("\n- ")}`);
+  process.exit(1);
+}
+console.log(`\nAll ${total} guided steps found their targets.`);

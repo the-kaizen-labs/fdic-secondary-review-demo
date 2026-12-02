@@ -30,6 +30,7 @@ import { usePersona } from "@/demo/store";
 import { navigationFor, type NavItem } from "@/lib/navigation";
 
 import { CommandPalette } from "./command-palette";
+import { GuidedDemoButton } from "./guided-demo";
 import { ResetDemoButton } from "./reset-demo";
 import { RunModeSwitch } from "./run-mode";
 import { TopBarSlot, TopBarSlotsProvider } from "./top-bar-slots";
@@ -98,6 +99,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 ⌘ K
               </Kbd>
             </Button>
+            <GuidedDemoButton />
             <ResetDemoButton />
             <PersonaMenu />
           </header>

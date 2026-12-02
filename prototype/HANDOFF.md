@@ -31,6 +31,16 @@ Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|audi
 
 **Ollama gotcha:** start the model server with `OLLAMA_CONTEXT_LENGTH=16384 ollama serve`. The default 4,096-token window silently truncates the longer trust agreements. The runner now records any output cut off at the token limit as an error.
 
+## Guided walkthrough
+
+Double-click `Start FDIC Guided Demo.command` in this folder. It serves the static build at http://localhost:3400 and opens the demo with the guide on. You can also click **Guided demo** in the top bar at any time, which resets the data and starts from step 1.
+
+The guide spotlights the next thing to click and shows what to say, plus a tag that ties the moment to one of FDIC's five desired outcomes, a 12 CFR 330 rule, a measured result, or the value. It advances when you click the highlighted control. Use Next or the right arrow on look-only steps, Back or the left arrow to go back, the list icon to jump to a chapter, and minimize to hide it while you talk. `?guide=<chapter id>` opens a chapter directly, and `?guide=0` turns it off.
+
+There are 45 steps in 8 chapters, in `src/demo/guide/tour.ts`. They are start at the closing, agents run the secondary review, clear the routine majority, a beneficiary the bank's data missed (SR-101), one depositor with two customer keys (SR-301, SR-501 and the supervisor sign-off), escrow and fiduciary pass-through (SR-801, SR-201), why reviewers can trust it, and where the closing stands.
+
+After any change to the demo, run `node prototype/videos/guide-check.mjs` (it clicks through every step and checks the activity log) and `node prototype/videos/guide-mouse-check.mjs` (real mouse clicks inside dialogs).
+
 ## Personas
 | Persona | Role | Lands on | Can |
 | --- | --- | --- | --- |

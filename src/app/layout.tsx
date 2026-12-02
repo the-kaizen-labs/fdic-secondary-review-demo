@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { DemoProvider } from "@/components/demo/demo-provider";
+import { GuideOverlay } from "@/components/guide/guide-overlay";
 import { ThemeProvider } from "@/components/shell/theme-provider";
 import { demo } from "@/demo/config";
 
@@ -18,7 +19,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-surface-primary text-text-primary antialiased">
         <ThemeProvider>
-          <DemoProvider>{children}</DemoProvider>
+          <DemoProvider>
+            {children}
+            <GuideOverlay />
+          </DemoProvider>
         </ThemeProvider>
       </body>
     </html>
