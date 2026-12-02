@@ -69,7 +69,7 @@ if [[ "$1" == "--kaizen" ]]; then
   rm -rf "$KSITE"; mkdir -p "$KSITE"; cp -R "$ROOT/.next-kaizen/." "$KSITE/"
   git add -A "$KSITE"
   if git diff --cached --quiet; then echo "Kaizen site: no changes."; else
-    git commit -qm "FDIC demo site: update the clickable demo under /app ($BUILD)"
+    git -c user.name="$A" -c user.email="$E" commit -qm "FDIC demo site: update the clickable demo under /app ($BUILD)"
     git push -q -u origin fdic-clickable-demo
     echo "Kaizen branch pushed: fdic-clickable-demo. The site updates when its pull request merges."
   fi

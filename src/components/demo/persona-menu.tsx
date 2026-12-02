@@ -15,28 +15,20 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@the-kaizen-labs/taproot/uds";
-import { Monitor, Moon, MousePointerClick, RotateCcw, Sun } from "lucide-react";
+import { MousePointerClick, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 
 import { useGuideOn } from "@/components/guide/guide-switch";
 import { personas } from "@/demo/fixtures";
 import { restartWithGuide, setGuideOn } from "@/demo/guide/control";
 import { useDemo, usePersona } from "@/demo/store";
 
-const THEMES = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
-] as const;
-
-/** Stands in for an account menu: switch the persona the demo is viewed as, the theme, or reset the data. */
+/** Stands in for an account menu: switch the persona the demo is viewed as, turn the guide on or off, or reset the data. */
 export function PersonaMenu() {
   const router = useRouter();
   const persona = usePersona();
   const setPersona = useDemo((state) => state.setPersona);
   const reset = useDemo((state) => state.reset);
-  const { theme, setTheme } = useTheme();
   const guideOn = useGuideOn();
   return (
     <DropdownMenu>
@@ -84,16 +76,6 @@ export function PersonaMenu() {
               <span className="truncate">
                 {item.name} <span className="text-on-surface-primary-subtle">· {item.title}</span>
               </span>
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
-          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-          {THEMES.map(({ value, label, icon: Icon }) => (
-            <DropdownMenuRadioItem key={value} value={value} closeOnClick>
-              <Icon className="size-4" aria-hidden="true" />
-              {label}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>

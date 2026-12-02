@@ -2,7 +2,7 @@
 
 A Kaizen Labs demo prototype for FDIC's Division of Resolutions and Receiverships. It shows a secondary review workbench for a large-bank closing: a rules engine recomputes every owner group under 12 CFR Part 330, agents review the exceptions that carry documents, and a versioned routing policy sends higher-risk and ambiguous cases to a specialist, supervisor or counsel. It includes an optional guided walkthrough (49 steps) for presenters.
 
-All data is synthetic. Harbor Vale Bank is fictional, there is no FDIC seal or logo, and the app connects to nothing outside the browser.
+The app is light only, so a dark-mode browser sees the same FDIC-styled screens. All data is synthetic. Harbor Vale Bank is fictional, there is no FDIC seal or logo, and the app connects to nothing outside the browser.
 
 ## Hosting it
 
@@ -45,6 +45,7 @@ node guide-check.mjs                          # clicks all 49 guided steps (BASE
 node guide-controls-check.mjs                 # guide switch, resume, Reset demo
 node guide-mouse-check.mjs                    # real mouse clicks inside dialogs
 node guide-fit-check.mjs                      # guide card stays on screen, including short screens
+node dark-mode-check.mjs "$TMPDIR"           # the app stays light for dark-mode visitors
 ```
 
 ## More

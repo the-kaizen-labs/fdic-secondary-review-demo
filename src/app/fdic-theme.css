@@ -5,6 +5,7 @@
  * Look and feel only: no FDIC seal or logo, and the "Kaizen prototype · synthetic data" label stays on every screen.
  */
 :root {
+  color-scheme: light;
   --fdic-dark-blue: #003256;
   --fdic-med-blue: #0d6191;
   --fdic-med-blue-darker: #0c5a88;
