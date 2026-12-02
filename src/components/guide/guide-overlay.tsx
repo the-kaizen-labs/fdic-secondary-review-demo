@@ -193,7 +193,12 @@ export function GuideOverlay() {
       found: Boolean(onPage && rect),
       next,
       open: () => goTo(state.index),
-      clickTarget: () => targetRef.current?.click(),
+      clickTarget: () => {
+        // A highlighted region (a table cell, say) is clicked through its first control, as a presenter would.
+        const t = targetRef.current;
+        const control = t?.matches("button, a, [role=button], [role=tab], [role=menuitemradio]") ? t : t?.querySelector<HTMLElement>("button, a");
+        (control ?? t)?.click();
+      },
       assist: () => step && runAssist(step),
     };
   }, [state, step, onPage, rect, next, goTo]);

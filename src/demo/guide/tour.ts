@@ -212,10 +212,10 @@ export const chapters: GuideChapter[] = [
         id: "sr101-cite",
         path: "/case?id=SR-101",
         go: "/case?id=SR-101&as=specialist",
-        target: { text: "Beneficiary · T-17 line 4", role: "button" },
+        target: { css: "[data-demo='recon-cite']" },
         action: "click",
         title: "Open the signed line",
-        say: "Click the citation to open the document at that line.",
+        say: "Click \"Beneficiary · T-17 line 4\" in Maya Bell's row, under Signed evidence. It opens the trust declaration at the line that names her.",
       },
       {
         id: "sr101-line",

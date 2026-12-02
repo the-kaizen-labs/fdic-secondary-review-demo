@@ -273,14 +273,17 @@ export function ReviewSummary({ view, onCite }: { view: CaseViewModel; onCite: (
                         <span className="font-medium">No join row</span>
                       )}
                     </span>
-                    <span className="min-w-0 text-xs">
+                    <span
+                      className="min-w-0 space-y-1 text-xs"
+                      data-demo={r.status !== "match" && r.status !== "bank-only" && r.evidence.length ? "recon-cite" : undefined}
+                    >
                       {r.evidence.length ? (
                         r.evidence.slice(0, 3).map((h, i) => (
                           <button
                             key={i}
                             type="button"
                             onClick={() => onCite(h.doc, h.line)}
-                            className="block text-left underline underline-offset-2 hover:no-underline"
+                            className="-mx-1 block rounded px-1 py-0.5 text-left underline underline-offset-2 hover:bg-surface-secondary hover:no-underline"
                           >
                             {ROLE_LABEL[h.role] ?? h.role} · {h.doc.replace(/_/g, " ").slice(0, 38)} line {h.line}
                           </button>
