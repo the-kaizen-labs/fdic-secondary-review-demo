@@ -95,17 +95,17 @@ function SignIn() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold">{demo.institution}</p>
-                  <p className="text-sm text-on-surface-primary-subtle">Closed {new Date(`${demo.closing}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>
+                  <p className="text-sm text-on-surface-primary-subtle">Larger covered institution · failed {new Date(`${demo.closing}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>
                 </div>
                 <Badge variant="accent1">Secondary review open</Badge>
               </div>
               <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
                 <div>
-                  <dt className="text-xs text-on-surface-primary-subtle">Deposit accounts</dt>
+                  <dt className="text-xs text-on-surface-primary-subtle">Accounts in this sample</dt>
                   <dd className="font-semibold tabular-nums">50,000</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-on-surface-primary-subtle">Closing total</dt>
+                  <dt className="text-xs text-on-surface-primary-subtle">Sample deposits</dt>
                   <dd className="font-semibold tabular-nums">{formatCents(210953205370).replace(/\.\d+$/, "")}</dd>
                 </div>
                 <div>
@@ -114,8 +114,12 @@ function SignIn() {
                 </div>
               </dl>
               <p className="mt-4 text-sm">
-                The primary pass has proposed insured and uninsured amounts for every depositor. Your job this weekend is the
-                secondary review before the determination is final.
+                The FDIC&apos;s primary pass has proposed each depositor&apos;s insured and uninsured amounts. Your secondary review
+                confirms them, so held funds are released and insured deposits are paid correctly.
+              </p>
+              <p className="mt-2 text-xs text-on-surface-primary-subtle">
+                Synthetic demo sample. A larger covered institution under the proposed rule has at least $2 billion in deposits and
+                two million deposit accounts.
               </p>
             </div>
             <Button className="mt-6 w-full" nativeButton={false} render={<Link href="/overview" />}>

@@ -139,7 +139,7 @@ export default function OverviewPage() {
         <section className="space-y-3">
           <h2 className="text-sm font-semibold">From closing extract to the reviews that need a person</h2>
           <div data-demo="funnel" className="grid items-stretch gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
-            <Tile href="/queue" label="Deposit accounts" value={t.accounts.toLocaleString()} sub="Appendix C rows in the closing extract" />
+            <Tile href="/queue" label="Deposit accounts" value={t.accounts.toLocaleString()} sub="Appendix C rows in this synthetic sample" />
             {arrow}
             <Tile href="/queue" label="Owner groups" value={t.groups.toLocaleString()} sub="Aggregated by owner and ownership capacity" />
             {arrow}
@@ -160,7 +160,7 @@ export default function OverviewPage() {
           <p className="text-xs text-on-surface-primary-subtle">
             FDIC&apos;s scenario: mapping and ingestion for an institution of about 16 million accounts takes 14 to 16 hours, and
             secondary review of the exceptions can take substantially longer. This workbench targets that secondary review. This
-            closing is a 50,000-account synthetic extract.
+            demo uses a 50,000-account synthetic sample from the closing of a fictional larger covered institution.
           </p>
         </section>
 

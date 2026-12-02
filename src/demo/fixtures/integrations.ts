@@ -15,7 +15,7 @@ export const integrations: Integration[] = [
     owner: "Failed institution / FDIC",
     purpose: "Deposit, customer, join and pass-through records with control counts",
     status: "mocked",
-    note: "Harbor Vale Bank is fictional. 50,000 synthetic accounts; field names follow NPR RIN 3064-AG35, a proposal.",
+    note: "Harbor Vale Bank is a fictional larger covered institution. A 50,000-account synthetic sample; field names follow NPR RIN 3064-AG35, a proposal.",
   },
   {
     id: "evidence-intake",

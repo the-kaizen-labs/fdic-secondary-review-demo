@@ -17,7 +17,7 @@ export const PART330 = [
   "330.11 business",
   "330.14 employee benefit plan",
   "330.15 government",
-  "330.12 retirement",
+  "330.14(b)(2) certain retirement",
   "undetermined",
 ] as const;
 export const DP_OWNERSHIP = ["SGL", "JNT", "REV", "IRR", "BUS", "EBP", "CRA", "GOV1", "GOV2", "GOV3", "ANC", "DIT"] as const;
