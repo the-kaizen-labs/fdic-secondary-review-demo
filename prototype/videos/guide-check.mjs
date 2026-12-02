@@ -8,7 +8,15 @@ const page = await browser.newPage({ viewport: { width: Number(process.env.W ?? 
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text().slice(0, 200)}`));
-await page.goto(`${BASE}/sign-in?reset=1&as=specialist&guide=1`);
+// Behind the Kaizen site's password gate: unlock once, then the cookie covers the rest.
+if (process.env.PASSWORD) {
+  await page.goto(`${BASE}/`);
+  await page.locator("input[name=password]").fill(process.env.PASSWORD);
+  await page.locator("button[type=submit]").click();
+  await page.waitForLoadState("networkidle");
+  errors.length = 0; // the password page itself answers 401 before unlock
+}
+await page.goto(`${BASE}/sign-in/?reset=1&as=specialist&guide=1`);
 
 const guide = () => page.evaluate(() => {
   const g = window.__fdicGuide;

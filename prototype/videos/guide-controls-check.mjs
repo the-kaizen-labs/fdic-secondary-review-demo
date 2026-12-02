@@ -12,7 +12,13 @@ const card = () => p.locator('section[aria-label="Guided walkthrough"]');
 const g = () => p.evaluate(() => window.__fdicGuide ? { i: window.__fdicGuide.index, id: window.__fdicGuide.id } : null);
 const settle = (ms = 1500) => p.waitForTimeout(ms);
 
-await p.goto(`${B}/overview?reset=1&as=specialist&guide=0`); await settle();
+if (process.env.PASSWORD) {
+  await p.goto(`${B}/`);
+  await p.locator("input[name=password]").fill(process.env.PASSWORD);
+  await p.locator("button[type=submit]").click();
+  await p.waitForLoadState("networkidle");
+}
+await p.goto(`${B}/overview/?reset=1&as=specialist&guide=0`); await settle();
 expect((await sw().getAttribute("aria-checked")) === "false" && !(await card().count()), "unguided start: switch Off, no guide");
 
 await sw().click(); await settle();

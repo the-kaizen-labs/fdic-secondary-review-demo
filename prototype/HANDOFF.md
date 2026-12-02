@@ -31,13 +31,21 @@ Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|audi
 
 **Ollama gotcha:** start the model server with `OLLAMA_CONTEXT_LENGTH=16384 ollama serve`. The default 4,096-token window silently truncates the longer trust agreements. The runner now records any output cut off at the token limit as an error.
 
+## Hosted copies
+
+One build, three places. `prototype/hosting/deploy.sh` rebuilds the static site and updates local and GitHub Pages together. `deploy.sh --kaizen` also refreshes the Kaizen site's pull request branch.
+
+- **Local.** http://localhost:3400/ is the start page. The two `Start FDIC ... .command` launchers serve it.
+- **GitHub (private).** https://refactored-adventure-zqy8gq4.pages.github.io/ is private GitHub Pages for the repo `the-kaizen-labs/fdic-secondary-review-demo`, so only signed-in members of the Kaizen GitHub org can open it. Open tabs move to a new deploy on their own (`version-watch.tsx`).
+- **Kaizen site.** https://fdic-deposit-insurance-demo.kaizenlabs.com/app/ sits behind the same password as the video, once the kaizendocs pull request on branch `fdic-clickable-demo` merges. The video page links to it.
+
 ## Guided walkthrough
 
 Double-click `Start FDIC Guided Demo.command` in this folder. It serves the static build at http://localhost:3400 and opens the demo with the guide on. `Start FDIC Demo.command` opens the same demo with the guide off. Like the VA demo, the **Guided walkthrough** On/Off switch in the top bar (also in the avatar menu) turns the guide on or off at any time and resumes where it left off. **Reset demo** restores the seeded data, and while the guide is on it also starts the guide over at step 1.
 
 The guide spotlights the next thing to click and shows what to say, plus a tag that ties the moment to one of FDIC's five desired outcomes, a 12 CFR 330 rule, a measured result, or the value. It advances when you click the highlighted control. Use Next or the right arrow on look-only steps, Back or the left arrow to go back, the list icon to jump to a chapter, and minimize to hide it while you talk. `?guide=<chapter id>` opens a chapter directly, and `?guide=0` turns it off.
 
-There are 45 steps in 8 chapters, in `src/demo/guide/tour.ts`. They are start at the closing, agents run the secondary review, clear the routine majority, a beneficiary the bank's data missed (SR-101), one depositor with two customer keys (SR-301, SR-501 and the supervisor sign-off), escrow and fiduciary pass-through (SR-801, SR-201), why reviewers can trust it, and where the closing stands.
+There are 48 steps in 9 chapters, starting on a stand-in PIV staff sign-in and the closing assignment, in `src/demo/guide/tour.ts`. They are start at the closing, agents run the secondary review, clear the routine majority, a beneficiary the bank's data missed (SR-101), one depositor with two customer keys (SR-301, SR-501 and the supervisor sign-off), escrow and fiduciary pass-through (SR-801, SR-201), why reviewers can trust it, and where the closing stands.
 
 After any change to the demo, run `node prototype/videos/guide-check.mjs` (it clicks through every step and checks the activity log) `node prototype/videos/guide-mouse-check.mjs` (real mouse clicks inside dialogs) and `node prototype/videos/guide-controls-check.mjs` (the switch, resume and reset).
 
