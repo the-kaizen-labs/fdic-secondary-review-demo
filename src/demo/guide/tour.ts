@@ -131,6 +131,16 @@ export const chapters: GuideChapter[] = [
         tag: { kind: "Value", text: "Reviewers start from a worksheet, flags and cited evidence instead of a raw extract." },
       },
       {
+        id: "escalations",
+        path: "/review-run",
+        go: "/review-run?as=specialist",
+        target: { css: "[data-demo='counters']" },
+        action: "look",
+        title: "8 to a supervisor, 2 to counsel",
+        say: "The agents don't decide who reviews what. FDIC's policy does. When the run finishes, 8 cases crossed the supervisor threshold, a $50,000 difference, a large hold or a depositor merge, and 2 need a lawyer's reading of the trust or POD document. Every one arrives with the agents' findings and cited lines.",
+        tag: { kind: "FDIC outcome", text: "Flag higher-risk, ambiguous or more complex accounts for human review." },
+      },
+      {
         id: "to-queue",
         path: "/review-run",
         go: "/review-run?as=specialist",
