@@ -7,3 +7,4 @@
 @source "../**/*.{ts,tsx}";
 
 @import "@the-kaizen-labs/taproot/uds/styles.css";
+@import "./fdic-theme.css";

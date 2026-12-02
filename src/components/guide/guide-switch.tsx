@@ -33,7 +33,7 @@ export function GuideSwitch() {
     >
       <MousePointerClick className="size-4" aria-hidden="true" />
       <span className="max-md:hidden">Guided walkthrough</span>
-      <span aria-hidden="true" className="relative inline-block h-4 w-7 rounded-full transition-colors" style={{ background: on ? "#FC6242" : "rgba(128,128,128,0.35)" }}>
+      <span aria-hidden="true" className="relative inline-block h-4 w-7 rounded-full transition-colors" style={{ background: on ? "#003256" : "rgba(128,128,128,0.35)" }}>
         <span className="absolute top-0.5 size-3 rounded-full bg-white shadow transition-all" style={{ left: on ? 14 : 2 }} />
       </span>
       <span className="w-6 text-left font-semibold">{on ? "On" : "Off"}</span>

@@ -37,12 +37,12 @@ function SignIn() {
   const first = persona.name.split(" ")[0];
   return (
     <div className="flex min-h-screen flex-col bg-surface-secondary">
-      <header className="flex items-center justify-between gap-3 border-b border-stroke-default bg-surface-primary px-6 py-3">
+      <header className="flex items-center justify-between gap-3 border-b-2 border-[#c0ae6a] bg-[#003256] px-6 py-3 text-[#fff]">
         <div className="flex min-w-0 items-center gap-3">
-          <Landmark className="size-5 shrink-0" aria-hidden="true" />
+          <Landmark className="size-5 shrink-0 text-[#fff]" aria-hidden="true" />
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{demo.appName}</p>
-            <p className="truncate text-xs text-on-surface-primary-subtle">
+            <p className="truncate text-sm font-semibold text-[#fff]">{demo.appName}</p>
+            <p className="truncate text-xs text-[#cfdfe9]">
               {demo.subtitle} · {demo.customer}
             </p>
           </div>
@@ -51,7 +51,9 @@ function SignIn() {
           <Badge variant="neutral" className="max-sm:hidden">
             {demo.tag}
           </Badge>
-          <GuideSwitch />
+          <div className="rounded-md bg-surface-primary text-on-surface-primary-default">
+            <GuideSwitch />
+          </div>
         </div>
       </header>
 

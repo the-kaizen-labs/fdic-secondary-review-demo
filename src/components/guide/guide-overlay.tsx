@@ -29,8 +29,10 @@ function runAssist(step: GuideStep) {
 }
 
 const steps = guideSteps;
-const TAG_COLOR: Record<string, string> = { "FDIC outcome": "#0b4f8a", Value: "#1f7a3a", "12 CFR 330": "#6b4fa3", Measured: "#b4471f" };
-const ACCENT = "#FC6242";
+// FDIC palette from fdic.gov: dark blue, medium blue, gold, teal and purple.
+const TAG_COLOR: Record<string, string> = { "FDIC outcome": "#003256", Value: "#00706c", "12 CFR 330": "#79579f", Measured: "#6b5f35" };
+const ACCENT = "#c0ae6a";
+const INK = "#003256";
 
 /**
  * The guided walkthrough. Turn it on with ?guide=1 (or ?guide=<chapter id>) and off with ?guide=0. It spotlights the
@@ -215,7 +217,7 @@ export function GuideOverlay() {
 
   const font = "inherit";
   const iconBtn: CSSProperties = { background: "transparent", border: 0, color: "#fff", padding: 4, borderRadius: 4, cursor: "pointer", display: "flex" };
-  const navBtn: CSSProperties = { background: "transparent", border: 0, padding: "4px 8px", borderRadius: 4, cursor: "pointer", display: "flex", alignItems: "center", gap: 4, font: `14px ${font}`, color: "#161616" };
+  const navBtn: CSSProperties = { background: "transparent", border: 0, padding: "4px 8px", borderRadius: 4, cursor: "pointer", display: "flex", alignItems: "center", gap: 4, font: `14px ${font}`, color: "#1b1b1b" };
 
   if (state.min) {
     return createPortal(
@@ -223,7 +225,7 @@ export function GuideOverlay() {
         data-guide-ui
         type="button"
         onClick={() => update({ ...state, min: false })}
-        style={{ position: "fixed", right: 16, bottom: 16, zIndex: 10000, pointerEvents: "auto", background: "#161616", color: "#fff", border: 0, borderRadius: 999, padding: "8px 16px", font: `600 14px ${font}`, boxShadow: "0 8px 24px rgba(0,0,0,.25)", cursor: "pointer" }}
+        style={{ position: "fixed", right: 16, bottom: 16, zIndex: 10000, pointerEvents: "auto", background: INK, color: "#fff", border: 0, borderRadius: 999, padding: "8px 16px", font: `600 14px ${font}`, boxShadow: "0 8px 24px rgba(0,0,0,.25)", cursor: "pointer" }}
       >
         Guide · step {state.index + 1} of {steps.length}
       </button>,
@@ -237,7 +239,7 @@ export function GuideOverlay() {
         (() => {
           const pad = 6;
           const box = { left: shown.left - pad, top: shown.top - pad, right: shown.right + pad, bottom: shown.bottom + pad };
-          const dim: CSSProperties = { position: "fixed", zIndex: 9997, pointerEvents: "none", background: "rgba(16, 16, 16, 0.5)" };
+          const dim: CSSProperties = { position: "fixed", zIndex: 9997, pointerEvents: "none", background: "rgba(0, 30, 52, 0.5)" };
           return (
             <>
               <div aria-hidden style={{ ...dim, left: 0, top: 0, right: 0, height: Math.max(0, box.top) }} />
@@ -246,7 +248,7 @@ export function GuideOverlay() {
               <div aria-hidden style={{ ...dim, left: box.right, top: box.top, right: 0, height: box.bottom - box.top }} />
               <div
                 aria-hidden
-                style={{ position: "fixed", zIndex: 9998, pointerEvents: "none", borderRadius: 8, left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top, boxShadow: `0 0 0 3px ${ACCENT}` }}
+                style={{ position: "fixed", zIndex: 9998, pointerEvents: "none", borderRadius: 8, left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top, boxShadow: `0 0 0 3px ${ACCENT}, 0 0 0 5px ${INK}` }}
               >
                 {step.action === "click" && (
                   <span style={{ position: "absolute", right: -9, top: -9, width: 18, height: 18, borderRadius: 999, background: ACCENT, animation: "fdic-guide-ping 1.2s cubic-bezier(0,0,.2,1) infinite" }} />
@@ -258,9 +260,9 @@ export function GuideOverlay() {
       <style>{"@keyframes fdic-guide-ping{75%,100%{transform:scale(2);opacity:0}}"}</style>
       <section
         aria-label="Guided walkthrough"
-        style={{ position: "fixed", zIndex: 10000, pointerEvents: "auto", left: card.left, top: card.top, width: 400, background: "#fff", color: "#161616", borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,.35)", border: "1px solid rgba(0,0,0,.1)", font: `15px/1.45 ${font}`, textAlign: "left" }}
+        style={{ position: "fixed", zIndex: 10000, pointerEvents: "auto", left: card.left, top: card.top, width: 400, background: "#fff", color: "#1b1b1b", borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,.35)", border: "1px solid rgba(0,0,0,.1)", font: `15px/1.45 ${font}`, textAlign: "left" }}
       >
-        <header style={{ display: "flex", alignItems: "center", gap: 6, background: "#161616", color: "#fff", padding: "8px 10px 8px 14px", borderTop: `3px solid ${ACCENT}` }}>
+        <header style={{ display: "flex", alignItems: "center", gap: 6, background: INK, color: "#fff", padding: "8px 10px 8px 14px", borderTop: `3px solid ${ACCENT}` }}>
           <p style={{ flex: 1, minWidth: 0, margin: 0, font: `600 11px ${font}`, letterSpacing: ".08em", textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {step.chapter + 1}. {chapter.title}
           </p>
@@ -284,7 +286,7 @@ export function GuideOverlay() {
                 <button
                   type="button"
                   onClick={() => goTo(steps.findIndex((s) => s.chapter === i))}
-                  style={{ width: "100%", textAlign: "left", background: i === step.chapter ? "#f4f4f4" : "transparent", border: 0, padding: "8px 16px", font: `${i === step.chapter ? 600 : 400} 14px ${font}`, color: "#161616", cursor: "pointer" }}
+                  style={{ width: "100%", textAlign: "left", background: i === step.chapter ? "#f4f4f4" : "transparent", border: 0, padding: "8px 16px", font: `${i === step.chapter ? 600 : 400} 14px ${font}`, color: "#1b1b1b", cursor: "pointer" }}
                 >
                   {i + 1}. {c.title}
                 </button>
@@ -304,11 +306,11 @@ export function GuideOverlay() {
               </p>
             )}
             {!onPage && step.go ? (
-              <button type="button" onClick={() => goTo(state.index)} style={{ background: "#161616", color: "#fff", border: 0, borderRadius: 6, padding: "8px 12px", font: `600 14px ${font}`, cursor: "pointer" }}>
+              <button type="button" onClick={() => goTo(state.index)} style={{ background: INK, color: "#fff", border: 0, borderRadius: 6, padding: "8px 12px", font: `600 14px ${font}`, cursor: "pointer" }}>
                 Open this screen
               </button>
             ) : step.action === "click" ? (
-              <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, font: `600 13.5px ${font}`, color: "#c2410c" }}>
+              <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, font: `600 13.5px ${font}`, color: "#0d6191" }}>
                 <MousePointerClick size={16} /> {shown ? "Click the highlighted control to continue." : "Scroll or wait for the highlighted control."}
               </p>
             ) : null}
@@ -316,7 +318,7 @@ export function GuideOverlay() {
               <button
                 type="button"
                 onClick={() => runAssist(step)}
-                style={{ justifySelf: "start", background: "#fff", color: "#161616", border: "1px solid #161616", borderRadius: 6, padding: "6px 12px", font: `600 13.5px ${font}`, cursor: "pointer" }}
+                style={{ justifySelf: "start", background: "#fff", color: "#1b1b1b", border: `1px solid ${INK}`, borderRadius: 6, padding: "6px 12px", font: `600 13.5px ${font}`, cursor: "pointer" }}
               >
                 {step.assist.label}
               </button>

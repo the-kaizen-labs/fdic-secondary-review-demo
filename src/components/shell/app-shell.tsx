@@ -154,14 +154,14 @@ function AppSidebar({ brand, pages, toggleRef, expandRef }: { brand: string; pag
   const iconOnly = !isMobile && state === "collapsed";
   return (
     <Sidebar variant="sidebar" collapsible="icon">
-      <SidebarHeader className="h-13 flex-row items-center gap-1 border-b border-stroke-default px-2 py-0">
+      <SidebarHeader className="h-13 flex-row items-center gap-1 border-b-2 border-[#c0ae6a] bg-[#003256] px-2 py-0 text-[#fff]">
         <Link
           href="/overview"
           aria-label={brand}
           className="flex min-w-0 flex-1 flex-col px-2 leading-tight group-data-[collapsible=icon]:hidden"
         >
-          <span className="truncate text-xs font-semibold">{brand}</span>
-          <span className="truncate text-xs text-on-surface-primary-subtle">{demo.subtitle}</span>
+          <span className="truncate text-xs font-semibold text-[#fff]">{brand}</span>
+          <span className="truncate text-xs text-[#cfdfe9]">{demo.subtitle}</span>
         </Link>
         <Tooltip>
           <TooltipTrigger
@@ -169,7 +169,7 @@ function AppSidebar({ brand, pages, toggleRef, expandRef }: { brand: string; pag
               <Button
                 variant="tertiary"
                 size="icon"
-                className="hidden size-8 shrink-0 group-data-[collapsible=icon]:inline-flex"
+                className="hidden size-8 shrink-0 text-[#fff] hover:bg-[#ffffff1a] hover:text-[#fff] group-data-[collapsible=icon]:inline-flex"
                 ref={expandRef}
                 aria-label="Expand navigation"
                 onClick={(event) => {
