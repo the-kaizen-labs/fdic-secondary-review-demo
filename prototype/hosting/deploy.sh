@@ -59,8 +59,9 @@ echo "GitHub Pages pushed. GitHub rebuilds the site in about a minute."
 # 3. Kaizen site (kaizendocs pull request).
 if [[ "$1" == "--kaizen" ]]; then
   cd "$KAIZENDOCS"
-  git fetch -q origin
+  git fetch -q origin main
   if git ls-remote --exit-code --heads origin fdic-clickable-demo >/dev/null; then
+    git fetch -q origin fdic-clickable-demo:refs/remotes/origin/fdic-clickable-demo
     git checkout -q -B fdic-clickable-demo origin/fdic-clickable-demo
   else
     git checkout -q -B fdic-clickable-demo origin/main
