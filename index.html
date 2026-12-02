@@ -6,40 +6,42 @@
 <meta name="robots" content="noindex, nofollow">
 <title>FDIC Secondary Review Demo</title>
 <style>
-/* One calm column: a dark masthead with the two ways in, then the chapters as direct starting points. */
+/* One calm column: an FDIC dark-blue masthead with the two ways in, then the chapters as direct starting points.
+   Palette and type follow fdic.gov (dark blue #003256, gold #c0ae6a, Merriweather titles, Source Sans text). */
 :root {
-  --bg: #ffffff; --surface: #ffffff; --soft: #f4f4f4; --fg: #161616; --muted: #646464; --line: #e0e0e0;
-  --ink: #161616; --accent: #fc6242;
-  --font: "Suisse Int'l", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "Suisse Int'l Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --bg: #f9f7f3; --surface: #ffffff; --soft: #f2efe1; --fg: #1b1b1b; --muted: #565c65; --line: #dcd8cc;
+  --ink: #003256; --accent: #c0ae6a; --link: #0d6191; --heading: #003256;
+  --font: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Merriweather, Georgia, Cambria, "Times New Roman", serif;
+  --mono: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #111111; --surface: #181818; --soft: #202020; --fg: #f2f2f2; --muted: #a8a8a8; --line: #2e2e2e; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #111111; --surface: #181818; --soft: #202020; --fg: #f2f2f2; --muted: #a8a8a8; --line: #2e2e2e; color-scheme: dark }
+  --bg: #0f1a24; --surface: #15222e; --soft: #1c2b38; --fg: #eef1f5; --muted: #a9b2bf; --line: #2a3a4a; --link: #9ec0d3; --heading: #cfdfe9; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0f1a24; --surface: #15222e; --soft: #1c2b38; --fg: #eef1f5; --muted: #a9b2bf; --line: #2a3a4a; --link: #9ec0d3; --heading: #cfdfe9; color-scheme: dark }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); letter-spacing: -0.005em; }
 .wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.band { background: var(--ink); color: #fff; border-top: 3px solid var(--accent); }
+.band { background: var(--ink); color: #fff; border-bottom: 3px solid var(--accent); }
 .band .wrap { padding-block: 32px 28px; }
-.eyebrow { font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #bdbdbd; margin: 0; }
-h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; margin: 10px 0 10px; text-wrap: balance; }
-.band p { margin: 0; max-width: 64ch; color: #e6e6e6; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-family: var(--serif); font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; margin: 10px 0 10px; text-wrap: balance; }
+.band p { margin: 0; max-width: 64ch; color: #e7eff4; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.start { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; font: 400 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
-.primary { background: var(--accent); color: #161616; }
-.secondary { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #6b6b6b; }
+.start { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font: 700 16px/1 var(--font); text-decoration: none; border-radius: 4px; }
+.primary { background: var(--accent); color: var(--ink); }
+.secondary { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #cfdfe9; }
 .start:hover { filter: brightness(1.08); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.hint { margin-top: 14px !important; font-size: 14px; color: #bdbdbd !important; max-width: 70ch; }
+.hint { margin-top: 14px !important; font-size: 15px; color: #cfdfe9 !important; max-width: 70ch; }
 main.wrap { padding-block: 28px 48px; display: grid; gap: 28px; }
-h2 { font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-.list { border: 1px solid var(--line); background: var(--surface); }
+h2 { font: 700 20px/1.3 var(--serif); color: var(--heading); margin: 0 0 12px; }
+.list { border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 14px 16px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
 .row:first-child { border-top: 0; }
 .row:hover { background: var(--soft); }
-.num { font: 400 13px/1.5 var(--mono); color: var(--muted); }
-.row b { font-weight: 500; }
+.num { font: 700 14px/1.5 var(--font); color: #7f7141; }
+.row b { font-weight: 700; color: var(--link); }
 .row span.sub { display: block; color: var(--muted); font-size: 14px; }
 .who { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .note { color: var(--muted); font-size: 14px; max-width: 72ch; margin: 0; }
@@ -62,7 +64,7 @@ h2 { font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: upperc
     <h2>Start at a chapter</h2>
     <div class="list">
       <a class="row" href="sign-in/?reset=1&amp;as=specialist&amp;guide=sign-in"><span class="num">01</span><span><b>Sign in for the closing</b><span class="sub">PIV sign-in and the assignment for the Harbor Vale Bank closing</span></span><span class="who">Claims specialist</span></a>
-      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=closing"><span class="num">02</span><span><b>Start at the closing</b><span class="sub">50,000 accounts, and the 12.9% of owner groups that need a person</span></span><span class="who">Claims specialist</span></a>
+      <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=closing"><span class="num">02</span><span><b>Start at the closing</b><span class="sub">50,000 sample accounts, and the 12.9% of owner groups that need a person</span></span><span class="who">Claims specialist</span></a>
       <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=review-run"><span class="num">03</span><span><b>Agents run the secondary review</b><span class="sub">Five agents, each with one job, replayed from measured runs</span></span><span class="who">Claims specialist</span></a>
       <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=queue"><span class="num">04</span><span><b>Clear the routine majority</b><span class="sub">One recorded batch with a rationale and a 5% quality sample</span></span><span class="who">Claims specialist</span></a>
       <a class="row" href="overview/?reset=1&amp;as=specialist&amp;guide=beneficiaries"><span class="num">05</span><span><b>A beneficiary the bank's data missed</b><span class="sub">SR-101 trust, bank records next to the signed declaration</span></span><span class="who">Claims specialist</span></a>
