@@ -48,7 +48,11 @@ export function GuideOverlay() {
     if (flag === "0") initial = { on: false, index: 0 };
     else if (flag) {
       const chapter = chapters.findIndex((c) => c.id === flag);
-      initial = { on: true, index: chapter > 0 ? steps.findIndex((s) => s.chapter === chapter) : flag === "1" && initial.on ? initial.index : 0 };
+      // ?guide=1 resumes a walkthrough in progress, unless the link also resets the data: then it starts over, because a
+      // later step would point at state that no longer exists.
+      const fresh = new URLSearchParams(window.location.search).get("reset") === "1";
+      const resume = flag === "1" && initial.on && !fresh;
+      initial = { on: true, index: chapter > 0 ? steps.findIndex((s) => s.chapter === chapter) : resume ? initial.index : 0 };
     }
     save(initial);
     return initial;

@@ -61,6 +61,13 @@ await p.getByRole("button", { name: /Switch persona/ }).click(); await settle(40
 await p.getByRole("menuitem", { name: /Guided walkthrough: off/ }).click(); await settle(2000);
 expect((await card().count()) === 1 && (await sw().getAttribute("aria-checked")) === "true", "menu item turns the guide on, and the switch follows");
 
+// Opening the guided start link again after moving ahead must start over at step 1 (the link also resets the data).
+await p.goto(`${B}/sign-in/?reset=1&as=specialist&guide=1`); await settle(2000);
+await p.getByRole("button", { name: "Sign in with your PIV card" }).click(); await settle(1800);
+await card().getByRole("button", { name: /Next/ }).click(); await settle(600);
+await p.goto(`${B}/sign-in/?reset=1&as=specialist&guide=1`); await settle(2500);
+expect((await g())?.i === 0, `reopening the guided start link starts over at step 1 (at ${(await g())?.i + 1})`);
+
 await b.close();
 if (fails.length) { console.log(`\n${fails.length} failed`); process.exit(1); }
 console.log("\nGuide switch and reset behave like the VA demo.");
