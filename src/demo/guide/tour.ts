@@ -53,8 +53,8 @@ export const chapters: GuideChapter[] = [
         go: "/overview?as=specialist",
         target: { css: "[data-demo='funnel']" },
         action: "look",
-        title: "50,000 sample accounts, and who needs a person",
-        say: "This is the closing overview. The secondary review has recomputed every owner group, and only about one in eight needs a person. The rest are confirmed and routine.",
+        title: "50,000 accounts, 36,748 owner groups, 4,730 for a person",
+        say: "This is the closing overview. Coverage is set per depositor in each ownership category, so the 50,000 accounts roll up into 36,748 owner groups, and the review works at that level. The secondary review has recomputed every group, and 4,730 of them, about 13 percent, need a person. The rest are confirmed and routine.",
         tag: { kind: "FDIC outcome", text: "Secondary review. Reduce manual burden by sending people only the groups that need judgment." },
       },
       {

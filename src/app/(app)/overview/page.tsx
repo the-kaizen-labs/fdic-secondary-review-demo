@@ -147,14 +147,14 @@ export default function OverviewPage() {
               href={q({ destination: "Sample and clear" })}
               label="Confirmed and routine"
               value={t.byDest["Sample and clear"]!.toLocaleString()}
-              sub={`${pct(t.byDest["Sample and clear"]!)} · clear in recorded batches with a ${Math.round(POLICY.thresholds.sampleRate * 100)}% quality sample`}
+              sub={`${pct(t.byDest["Sample and clear"]!)} of owner groups · clear in recorded batches with a ${Math.round(POLICY.thresholds.sampleRate * 100)}% quality sample`}
             />
             {arrow}
             <Tile
               href={q({ needsPerson: "yes" })}
               label="Need a person"
               value={t.human.toLocaleString()}
-              sub={`${pct(t.human)} · each arrives with a recomputed worksheet, flags and cited evidence`}
+              sub={`${pct(t.human)} of owner groups · each arrives with a recomputed worksheet, flags and cited evidence`}
             />
           </div>
           <p className="text-xs text-on-surface-primary-subtle">
@@ -280,7 +280,7 @@ export default function OverviewPage() {
                 href={q({ destination: d })}
                 label={d}
                 value={t.byDest[d]!.toLocaleString()}
-                sub={`${pct(t.byDest[d]!)} of groups${d === "Sample and clear" ? ` · ${t.ready.toLocaleString()} ready · ${t.cleared.toLocaleString()} cleared` : ""}`}
+                sub={`${pct(t.byDest[d]!)} of owner groups${d === "Sample and clear" ? ` · ${t.ready.toLocaleString()} ready · ${t.cleared.toLocaleString()} cleared` : ""}`}
               />
             ))}
           </div>
