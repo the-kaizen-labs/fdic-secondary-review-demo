@@ -1,0 +1,18 @@
+{
+	"name": "fdic-secondary-review",
+	"compatibility_date": "2026-10-01",
+	// worker/index.js is the password gate; behind it, Cloudflare serves the static export (pnpm export).
+	"main": "worker/index.js",
+	"assets": {
+		"directory": "./.next-export",
+		"binding": "ASSETS",
+		// Every request, files included, passes the gate first.
+		"run_worker_first": true,
+		"not_found_handling": "404-page",
+	},
+	// Caps password guesses per IP. Namespace ids are per account: 1001, 1002, 2001 and 2002 are taken.
+	"ratelimits": [{ "name": "UNLOCK_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }],
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "fdic-secondary-review.kaizenlabs.com", "custom_domain": true }],
+}

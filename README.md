@@ -27,12 +27,22 @@ BASE_PATH=/fdic pnpm export    # same, for a sub-path
 
 `prototype/hosting/deploy.sh` does the full release from one build: it rebuilds, puts the start page (`prototype/hosting/launcher.html`) at `index.html`, writes `version.json` so open tabs pick up new deploys, updates the local copy, and pushes the `gh-pages` branch (the private GitHub Pages copy and the prebuilt site for Cloudflare).
 
+### Cloudflare (fdic-secondary-review.kaizenlabs.com)
+
+`wrangler.jsonc` deploys `.next-export/` as the `fdic-secondary-review` Worker. `worker/index.js` puts a shared password gate in front of every path; the password is the `SITE_PASSWORD` Worker secret, and without it the site answers 503.
+
+```bash
+pnpm export && worker/smoke.sh                   # build, then check the gate locally with a throwaway password
+npx wrangler@4.147.0 deploy                      # lands on /sign-in/; needs `npx wrangler login` to the Kaizen account
+npx wrangler@4.147.0 secret put SITE_PASSWORD    # first deploy only, or to change the password (signs everyone out)
+```
+
 ## Copies today
 
 | Where | Address | Who can open it |
 |---|---|---|
 | GitHub Pages (private) | https://refactored-adventure-zqy8gq4.pages.github.io/ | Kaizen GitHub org members |
-| Kaizen Cloudflare (in progress) | To be confirmed by Steven's team | Anyone with the password, once set up |
+| Kaizen Cloudflare | https://fdic-secondary-review.kaizenlabs.com/ | Anyone with the site password |
 | A laptop | `Start FDIC Guided Demo.command` serves http://localhost:3400/ | That laptop |
 
 ## Checks
