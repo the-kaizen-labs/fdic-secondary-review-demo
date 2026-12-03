@@ -6,6 +6,16 @@ const BASE = process.env.BASE ?? "http://localhost:3100";
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: Number(process.env.W ?? 1440), height: Number(process.env.H ?? 900) } });
 const errors = [];
+// OFFLINE=1 blocks every request that leaves this machine, to prove the demo runs with no internet.
+const outbound = new Set();
+if (process.env.OFFLINE) {
+  await page.route("**/*", (route) => {
+    const host = new URL(route.request().url()).hostname;
+    if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".localhost")) return route.continue();
+    outbound.add(route.request().url());
+    return route.abort();
+  });
+}
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text().slice(0, 200)}`));
 // Behind the Kaizen site's password gate: unlock once, then the cookie covers the rest.
@@ -69,6 +79,10 @@ await page.goto(`${BASE}/activity?as=specialist`);
 await page.waitForTimeout(1500);
 const activity = await page.locator("main").innerText();
 for (const want of ["SR-101", "SR-301", "SR-201", "routine"]) if (!activity.includes(want)) misses.push(`activity log has no entry mentioning ${want}`);
+if (process.env.OFFLINE) {
+  if (outbound.size) misses.push(...[...outbound].map((u) => `tried to reach the internet: ${u}`));
+  else console.log("Offline: no request left this machine.");
+}
 await browser.close();
 if (errors.length) misses.push(...[...new Set(errors)].map((e) => `page error: ${e}`));
 if (misses.length) {
