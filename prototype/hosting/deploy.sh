@@ -1,14 +1,15 @@
 #!/bin/zsh
-# One command updates both copies of the demo from the same build:
-#   1. local   http://localhost:3400  (the static site the Start FDIC ... .command launchers serve)
-#   2. hosted  the gh-pages branch of the-kaizen-labs/fdic-secondary-review-demo, which is private GitHub Pages and
-#              the prebuilt site Kaizen's Cloudflare hosting can serve as-is (no build step)
+# Rebuilds the static site for the local copy at http://localhost:3400 (what the Start FDIC ... .command launchers
+# serve). The hosted copy, https://fdic-secondary-review.kaizenlabs.com/, is a Cloudflare Worker deployed from this repo
+# with `npx wrangler deploy` (see README), by someone with access to Kaizen's Cloudflare account.
+#
+# GitHub Pages is no longer used: the repo is public, so its gh-pages branch now only holds a page pointing to the
+# Kaizen link. Don't push the demo build there, or it would be open to anyone without the password.
 #
 #   prototype/hosting/deploy.sh
 set -e
 cd "$(dirname "$0")/../.."
 ROOT=$PWD
-REPO=the-kaizen-labs/fdic-secondary-review-demo
 NEXT=./node_modules/.bin/next
 # Each deploy gets a build ID. Open tabs compare it with version.json and move to the newest build (version-watch.tsx).
 BUILD="$(date +%Y%m%d%H%M%S)-$(git rev-parse --short HEAD)"
@@ -30,18 +31,4 @@ if ! lsof -ti tcp:3400 >/dev/null; then
 fi
 echo "Local updated: http://localhost:3400/"
 
-# 2. GitHub Pages.
-WORK=$(mktemp -d)
-if git clone -q --branch gh-pages "https://github.com/$REPO.git" "$WORK" 2>/dev/null; then
-  find "$WORK" -mindepth 1 -maxdepth 1 -not -name .git -not -name _next -exec rm -rf {} +
-  # Keep script and style files from recent deploys. A page cached from the previous deploy asks for the previous
-  # deploy's files, and deleting them breaks navigation for a few minutes after each deploy.
-  for c in $(git -C "$WORK" rev-list -n 6 HEAD); do git -C "$WORK" checkout -q "$c" -- _next/static 2>/dev/null || true; done
-else
-  git -C "$WORK" init -q -b gh-pages; git -C "$WORK" remote add origin "https://github.com/$REPO.git"
-fi
-cp -R .next-export/. "$WORK/"; touch "$WORK/.nojekyll"
-(cd "$WORK" && git add -A && git -c user.name="$A" -c user.email="$E" commit -qm "Update FDIC secondary review demo ($BUILD)" && git push -q origin gh-pages)
-rm -rf "$WORK"
-echo "GitHub Pages pushed. GitHub rebuilds the site in about a minute."
 

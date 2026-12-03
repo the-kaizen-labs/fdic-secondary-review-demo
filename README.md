@@ -10,8 +10,7 @@ The app is a **fully static site** (HTML, JS, CSS). There's no server, database,
 
 **What we'd like.** A `.kaizenlabs.com` address on Kaizen's Cloudflare that FDIC can open off-VPN, behind a password or Access rule like the one on the video site (fdic-deposit-insurance-demo.kaizenlabs.com).
 
-- **Fastest: deploy the `gh-pages` branch as-is.** It's the prebuilt static site, with the start page at `/` and no build step, so the host doesn't need Kaizen's private packages. `prototype/hosting/deploy.sh` keeps it current.
-- **Or build from `main`.** `pnpm install && pnpm export`, then serve `.next-export/` from the root. This needs a GitHub Packages token for `@the-kaizen-labs/taproot`.
+- **Build from `main`.** `pnpm install && pnpm export`, then serve `.next-export/` from the root. This needs a GitHub Packages token for `@the-kaizen-labs/taproot`.
 
 **Host requirements.** Serve `index.html` for folder paths (`/overview/` → `/overview/index.html`) and redirect `/overview` to `/overview/`. The pages use Next.js's inline data scripts, so a Content-Security-Policy needs `script-src 'self' 'unsafe-inline'`.
 
@@ -25,7 +24,7 @@ pnpm export                    # static site for a domain root → .next-export/
 BASE_PATH=/fdic pnpm export    # same, for a sub-path
 ```
 
-`prototype/hosting/deploy.sh` does the full release from one build: it rebuilds, puts the start page (`prototype/hosting/launcher.html`) at `index.html`, writes `version.json` so open tabs pick up new deploys, updates the local copy, and pushes the `gh-pages` branch (the private GitHub Pages copy and the prebuilt site for Cloudflare).
+`prototype/hosting/deploy.sh` rebuilds the local copy: it builds the static site, puts the start page (`prototype/hosting/launcher.html`) at `index.html`, writes `version.json` so open tabs pick up new builds, and restarts the server on port 3400 if needed. The repo is public, so the `gh-pages` branch only holds a page pointing to the Kaizen link; the demo build isn't published there.
 
 ### Cloudflare (fdic-secondary-review.kaizenlabs.com)
 
@@ -41,7 +40,6 @@ npx wrangler@4.147.0 secret put SITE_PASSWORD    # first deploy only, or to chan
 
 | Where | Address | Who can open it |
 |---|---|---|
-| GitHub Pages (private) | https://refactored-adventure-zqy8gq4.pages.github.io/ | Kaizen GitHub org members |
 | Kaizen Cloudflare | https://fdic-secondary-review.kaizenlabs.com/ | Anyone with the site password |
 | A laptop | `Start FDIC Guided Demo.command` serves http://localhost:3400/ | That laptop |
 

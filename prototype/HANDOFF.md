@@ -33,11 +33,11 @@ Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|audi
 
 ## Hosted copies
 
-One build, every copy. `prototype/hosting/deploy.sh` rebuilds the static site and updates the local copy and the `gh-pages` branch together.
+`prototype/hosting/deploy.sh` rebuilds the local copy. The Kaizen copy is deployed separately from this repo with `npx wrangler deploy` (see README).
 
 - **Local.** http://localhost:3400/ is the start page. The two `Start FDIC ... .command` launchers serve it.
-- **GitHub (private).** https://refactored-adventure-zqy8gq4.pages.github.io/ is private GitHub Pages for the repo `the-kaizen-labs/fdic-secondary-review-demo`, so only signed-in members of the Kaizen GitHub org can open it. Open tabs move to a new deploy on their own (`version-watch.tsx`).
-- **Kaizen address (in progress).** Steven's team is hosting the repo on Kaizen's Cloudflare at a kaizenlabs.com address. The `gh-pages` branch is the prebuilt site they can serve as-is. An earlier attempt to add the demo to kaizendocs (PR #40) was closed on Dec 2 in favor of this.
+- **GitHub Pages (retired).** The repo was made public on Dec 3 so Kaizen's Catalyst tool could read it. GitHub Pages can't stay private on a public repo, so its `gh-pages` branch now only serves a page pointing to the Kaizen link.
+- **Kaizen.** https://fdic-secondary-review.kaizenlabs.com/ is a Cloudflare Worker with a shared password gate (`worker/index.js`, `wrangler.jsonc`), set up by Kaizen's engineering team on Dec 2. It serves `.next-export/` and updates only when someone runs `npx wrangler deploy`. An earlier attempt to add the demo to kaizendocs (PR #40) was closed.
 
 ## Guided walkthrough
 
