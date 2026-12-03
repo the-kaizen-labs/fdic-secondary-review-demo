@@ -8,10 +8,10 @@ The app is light only, so a dark-mode browser sees the same FDIC-styled screens.
 
 The app is a **fully static site** (HTML, JS, CSS). There's no server, database, API keys or outbound calls. Each viewer's demo state lives in their own browser storage.
 
-**What we'd like.** A `.kaizenlabs.com` address that FDIC can open off-VPN, behind a shared password like the one on the video site (fdic-deposit-insurance-demo.kaizenlabs.com). Either of these works:
+**What we'd like.** A `.kaizenlabs.com` address on Kaizen's Cloudflare that FDIC can open off-VPN, behind a password or Access rule like the one on the video site (fdic-deposit-insurance-demo.kaizenlabs.com).
 
-- **Its own subdomain**, for example `fdic-secondary-review.kaizenlabs.com`. Build with `pnpm export` and serve `.next-export/` from the root.
-- **The existing FDIC demo site, under `/app/`.** This is already open as [kaizendocs PR #40](https://github.com/the-kaizen-labs/kaizendocs/pull/40). It adds the build under `sites/fdic-deposit-insurance-demo/app/`, a `/app/`-only Content-Security-Policy that allows the export's scripts, and folder redirects. It reuses that site's password gate. Merging it is all that's needed.
+- **Fastest: deploy the `gh-pages` branch as-is.** It's the prebuilt static site, with the start page at `/` and no build step, so the host doesn't need Kaizen's private packages. `prototype/hosting/deploy.sh` keeps it current.
+- **Or build from `main`.** `pnpm install && pnpm export`, then serve `.next-export/` from the root. This needs a GitHub Packages token for `@the-kaizen-labs/taproot`.
 
 **Host requirements.** Serve `index.html` for folder paths (`/overview/` → `/overview/index.html`) and redirect `/overview` to `/overview/`. The pages use Next.js's inline data scripts, so a Content-Security-Policy needs `script-src 'self' 'unsafe-inline'`.
 
@@ -22,17 +22,17 @@ Needs Node 24+, pnpm, and read access to Kaizen's GitHub Packages (for `@the-kai
 ```bash
 pnpm install
 pnpm export                    # static site for a domain root → .next-export/
-BASE_PATH=/app pnpm export     # same, for a sub-path
+BASE_PATH=/fdic pnpm export    # same, for a sub-path
 ```
 
-`prototype/hosting/deploy.sh` does the full release from one build: it rebuilds, puts the start page (`prototype/hosting/launcher.html`) at `index.html`, writes `version.json` so open tabs pick up new deploys, updates the local copy, pushes the private GitHub Pages copy (`gh-pages` branch), and with `--kaizen` refreshes the kaizendocs PR branch.
+`prototype/hosting/deploy.sh` does the full release from one build: it rebuilds, puts the start page (`prototype/hosting/launcher.html`) at `index.html`, writes `version.json` so open tabs pick up new deploys, updates the local copy, and pushes the `gh-pages` branch (the private GitHub Pages copy and the prebuilt site for Cloudflare).
 
 ## Copies today
 
 | Where | Address | Who can open it |
 |---|---|---|
 | GitHub Pages (private) | https://refactored-adventure-zqy8gq4.pages.github.io/ | Kaizen GitHub org members |
-| Kaizen site, after PR #40 merges | https://fdic-deposit-insurance-demo.kaizenlabs.com/app/ | Anyone with the site password |
+| Kaizen Cloudflare (in progress) | To be confirmed by Steven's team | Anyone with the password, once set up |
 | A laptop | `Start FDIC Guided Demo.command` serves http://localhost:3400/ | That laptop |
 
 ## Checks

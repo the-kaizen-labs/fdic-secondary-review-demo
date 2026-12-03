@@ -1,18 +1,14 @@
 #!/bin/zsh
-# One command updates every copy of the demo from the same build:
-#   1. local       http://localhost:3400  (the static site the Start FDIC ... .command launchers serve)
-#   2. hosted      private GitHub Pages for the-kaizen-labs/fdic-secondary-review-demo (gh-pages branch)
-#   3. Kaizen site https://fdic-deposit-insurance-demo.kaizenlabs.com/app/  (with --kaizen: refreshes the kaizendocs
-#                  branch fdic-clickable-demo and its pull request; the site updates when the PR merges)
+# One command updates both copies of the demo from the same build:
+#   1. local   http://localhost:3400  (the static site the Start FDIC ... .command launchers serve)
+#   2. hosted  the gh-pages branch of the-kaizen-labs/fdic-secondary-review-demo, which is private GitHub Pages and
+#              the prebuilt site Kaizen's Cloudflare hosting can serve as-is (no build step)
 #
-#   prototype/hosting/deploy.sh            local + GitHub Pages
-#   prototype/hosting/deploy.sh --kaizen   local + GitHub Pages + kaizendocs PR
+#   prototype/hosting/deploy.sh
 set -e
 cd "$(dirname "$0")/../.."
 ROOT=$PWD
 REPO=the-kaizen-labs/fdic-secondary-review-demo
-KAIZENDOCS=${KAIZENDOCS:-$HOME/Code/kaizendocs}
-KSITE=sites/fdic-deposit-insurance-demo/app
 NEXT=./node_modules/.bin/next
 # Each deploy gets a build ID. Open tabs compare it with version.json and move to the newest build (version-watch.tsx).
 BUILD="$(date +%Y%m%d%H%M%S)-$(git rev-parse --short HEAD)"
@@ -23,14 +19,7 @@ finish() { # $1 = built site folder: start page at the root, build ID beside it
   echo "{\"build\":\"$BUILD\"}" > "$1/version.json"
 }
 
-if [[ "$1" == "--kaizen" ]]; then
-  echo "== Building for the Kaizen site (served under /app)"
-  rm -rf .next-export .next-kaizen
-  STATIC_EXPORT=1 BASE_PATH=/app NEXT_PUBLIC_BUILD_ID="$BUILD" $NEXT build >/dev/null
-  mv .next-export .next-kaizen; finish .next-kaizen
-fi
-
-echo "== Building for local and GitHub Pages"
+echo "== Building"
 rm -rf .next-export
 STATIC_EXPORT=1 NEXT_PUBLIC_BUILD_ID="$BUILD" $NEXT build >/dev/null
 finish .next-export
@@ -56,22 +45,3 @@ cp -R .next-export/. "$WORK/"; touch "$WORK/.nojekyll"
 rm -rf "$WORK"
 echo "GitHub Pages pushed. GitHub rebuilds the site in about a minute."
 
-# 3. Kaizen site (kaizendocs pull request).
-if [[ "$1" == "--kaizen" ]]; then
-  cd "$KAIZENDOCS"
-  git fetch -q origin main
-  if git ls-remote --exit-code --heads origin fdic-clickable-demo >/dev/null; then
-    git fetch -q origin fdic-clickable-demo:refs/remotes/origin/fdic-clickable-demo
-    git checkout -q -B fdic-clickable-demo origin/fdic-clickable-demo
-  else
-    git checkout -q -B fdic-clickable-demo origin/main
-  fi
-  rm -rf "$KSITE"; mkdir -p "$KSITE"; cp -R "$ROOT/.next-kaizen/." "$KSITE/"
-  git add -A "$KSITE"
-  if git diff --cached --quiet; then echo "Kaizen site: no changes."; else
-    git -c user.name="$A" -c user.email="$E" commit -qm "FDIC demo site: update the clickable demo under /app ($BUILD)"
-    git push -q -u origin fdic-clickable-demo
-    echo "Kaizen branch pushed: fdic-clickable-demo. The site updates when its pull request merges."
-  fi
-  git checkout -q main
-fi

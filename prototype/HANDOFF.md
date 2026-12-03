@@ -33,11 +33,11 @@ Recording URLs: `?reset=1` restores the seed and `?as=specialist|supervisor|audi
 
 ## Hosted copies
 
-One build, three places. `prototype/hosting/deploy.sh` rebuilds the static site and updates local and GitHub Pages together. `deploy.sh --kaizen` also refreshes the Kaizen site's pull request branch.
+One build, every copy. `prototype/hosting/deploy.sh` rebuilds the static site and updates the local copy and the `gh-pages` branch together.
 
 - **Local.** http://localhost:3400/ is the start page. The two `Start FDIC ... .command` launchers serve it.
 - **GitHub (private).** https://refactored-adventure-zqy8gq4.pages.github.io/ is private GitHub Pages for the repo `the-kaizen-labs/fdic-secondary-review-demo`, so only signed-in members of the Kaizen GitHub org can open it. Open tabs move to a new deploy on their own (`version-watch.tsx`).
-- **Kaizen site.** https://fdic-deposit-insurance-demo.kaizenlabs.com/app/ sits behind the same password as the video, once the kaizendocs pull request on branch `fdic-clickable-demo` merges. The video page links to it.
+- **Kaizen address (in progress).** Steven's team is hosting the repo on Kaizen's Cloudflare at a kaizenlabs.com address. The `gh-pages` branch is the prebuilt site they can serve as-is. An earlier attempt to add the demo to kaizendocs (PR #40) was closed on Dec 2 in favor of this.
 
 ## Guided walkthrough
 
